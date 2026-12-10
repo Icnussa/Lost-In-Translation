@@ -152,7 +152,6 @@ details.how ol{margin:0 0 14px;padding-left:20px;display:grid;gap:6px;font-size:
 .sm2{font-size:17px;font-weight:700;max-width:26ch}
 .back .hide{font-size:13px;font-weight:800;color:#77777e;padding:0 0 14px;text-align:center}
 .mine{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:var(--panel);border:2px solid var(--line)}
-.mine.imp{border-color:var(--red)}
 .mine b{font-family:"Archivo Black";font-weight:400}
 </style>
 
@@ -351,7 +350,7 @@ let pid=null;try{pid=sessionStorage.getItem('wyf.pid')}catch(e){}
 if(!pid){pid=Math.random().toString(36).slice(2,10);try{sessionStorage.setItem('wyf.pid',pid)}catch(e){}}
 const S=Object.assign({imp:1,diff:'easy',timer:0,mode:'rounds',rounds:5,target:5,line:'random'},store.get('set',{}));
 const saveS=()=>store.set('set',S);
-let local=false,LP=[],LV={},lastTurn='',setupNames=store.get('lnames',['','','']),name=store.get('name',''),joinCode='',roomApi,roomState='loading',R=null,code='',host=false,G=null,myV={},flipped=false,seen=false,peek=false,q='',err='',busy='',used=[],tts=null,sample=null,lastRid=-1,leaveArm=false,speaking=false,hostNote='';
+let lastVoter=null,local=false,LP=[],LV={},lastTurn='',setupNames=store.get('lnames',['','','']),name=store.get('name',''),joinCode='',roomApi,roomState='loading',R=null,code='',host=false,G=null,myV={},flipped=false,seen=false,peek=false,q='',err='',busy='',used=[],tts=null,sample=null,lastRid=-1,leaveArm=false,speaking=false,hostNote='';
 const tcache={};
 const app=document.getElementById('app');
 
@@ -436,11 +435,23 @@ async function startRound(){
  G={...G,ph:'role',rid:G.rid+1,round:G.round+1,ci,imp,tx:t.tx,en:t.en,cnt:t.cnt,thx:t.thx,opts:shuffle(avail).slice(0,3),card:null,guess:null,ok:null,out:null,caught:null,pts:{},end:0,over:false,st:stSum(),pl};
  busy='';pres();render();
 }
+// Pick the most natural-sounding voice this phone has for the language.
+function bestVoice(lang){
+ const L=lang.toLowerCase(),vs=(speechSynthesis.getVoices()||[]).filter(v=>langBase(v.lang)===langBase(lang));
+ const score=v=>{const n=v.name||'';let s=0;
+  if(v.lang.replace('_','-').toLowerCase()===L)s+=4;
+  if(/natural|neural|premium|enhanced|online/i.test(n))s+=10;
+  if(/google/i.test(n))s+=6;
+  if(/siri/i.test(n))s+=8;
+  if(/compact|espeak|robot/i.test(n))s-=6;
+  if(!v.localService)s+=1;return s};
+ return vs.sort((a,b)=>score(b)-score(a))[0]||null;
+}
 async function say(text,lang){
  if(!text)return;speaking=true;render();
  let done=false;
  if(!done&&'speechSynthesis' in window){
-  await new Promise(res=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=lang;const base=lang.slice(0,2).toLowerCase();const vs=speechSynthesis.getVoices();const v=vs.find(x=>x.lang.replace('_','-').toLowerCase()===lang.toLowerCase())||vs.find(x=>langBase(x.lang)===langBase(lang));if(v)u.voice=v;u.onend=u.onerror=()=>res();speechSynthesis.speak(u);setTimeout(res,20000)}catch(e){res()}});
+  await new Promise(res=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=lang;const v=bestVoice(lang);if(v)u.voice=v;u.rate=.92;u.onend=u.onerror=()=>res();speechSynthesis.speak(u);setTimeout(res,20000)}catch(e){res()}});
  }
  speaking=false;render();
 }
@@ -516,7 +527,7 @@ function role(g){
 }
 function spectator(g){return top()+`<div class="wait"><div class="dots"><i></i><i></i><i></i></div><h2>Round in <span class="y">Progress</span></h2><p class="mute">You’ll be dealt in next round.</p></div>`}
 function mine(g){if(local||!g.pl.some(p=>p.p===pid))return'';const isI=g.imp.includes(pid);
- return `<button class="mine ${isI?'imp':''}" data-a="peek" style="width:100%;text-align:left">${peek?(isI?`<span><b style="color:var(--red)">IMPOSTER</b> · ${esc(C[g.ci][0])} (${esc(C[g.ci][1])})${g.imp.length>1?` · with ${g.imp.filter(x=>x!==pid).map(x=>esc(nameOf(g,x))).join(', ')}`:''}</span>`:`<span><b style="color:var(--y)">DETECTIVE</b> · work out the country</span>`):'<span class="note" style="font-weight:800">Tap to peek at your card</span>'}</button>`}
+ return `<button class="mine" data-a="peek" style="width:100%;text-align:left">${peek?(isI?`<span><b>IMPOSTER</b> · ${esc(C[g.ci][0])} (${esc(C[g.ci][1])})${g.imp.length>1?` · with ${g.imp.filter(x=>x!==pid).map(x=>esc(nameOf(g,x))).join(', ')}`:''}</span>`:`<span><b>DETECTIVE</b> · work out the country</span>`):'<span class="note" style="font-weight:800">Tap to peek at your card</span>'}</button>`}
 function timerHtml(g){return g.end?`<span class="tmr" id="tmr">${fmt(g.end-Date.now())}</span>`:''}
 const fmt=ms=>{if(ms<=0)return'Time’s Up!';const s=Math.ceil(ms/1000);return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`};
 function listen(g){
@@ -548,8 +559,9 @@ function guess(g){
  const rows=Object.entries(by).sort((a,b)=>b[1].length-a[1].length);const can=local?!!id:g.pl.some(p=>p.p===pid);
  const left=act.filter(p=>!vOf(m[p.p],g).guess).length,stuck=!left;
  return top()+`<div class="stack">${clue(g)}${listen(g)}${mine(g)}<h2>Where Are They <span class="y">From?</span></h2>${turnBox(g,id,'Search and pick your country')}
- ${can?`<div class="srch"><input type="text" id="srch" value="${esc(q)}" placeholder="Search a country…" autocomplete="off" aria-label="Search a country"><div id="sug">${sugHtml()}</div></div>`:''}
- <p class="${stuck?'err':'note'}">${stuck?(local?'No majority yet. Talk it over, then vote again.':'No majority yet. Talk it over and change your votes.'):`${!local&&my.guess?`Your vote: <b style="color:var(--ink)">${esc(my.guess)}</b>. `:''}Everyone votes. ${left} still to vote. You need ${need} of ${act.length} on one country.`}</p>
+ ${!local&&my.guess?`<div class="mine"><span style="flex:1">Your vote: <b>${esc(my.guess)}</b></span><button class="btn alt" style="width:auto;min-height:44px;font-size:15px" data-a="unvote">Change Vote</button></div>`:can?`<div class="srch"><input type="text" id="srch" value="${esc(q)}" placeholder="Search a country…" autocomplete="off" aria-label="Search a country"><div id="sug">${sugHtml()}</div></div>`:''}
+ ${local&&lastVoter&&!stuck&&vOf(m[lastVoter],g).guess?`<button class="btn alt" data-a="unvote">Change ${esc(nameOf(g,lastVoter))}’s Vote</button>`:''}
+ <p class="${stuck?'err':'note'}">${stuck?(local?'No majority yet. Talk it over, then vote again.':'No majority yet. Talk it over and change your votes.'):`Everyone votes. ${left} still to vote. You need ${need} of ${act.length} on one country.`}</p>
  ${stuck&&local?'<button class="btn alt" data-a="revote" data-k="guess">Vote Again</button>':''}
  <div class="tal">${rows.map(([c,ids])=>`<div class="tr ${!local&&my.guess===c?'me':''}"><span class="fill" style="width:${ids.length/act.length*100}%"></span><span><b>${esc(c)}</b><small>${ids.map(i=>esc(nameOf(g,i))).join(', ')}</small></span><span class="n">${ids.length}</span></div>`).join('')||'<p class="note">No votes yet.</p>'}</div></div>`;
 }
@@ -578,7 +590,7 @@ function over(g){const rows=g.pl.slice().sort((a,b)=>(g.sc[b.p]||0)-(g.sc[a.p]||
 function room(){
  const g=hostG();
  if(!g)return top()+`<div class="wait"><div class="dots"><i></i><i></i><i></i></div><h2>Looking for <span class="y">${esc(code)}</span></h2><p class="mute">Waiting for the host. If nothing shows up, check the code.</p></div>`;
- if(g.rid!==lastRid){lastRid=g.rid;flipped=false;seen=false;peek=false;q='';if(myV.r!==g.rid)myV={r:g.rid}}
+ if(g.rid!==lastRid){lastRid=g.rid;lastVoter=null;flipped=false;seen=false;peek=false;q='';if(myV.r!==g.rid)myV={r:g.rid}}
  if(local){const t=g.ph+':'+turnId(g);if(t!==lastTurn){lastTurn=t;flipped=false;seen=false;q=''}}
  switch(g.ph){
   case 'lobby':return local?setup():lobby(g);
@@ -622,7 +634,8 @@ app.addEventListener('click',e=>{
   case 'say':if(g)say(g.tx,C[g.ci][2]);break;
   case 'sayclue':if(g)say(g.card==='count'?g.cnt:g.thx,C[g.ci][2]);break;
   case 'card':setV({card:k});break;
-  case 'vote':q='';setV({guess:t.dataset.c});break;
+  case 'vote':q='';if(local)lastVoter=turnId(g);setV({guess:t.dataset.c});break;
+  case 'unvote':if(local){if(lastVoter&&LV[lastVoter]){delete LV[lastVoter].guess;lastVoter=null;render()}}else setV({guess:null});break;
   case 'imp':setV({imp:t.dataset.p});break;
   case 'next':if(G.over){G.ph='over';pres();render()}else startRound();break;
   case 'again':G={ph:'lobby',rid:G.rid+1,round:0,pl:local?[]:G.pl,sc:{},st:stSum(),imp:[]};LV={};used=[];pres();render();break;
