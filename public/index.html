@@ -485,8 +485,8 @@ function hostTick(){
 function phrase(c){
  const ph=(window.PHRASES||{})[phraseKey(c)];
  const i=S.line==='random'?rnd(6):Math.min(5,Math.max(0,+S.line||0));
- if(!ph)return{tx:c[10],en:'Hello, how are you?',cnt:'',thx:''};
- return{tx:ph[i],en:(window.SENTENCES||[])[i]||'',cnt:ph[6]||'',thx:ph[7]||''};
+ if(!ph)return{tx:c[10],en:'Hello, how are you?',cnt:'',thx:'',i:-1};
+ return{tx:ph[i],en:(window.SENTENCES||[])[i]||'',cnt:ph[6]||'',thx:ph[7]||'',i};
 }
 async function startRound(){
  if(busy)return;const m=conn();
@@ -501,6 +501,7 @@ async function startRound(){
  const t=phrase(C[ci]);
  const avail=Object.keys(CARDS).filter(k=>!(k==='reveal'&&C[ci][9])&&!(k==='count'&&!t.cnt)&&!(k==='thanks'&&!t.thx)&&!(k in XI&&!(X[C[ci][0]]||[])[XI[k]]));
  for(const p of pl)if(!(p.p in G.sc))G.sc[p.p]=0;
+ prefetchClips(C[ci],t.i);
  G={...G,ph:'role',rid:G.rid+1,round:G.round+1,ci,imp,tx:t.tx,en:t.en,cnt:t.cnt,thx:t.thx,opts:shuffle(avail).slice(0,3),card:null,guess:null,ok:null,out:null,caught:null,pts:{},end:0,over:false,st:stSum(),pl};
  busy='';pres();render();
 }
@@ -516,8 +517,17 @@ function bestVoice(lang){
   if(!v.localService)s+=1;return s};
  return vs.sort((a,b)=>score(b)-score(a))[0]||null;
 }
-async function say(text,lang){
+// Recorded voices (made with make_voices.py) live in audio/<country>/. Fetched as files when a round starts; the phone's voice covers anything missing.
+let clips={};
+const slug=n=>n.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+async function prefetchClips(c,i){
+ for(const u of Object.values(clips))try{URL.revokeObjectURL(u)}catch(e){}
+ clips={};const base='audio/'+slug(c[0])+'/',want={say:i>=0?'s'+i:'',count:'count',thanks:'thanks',hello:'hello'};
+ await Promise.all(Object.entries(want).map(async([k,f])=>{if(!f)return;try{const r=await fetch(base+f+'.mp3');if(r.ok&&/audio|mpeg/.test(r.headers.get('content-type')||''))clips[k]=URL.createObjectURL(await r.blob())}catch(e){}}));
+}
+async function say(text,lang,key){
  if(!text)return;speaking=true;render();
+ if(key&&clips[key]){const ok=await new Promise(res=>{try{const a=new Audio(clips[key]);a.onended=()=>res(true);a.onerror=()=>res(false);a.play().catch(()=>res(false));setTimeout(()=>res(true),20000)}catch(e){res(false)}});if(ok){speaking=false;render();return}}
  let done=false;
  if(!done&&'speechSynthesis' in window){
   await new Promise(res=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=lang;const v=bestVoice(lang);if(v)u.voice=v;u.rate=.92;u.onend=u.onerror=()=>res();speechSynthesis.speak(u);setTimeout(res,20000)}catch(e){res()}});
@@ -700,8 +710,8 @@ app.addEventListener('click',e=>{
   case 'lstart':{const ns=setupNames.map(x=>x.trim()).filter(Boolean);if(ns.length<3)break;LP=ns.slice(0,12).map((n,i)=>({p:'l'+i,n}));LV={};G.sc={};G.round=0;G.pl=[];used=[];startRound();break}
   case 'revote':{if(!G)break;for(const id in LV)if(LV[id].r===G.rid)delete LV[id][k];render();break}
   case 'peek':peek=!peek;render();break;
-  case 'say':if(g)say(g.tx,C[g.ci][2]);break;
-  case 'sayclue':if(g)say(g.card==='count'?g.cnt:g.card==='hello'?C[g.ci][10]:g.thx,C[g.ci][2]);break;
+  case 'say':if(g)say(g.tx,C[g.ci][2],'say');break;
+  case 'sayclue':if(g)say(g.card==='count'?g.cnt:g.card==='hello'?C[g.ci][10]:g.thx,C[g.ci][2],g.card);break;
   case 'card':setV({card:k});break;
   case 'vote':q='';if(local)lastVoter=turnId(g);setV({guess:t.dataset.c});break;
   case 'unvote':if(local){if(lastVoter&&LV[lastVoter]){delete LV[lastVoter].guess;lastVoter=null;render()}}else setV({guess:null});break;

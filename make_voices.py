@@ -1,0 +1,138 @@
+"""
+Make natural-sounding recordings of the visitor for every country.
+
+Run it once on your computer from the project folder:
+    pip install edge-tts
+    python make_voices.py
+
+It reads the sentences from public/phrases.js and the countries from public/index.html,
+and writes MP3 files to public/audio/<country>/ :
+    s0.mp3 ... s5.mp3   the six visitor sentences
+    count.mp3           counting to five
+    thanks.mp3          thank you
+    hello.mp3           a quick hello
+Files that already exist are skipped, so you can stop it and run it again.
+"""
+import ast
+import asyncio
+import json
+import os
+import re
+import sys
+import unicodedata
+
+try:
+    import edge_tts
+except ImportError:
+    sys.exit("First run:  pip install edge-tts")
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+PUBLIC = os.path.join(HERE, "public")
+OUT = os.path.join(PUBLIC, "audio")
+
+# Preferred voice for each country (local accent). If a voice isn't available,
+# the script picks another one with the same accent, then the same language.
+PREFERRED = {
+    "Italy": "it-IT-ElsaNeural", "France": "fr-FR-DeniseNeural", "Germany": "de-DE-KatjaNeural",
+    "Spain": "es-ES-ElviraNeural", "Mexico": "es-MX-DaliaNeural", "Argentina": "es-AR-ElenaNeural",
+    "Portugal": "pt-PT-RaquelNeural", "Brazil": "pt-BR-FranciscaNeural", "Netherlands": "nl-NL-ColetteNeural",
+    "Greece": "el-GR-AthinaNeural", "Russia": "ru-RU-SvetlanaNeural", "Japan": "ja-JP-NanamiNeural",
+    "China": "zh-CN-XiaoxiaoNeural", "South Korea": "ko-KR-SunHiNeural", "India": "hi-IN-SwaraNeural",
+    "Turkey": "tr-TR-EmelNeural", "Poland": "pl-PL-ZofiaNeural", "Sweden": "sv-SE-SofieNeural",
+    "Egypt": "ar-EG-SalmaNeural", "Thailand": "th-TH-PremwadeeNeural", "Vietnam": "vi-VN-HoaiMyNeural",
+    "Indonesia": "id-ID-GadisNeural", "Canada": "fr-CA-SylvieNeural", "Austria": "de-AT-IngridNeural",
+    "Ukraine": "uk-UA-PolinaNeural", "Israel": "he-IL-HilaNeural", "Philippines": "fil-PH-BlessicaNeural",
+    "Finland": "fi-FI-NooraNeural", "Hungary": "hu-HU-NoemiNeural", "Czech Republic": "cs-CZ-VlastaNeural",
+    "Romania": "ro-RO-AlinaNeural", "Denmark": "da-DK-ChristelNeural", "Norway": "nb-NO-PernilleNeural",
+    "Iceland": "is-IS-GudrunNeural", "Croatia": "hr-HR-GabrijelaNeural", "Serbia": "sr-RS-SophieNeural",
+    "Bulgaria": "bg-BG-KalinaNeural", "Slovakia": "sk-SK-ViktoriaNeural", "Lithuania": "lt-LT-OnaNeural",
+    "Latvia": "lv-LV-EveritaNeural", "Estonia": "et-EE-AnuNeural", "Georgia": "ka-GE-EkaNeural",
+    "Armenia": "hy-AM-AnahitNeural", "Iran": "fa-IR-DilaraNeural", "Pakistan": "ur-PK-UzmaNeural",
+    "Bangladesh": "bn-BD-NabanitaNeural", "Malaysia": "ms-MY-YasminNeural", "Cambodia": "km-KH-SreymomNeural",
+    "Mongolia": "mn-MN-YesuiNeural", "Nepal": "ne-NP-HemkalaNeural", "Sri Lanka": "si-LK-ThiliniNeural",
+    "Myanmar": "my-MM-NilarNeural", "Ethiopia": "am-ET-MekdesNeural", "Kenya": "sw-KE-ZuriNeural",
+    "South Africa": "af-ZA-AdriNeural", "Saudi Arabia": "ar-SA-ZariyahNeural", "Morocco": "ar-MA-MounaNeural",
+    "Lebanon": "ar-LB-LaylaNeural", "Chile": "es-CL-CatalinaNeural", "Colombia": "es-CO-SalomeNeural",
+    "Peru": "es-PE-CamilaNeural", "Cuba": "es-CU-BelkysNeural", "Taiwan": "zh-TW-HsiaoChenNeural",
+    "Wales": "cy-GB-NiaNeural", "Albania": "sq-AL-AnilaNeural",
+}
+
+
+def slug(name):
+    n = unicodedata.normalize("NFD", name)
+    n = "".join(ch for ch in n if not unicodedata.combining(ch)).lower()
+    return re.sub(r"[^a-z0-9]+", "-", n).strip("-")
+
+
+def load_phrases():
+    js = open(os.path.join(PUBLIC, "phrases.js"), encoding="utf-8").read()
+    obj = re.search(r"window\.PHRASES\s*=\s*(\{.*?\n\});", js, re.S).group(1)
+    return json.loads(obj)
+
+
+def load_countries():
+    html = open(os.path.join(PUBLIC, "index.html"), encoding="utf-8").read()
+    rows = []
+    for line in re.findall(r"^\['[^\n]*\],?$", html, re.M):
+        row = ast.literal_eval(line.rstrip(","))
+        if len(row) == 11:
+            rows.append(row)  # [name, language, code, ..., greeting]
+    return rows
+
+
+def pick_voice(country, code, voices):
+    names = {v["ShortName"] for v in voices}
+    pref = PREFERRED.get(country)
+    if pref in names:
+        return pref
+    same_locale = [v["ShortName"] for v in voices if v["Locale"].lower() == code.lower()]
+    if same_locale:
+        return same_locale[0]
+    lang = code.split("-")[0].lower()
+    same_lang = [v["ShortName"] for v in voices if v["Locale"].split("-")[0].lower() == lang]
+    return same_lang[0] if same_lang else None
+
+
+async def main():
+    phrases = load_phrases()
+    countries = load_countries()
+    print(f"Found {len(countries)} countries. Getting the list of voices...")
+    voices = await edge_tts.list_voices()
+    made = skipped = 0
+    missing = []
+    for c in countries:
+        name, code, greeting = c[0], c[2], c[10]
+        key = code if code in phrases else code.split("-")[0]
+        ph = phrases.get(key)
+        voice = pick_voice(name, code, voices)
+        if not voice or not ph:
+            missing.append(name)
+            print(f"  {name}: no voice available, the game will use the phone's voice")
+            continue
+        folder = os.path.join(OUT, slug(name))
+        os.makedirs(folder, exist_ok=True)
+        jobs = {f"s{i}": ph[i] for i in range(6)}
+        jobs.update({"count": ph[6], "thanks": ph[7], "hello": greeting})
+        print(f"  {name} ({voice})")
+        for fname, text in jobs.items():
+            path = os.path.join(folder, fname + ".mp3")
+            if os.path.exists(path) and os.path.getsize(path) > 0:
+                skipped += 1
+                continue
+            for attempt in range(3):
+                try:
+                    await edge_tts.Communicate(text, voice, rate="-5%").save(path)
+                    made += 1
+                    break
+                except Exception as e:
+                    if attempt == 2:
+                        print(f"    could not make {fname}: {e}")
+                    await asyncio.sleep(2)
+    print(f"\nDone. Made {made} recordings, skipped {skipped} that already existed.")
+    if missing:
+        print("No voice for: " + ", ".join(missing))
+    print(f"The recordings are in: {OUT}")
+
+
+if __name__ == "__main__":
+    asyncio.run(main())

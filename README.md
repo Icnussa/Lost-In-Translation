@@ -33,6 +33,16 @@ A party game. A visitor says a sentence in their country's language, and the Det
 
 Every time you change a file on GitHub, Render updates the game by itself.
 
+## Natural voices (recommended)
+
+Phones' built-in voices can sound robotic, and iPhones don't let websites use their better voices. `make_voices.py` records every sentence for every country with natural voices and local accents, and the game plays those recordings automatically.
+
+1. `pip install edge-tts`
+2. `python make_voices.py` (takes 5 to 10 minutes and creates `public/audio`)
+3. Upload the `public/audio` folder to the repo.
+
+Any country without a recording falls back to the phone's voice.
+
 ## Good to know
 
 - **Free plan sleep:** on Render's free plan, the server goes to sleep after 15 minutes with nobody playing. The first person to open it waits about a minute while it wakes up.
