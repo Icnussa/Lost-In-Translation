@@ -80,6 +80,11 @@ def load_countries():
     return rows
 
 
+def same_accent(voice, code, voices):
+    """Other voices with the same accent, to try if one keeps failing."""
+    return [v["ShortName"] for v in voices if v["Locale"].lower() == code.lower() and v["ShortName"] != voice]
+
+
 def pick_voice(country, code, voices):
     names = {v["ShortName"] for v in voices}
     pref = PREFERRED.get(country)
@@ -99,7 +104,7 @@ async def main():
     print(f"Found {len(countries)} countries. Getting the list of voices...")
     voices = await edge_tts.list_voices()
     made = skipped = 0
-    missing = []
+    missing, failed = [], []
     for c in countries:
         name, code, greeting = c[0], c[2], c[10]
         key = code if code in phrases else code.split("-")[0]
@@ -119,18 +124,33 @@ async def main():
             if os.path.exists(path) and os.path.getsize(path) > 0:
                 skipped += 1
                 continue
-            for attempt in range(3):
+            ok = False
+            tries = [voice, voice] + same_accent(voice, code, voices)[:2]
+            waits = [0, 20, 45, 60]
+            for attempt, v in enumerate(tries):
+                if waits[attempt]:
+                    print(f"    the voice service needs a rest, waiting {waits[attempt]} seconds...")
+                    await asyncio.sleep(waits[attempt])
                 try:
-                    await edge_tts.Communicate(text, voice, rate="-5%").save(path)
+                    await edge_tts.Communicate(text, v, rate="-5%").save(path)
                     made += 1
+                    ok = True
                     break
-                except Exception as e:
-                    if attempt == 2:
-                        print(f"    could not make {fname}: {e}")
-                    await asyncio.sleep(2)
+                except Exception:
+                    if os.path.exists(path):
+                        os.remove(path)
+            if not ok:
+                failed.append(f"{name} {fname}")
+                print(f"    skipped {fname} for now")
+            await asyncio.sleep(1.5)  # go gently so the service doesn't cut us off
     print(f"\nDone. Made {made} recordings, skipped {skipped} that already existed.")
     if missing:
         print("No voice for: " + ", ".join(missing))
+    if failed:
+        print(f"{len(failed)} recordings were skipped because the service was busy.")
+        print("Wait 10 minutes, then run  python make_voices.py  again to fill them in.")
+    else:
+        print("All recordings are done.")
     print(f"The recordings are in: {OUT}")
 
 
