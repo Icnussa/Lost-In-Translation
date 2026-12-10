@@ -304,7 +304,76 @@ const C=[
 ];
 const WORLD='Afghanistan|Albania|Algeria|Andorra|Angola|Antigua and Barbuda|Argentina|Armenia|Australia|Austria|Azerbaijan|Bahamas|Bahrain|Bangladesh|Barbados|Belarus|Belgium|Belize|Benin|Bhutan|Bolivia|Bosnia and Herzegovina|Botswana|Brazil|Brunei|Bulgaria|Burkina Faso|Burundi|Cambodia|Cameroon|Canada|Cape Verde|Central African Republic|Chad|Chile|China|Colombia|Comoros|Congo|Democratic Republic of the Congo|Costa Rica|Croatia|Cuba|Cyprus|Czech Republic|Denmark|Djibouti|Dominica|Dominican Republic|East Timor|Ecuador|Egypt|El Salvador|England|Equatorial Guinea|Eritrea|Estonia|Eswatini|Ethiopia|Fiji|Finland|France|Gabon|Gambia|Georgia|Germany|Ghana|Greece|Grenada|Guatemala|Guinea|Guinea-Bissau|Guyana|Haiti|Honduras|Hungary|Iceland|India|Indonesia|Iran|Iraq|Ireland|Israel|Italy|Ivory Coast|Jamaica|Japan|Jordan|Kazakhstan|Kenya|Kiribati|Kosovo|Kuwait|Kyrgyzstan|Laos|Latvia|Lebanon|Lesotho|Liberia|Libya|Liechtenstein|Lithuania|Luxembourg|Madagascar|Malawi|Malaysia|Maldives|Mali|Malta|Marshall Islands|Mauritania|Mauritius|Mexico|Micronesia|Moldova|Monaco|Mongolia|Montenegro|Morocco|Mozambique|Myanmar|Namibia|Nauru|Nepal|Netherlands|New Zealand|Nicaragua|Niger|Nigeria|North Korea|North Macedonia|Northern Ireland|Norway|Oman|Pakistan|Palau|Palestine|Panama|Papua New Guinea|Paraguay|Peru|Philippines|Poland|Portugal|Qatar|Romania|Russia|Rwanda|Saint Kitts and Nevis|Saint Lucia|Saint Vincent and the Grenadines|Samoa|San Marino|Sao Tome and Principe|Saudi Arabia|Scotland|Senegal|Serbia|Seychelles|Sierra Leone|Singapore|Slovakia|Slovenia|Solomon Islands|Somalia|South Africa|South Korea|South Sudan|Spain|Sri Lanka|Sudan|Suriname|Sweden|Switzerland|Syria|Taiwan|Tajikistan|Tanzania|Thailand|Togo|Tonga|Trinidad and Tobago|Tunisia|Turkey|Turkmenistan|Tuvalu|Uganda|Ukraine|United Arab Emirates|United Kingdom|United States|Uruguay|Uzbekistan|Vanuatu|Vatican City|Venezuela|Vietnam|Wales|Yemen|Zambia|Zimbabwe'.split('|');
 const ALL=[...new Set([...WORLD,...C.map(c=>c[0])])].sort((a,b)=>a.localeCompare(b));
-const CARDS={reveal:['Reveal Text','See the sentence written down'],dish:['National Dish','The country’s famous dish'],money:['Currency','The money they use'],capital:['Capital Letter','First letter of the capital city'],landmark:['Famous Landmark','Something you’d visit there'],neighbour:['A Neighbour','A country next door'],count:['Count to Five','Hear the visitor count 1 to 5'],thanks:['Thank You','Hear the visitor say thank you']};
+// More clue data per country: [flag colours, famous person, national animal, popular sport, famous drink, hemisphere, drives on]. Leave a field '' to skip that clue for the country.
+const X={
+'Italy':['Green, white and red','Leonardo da Vinci','Italian wolf','Football','Espresso','N','Right'],
+'France':['Blue, white and red','Napoleon Bonaparte','Gallic rooster','Football','Champagne','N','Right'],
+'Germany':['Black, red and gold','Albert Einstein','Eagle','Football','Beer','N','Right'],
+'Spain':['Red and yellow','Pablo Picasso','Bull','Football','Sangria','N','Right'],
+'Mexico':['Green, white and red','Frida Kahlo','Golden eagle','Football','Tequila','N','Right'],
+'Argentina':['Light blue and white','Diego Maradona','Rufous hornero (a bird)','Football','Mate','S','Right'],
+'Portugal':['Green and red','Vasco da Gama','Rooster of Barcelos','Football','Port wine','N','Right'],
+'Brazil':['Green, yellow and blue','Pelé','Jaguar','Football','Caipirinha','S','Right'],
+'Netherlands':['Red, white and blue','Vincent van Gogh','Lion','Football','Jenever (Dutch gin)','N','Right'],
+'Greece':['Blue and white','Socrates','Dolphin','Football','Ouzo','N','Right'],
+'Russia':['White, blue and red','Yuri Gagarin','Brown bear','Ice hockey','Vodka','N','Right'],
+'Japan':['White and red','Hokusai (painter of The Great Wave)','Green pheasant','Baseball','Sake','N','Left'],
+'China':['Red and yellow','Confucius','Giant panda','Table tennis','Green tea','N','Right'],
+'South Korea':['White, red, blue and black','King Sejong the Great','Tiger','Taekwondo','Soju','N','Right'],
+'India':['Saffron, white and green','Mahatma Gandhi','Bengal tiger','Cricket','Chai','N','Left'],
+'Turkey':['Red and white','Mustafa Kemal Atatürk','Grey wolf','Football','Ayran (salty yoghurt drink)','N','Right'],
+'Poland':['White and red','Marie Curie','White-tailed eagle','Football','Vodka','N','Right'],
+'Sweden':['Blue and yellow','ABBA','Moose','Ice hockey','Glögg (mulled wine)','N','Right'],
+'Egypt':['Red, white and black','Cleopatra','Eagle','Football','Hibiscus tea','N','Right'],
+'Thailand':['Red, white and blue','Lisa from BLACKPINK','Elephant','Muay Thai','Thai iced tea','N','Left'],
+'Vietnam':['Red and yellow','Ho Chi Minh','Water buffalo','Football','Iced coffee with condensed milk','N','Right'],
+'Indonesia':['Red and white','','Komodo dragon','Badminton','Kopi (strong coffee)','E','Left'],
+'Canada':['Red and white','Wayne Gretzky','Beaver','Ice hockey','Caesar (a tomato cocktail)','N','Right'],
+'Austria':['Red and white','Wolfgang Amadeus Mozart','Eagle','Skiing','Almdudler (herbal soft drink)','N','Right'],
+'Ukraine':['Blue and yellow','Andriy Shevchenko','Nightingale','Football','Horilka','N','Right'],
+'Israel':['Blue and white','Gal Gadot','Hoopoe (a bird)','Football','Limonana (mint lemonade)','N','Right'],
+'Philippines':['Blue, red, white and yellow','Manny Pacquiao','Philippine eagle','Basketball','Calamansi juice','N','Right'],
+'Finland':['Blue and white','Kimi Räikkönen','Brown bear','Ice hockey','Coffee (they drink the most in the world)','N','Right'],
+'Hungary':['Red, white and green','Harry Houdini','Turul (a mythical bird)','Water polo','Pálinka (fruit brandy)','N','Right'],
+'Czech Republic':['White, red and blue','Jaromír Jágr','Double-tailed lion','Ice hockey','Pilsner beer','N','Right'],
+'Romania':['Blue, yellow and red','Nadia Comăneci','Lynx','Football','Țuică (plum brandy)','N','Right'],
+'Denmark':['Red and white','Hans Christian Andersen','Mute swan','Handball','Akvavit','N','Right'],
+'Norway':['Red, white and blue','Roald Amundsen','Moose','Cross-country skiing','Akevitt','N','Right'],
+'Iceland':['Blue, white and red','Björk','Gyrfalcon','Handball','Brennivín','N','Right'],
+'Croatia':['Red, white and blue','Luka Modrić','Pine marten','Football','Rakija','N','Right'],
+'Serbia':['Red, blue and white','Novak Djokovic','Grey wolf','Basketball','Rakija','N','Right'],
+'Bulgaria':['White, green and red','Hristo Stoichkov','Lion','Football','Rakia','N','Right'],
+'Slovakia':['White, blue and red','Peter Sagan','','Ice hockey','Slivovica (plum brandy)','N','Right'],
+'Lithuania':['Yellow, green and red','Arvydas Sabonis','White stork','Basketball','Gira (bread drink)','N','Right'],
+'Latvia':['Dark red and white','Kristaps Porziņģis','White wagtail','Ice hockey','Riga Black Balsam','N','Right'],
+'Estonia':['Blue, black and white','Arvo Pärt','Barn swallow','Basketball','Vana Tallinn liqueur','N','Right'],
+'Georgia':['White and red','Khvicha Kvaratskhelia','','Rugby','Wine (it may be where wine began)','N','Right'],
+'Armenia':['Red, blue and orange','Henrikh Mkhitaryan','','Chess','Armenian brandy','N','Right'],
+'Iran':['Green, white and red','Hafez (poet)','Persian cheetah','Football','Tea','N','Right'],
+'Pakistan':['Green and white','Wasim Akram','Markhor (a wild goat)','Cricket','Lassi','N','Left'],
+'Bangladesh':['Green and red','Shakib Al Hasan','Bengal tiger','Cricket','Tea','N','Left'],
+'Malaysia':['Red, white, blue and yellow','Michelle Yeoh','Malayan tiger','Badminton','Teh tarik (pulled tea)','N','Left'],
+'Cambodia':['Blue, red and white','','Kouprey (a wild ox)','Kun Khmer (kickboxing)','Sugar palm juice','N','Right'],
+'Mongolia':['Red and blue','Genghis Khan','Przewalski’s horse','Wrestling','Airag (fermented mare’s milk)','N','Right'],
+'Nepal':['Crimson and blue','Tenzing Norgay','Cow','Volleyball','Chiya (milk tea)','N','Left'],
+'Sri Lanka':['Maroon, gold, green and orange','Muttiah Muralitharan','Sri Lanka junglefowl','Cricket','Ceylon tea','N','Left'],
+'Myanmar':['Yellow, green and red','','','Chinlone (a ball game)','Tea','N','Right'],
+'Ethiopia':['Green, yellow and red','Haile Gebrselassie','Lion','Running','Coffee','N','Right'],
+'Kenya':['Black, red, green and white','Eliud Kipchoge','Lion','Running','Chai','E','Left'],
+'South Africa':['Red, green, blue, yellow, black and white','Nelson Mandela','Springbok','Rugby','Rooibos tea','S','Left'],
+'Saudi Arabia':['Green and white','','Arabian camel','Football','Arabic coffee','N','Right'],
+'Morocco':['Red and green','Achraf Hakimi','Barbary lion','Football','Mint tea','N','Right'],
+'Lebanon':['Red, white and green','Keanu Reeves (born in its capital)','','Basketball','Arak','N','Right'],
+'Chile':['Red, white and blue','Pablo Neruda','Andean condor','Football','Pisco sour','S','Right'],
+'Colombia':['Yellow, blue and red','Shakira','Andean condor','Football','Coffee','N','Right'],
+'Peru':['Red and white','Mario Vargas Llosa','Vicuña','Football','Inca Kola','S','Right'],
+'Cuba':['Blue, white and red','Celia Cruz','Cuban trogon (a bird)','Baseball','Mojito','N','Right'],
+'Taiwan':['Red, blue and white','Jay Chou','Formosan black bear','Baseball','Bubble tea','N','Right'],
+'Wales':['Green, white and red','Tom Jones','Red dragon','Rugby','Tea','N','Left'],
+'Albania':['Red and black','Mother Teresa','Golden eagle','Football','Raki','N','Right']
+};
+const CARDS={reveal:['Reveal Text','See the sentence written down'],dish:['National Dish','The country’s famous dish'],money:['Currency','The money they use'],capital:['Capital Letter','First letter of the capital city'],landmark:['Famous Landmark','Something you’d visit there'],neighbour:['A Neighbour','A country next door'],count:['Count to Five','Hear the visitor count 1 to 5'],thanks:['Thank You','Hear the visitor say thank you'],hello:['Say Hello','Hear a quick hello'],flag:['Flag Colours','The colours on their flag'],person:['Famous Person','Someone famous from there'],animal:['National Animal','Their national animal'],sport:['Favourite Sport','What they love to play and watch'],drink:['Famous Drink','What they like to drink'],hemi:['Hemisphere','North or south of the equator'],drive:['Driving Side','Which side of the road they drive on'],letters:['Name Length','How many letters in the country\u2019s name'],last:['Last Letter','The last letter of the country\u2019s name']};
+const XI={flag:0,person:1,animal:2,sport:3,drink:4,hemi:5,drive:6};
 const DEF_SENT='Hello! Can you guess which country I come from?';
 const ICON={
  plane:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 15.5v-2l-8-5V3.8a1.5 1.5 0 0 0-3 0v4.7l-8 5v2l8-2.5v5.2L7.5 19.7V21l4-1 4 1v-1.3L13 18.2V13z"/></svg>',
@@ -430,7 +499,7 @@ async function startRound(){
  const ci=fresh[rnd(fresh.length)];used.push(ci);
  const ni=Math.max(1,Math.min(S.imp,pl.length-2));const imp=shuffle(pl.map(p=>p.p)).slice(0,ni);
  const t=phrase(C[ci]);
- const avail=Object.keys(CARDS).filter(k=>!(k==='reveal'&&C[ci][9])&&!(k==='count'&&!t.cnt)&&!(k==='thanks'&&!t.thx));
+ const avail=Object.keys(CARDS).filter(k=>!(k==='reveal'&&C[ci][9])&&!(k==='count'&&!t.cnt)&&!(k==='thanks'&&!t.thx)&&!(k in XI&&!(X[C[ci][0]]||[])[XI[k]]));
  for(const p of pl)if(!(p.p in G.sc))G.sc[p.p]=0;
  G={...G,ph:'role',rid:G.rid+1,round:G.round+1,ci,imp,tx:t.tx,en:t.en,cnt:t.cnt,thx:t.thx,opts:shuffle(avail).slice(0,3),card:null,guess:null,ok:null,out:null,caught:null,pts:{},end:0,over:false,st:stSum(),pl};
  busy='';pres();render();
@@ -546,8 +615,8 @@ function play(g){
 }
 function clue(g){const c=C[g.ci],k=g.card;let body;
  if(k==='reveal')body=`<p class="v">${esc(g.tx)}</p>`;
- else if(k==='count'||k==='thanks')body=host?`<button class="btn" data-a="sayclue">${ICON.play}${speaking?'Playing…':'Play Clue'}</button>`:`<p class="v" style="font-size:20px">Listen to ${esc(g.hn)}’s phone</p>`;
- else{const val={dish:c[3],money:c[4],capital:Array.from(c[5])[0]+'…',landmark:c[6],neighbour:c[7]}[k];body=`<p class="v">${esc(val)}</p>`}
+ else if(k==='count'||k==='thanks'||k==='hello')body=host?`<button class="btn" data-a="sayclue">${ICON.play}${speaking?'Playing…':'Play Clue'}</button>`:`<p class="v" style="font-size:20px">Listen to ${esc(g.hn)}’s phone</p>`;
+ else{const x=X[c[0]]||[],nm=c[0].replace(/[^\p{L}]/gu,''),words=c[0].split(' ').length;const val={dish:c[3],money:c[4],capital:Array.from(c[5])[0]+'…',landmark:c[6],neighbour:c[7],flag:x[0],person:x[1],animal:x[2],sport:x[3],drink:x[4],hemi:x[5]==='S'?'Southern Hemisphere':x[5]==='E'?'Right on the equator':'Northern Hemisphere',drive:'Drives on the '+String(x[6]).toLowerCase(),letters:nm.length+' letters'+(words>1?` (${words} words)`:''),last:'\u2026'+nm.slice(-1).toUpperCase()}[k];body=`<p class="v">${esc(val)}</p>`}
  return `<div class="clue"><p class="k">Clue: ${CARDS[k][0]}</p>${body}</div>`}
 function sugHtml(){const n=norm(q.trim());if(!n)return'';
  const hits=ALL.filter(x=>{const a=norm(x);return a.startsWith(n)||a.split(/[\s-]+/).some(w=>w.startsWith(n))}).slice(0,6);
@@ -632,7 +701,7 @@ app.addEventListener('click',e=>{
   case 'revote':{if(!G)break;for(const id in LV)if(LV[id].r===G.rid)delete LV[id][k];render();break}
   case 'peek':peek=!peek;render();break;
   case 'say':if(g)say(g.tx,C[g.ci][2]);break;
-  case 'sayclue':if(g)say(g.card==='count'?g.cnt:g.thx,C[g.ci][2]);break;
+  case 'sayclue':if(g)say(g.card==='count'?g.cnt:g.card==='hello'?C[g.ci][10]:g.thx,C[g.ci][2]);break;
   case 'card':setV({card:k});break;
   case 'vote':q='';if(local)lastVoter=turnId(g);setV({guess:t.dataset.c});break;
   case 'unvote':if(local){if(lastVoter&&LV[lastVoter]){delete LV[lastVoter].guess;lastVoter=null;render()}}else setV({guess:null});break;
