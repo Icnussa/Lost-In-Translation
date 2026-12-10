@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lost in Translation</title>
+<meta name="claude:search" content="Lost in Translation is a multiplayer party game played on everyone's own phone. A visitor speaks a sentence in their country's language and the Detectives work together to guess the country, while a secret Imposter who knows the answer tries to lead them astray. Players join a room with a code, flip a role card, vote on a clue card, search and vote for a country, then vote out the Imposter. Styled like a night-time airport: a split-flap arrivals board, boarding-pass cards, charcoal with yellow and red.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: loud, playful party game; big type, few words, thumbs first.
+IDEA: a visitor at the door speaking a foreign sentence; a deck of role cards, one marked in red.
+PICTURE: a big speech bubble of mixed greetings on the home screen; flip cards in each player's colour.
+COLOUR and TYPE: charcoal #141416, white, yellow #FFE556, imposter red #E5262E, no green; Archivo Black titles, Rubik body.
+LAYOUT: one centred phone-width column on every screen.
+*/
+:root{color-scheme:dark;--bg:#141416;--panel:#1f1f23;--soft:#26262b;--line:#36363d;--ink:#fff;--mute:#a6a6ad;--y:#FFE556;--red:#E5262E;--char:#141416}
+*{box-sizing:border-box;min-width:0}
+html,body{min-height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 10% 0%,#FFE5560f,transparent 36%),radial-gradient(circle at 100% 60%,#E5262E1c,transparent 32%)}
+h1,h2,.disp{font-family:"Archivo Black",Rubik,sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#app{max-width:480px;margin:0 auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;padding:max(12px,env(safe-area-inset-top)) 18px max(18px,env(safe-area-inset-bottom))}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px;margin-bottom:10px}
+.brand{display:grid;font-family:"Archivo Black";line-height:1.05;white-space:nowrap}.brand small{font-size:11px;color:var(--mute)}.brand b{font-weight:400;font-size:16px;color:var(--y)}
+.brand b{color:var(--y);font-weight:400}
+.ico{min-width:44px;height:44px;padding:0 12px;border-radius:22px;display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--soft);border:2px solid var(--line);font-weight:800;font-size:14px}
+.ico.arm{background:var(--red);border-color:var(--red)}
+.codechip{white-space:nowrap;font-family:"Archivo Black";font-size:14px;padding:7px 12px;border-radius:12px;background:var(--soft);color:var(--y);border:2px solid var(--line)}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;padding:12px 20px;border-radius:16px;font-weight:800;font-size:18px;background:var(--y);color:var(--char);border:2.5px solid #000;box-shadow:0 4px 0 #000;transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #000}
+.btn:disabled{opacity:.4;cursor:default;transform:none}
+.btn.alt{background:var(--panel);color:var(--ink);border-color:var(--line)}
+.btn.red{background:var(--red);color:#fff}
+.btn svg{width:22px;height:22px}
+.stack{display:grid;gap:12px}
+.mute{color:var(--mute)}.note{font-size:14px;color:var(--mute)}
+.err{color:#ff8a8f;font-weight:800;font-size:14px}
+.foot{position:sticky;bottom:0;padding:14px 0 4px;background:linear-gradient(transparent,var(--bg) 28%);margin-top:auto;z-index:5;display:grid;gap:10px}
+.sec{padding:16px;border-radius:20px;background:var(--panel);border:2px solid var(--line);display:grid;gap:12px}
+.lab{font-weight:800;font-size:14px;display:block;margin-bottom:6px}
+input[type=text]{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--soft);border:2px solid var(--line);border-radius:12px;padding:11px 12px;min-height:50px}
+input#code{font-family:"Archivo Black";font-size:24px;letter-spacing:6px;text-transform:uppercase;text-align:center}
+h2{font-size:32px}h2 .r{color:var(--red)}h2 .y{color:var(--y)}
+</style>
+<div id="app"><div style="flex:1;display:grid;place-items:center;text-align:center"><h1 class="disp" style="font-size:40px">LOST IN <span style="color:#FFE556">TRANSLATION</span></h1></div></div>
+
+<style>
+/* home: night airport. Split-flap title, arrivals board, boarding pass */
+.home{flex:1;display:flex;flex-direction:column;justify-content:center;gap:20px;padding:4px 0 8px}
+.hero{display:grid;gap:12px;justify-items:center;text-align:center}
+.kick{font-weight:700;font-size:14px;color:var(--mute)}
+.logo{display:grid;gap:10px;justify-items:center;width:100%}
+.logo .sm{font-family:"Archivo Black";font-size:clamp(20px,6vw,26px);color:var(--y);line-height:1}
+.flaps{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:clamp(2px,.8vw,4px);width:100%;perspective:600px}
+.flaps i{font-style:normal;position:relative;display:grid;place-items:center;aspect-ratio:.7;border-radius:6px;background:linear-gradient(#2d2d33 0 50%,#232328 50%);color:#f4f1e8;font-family:"Archivo Black";font-size:clamp(17px,6.4vw,34px);line-height:1;box-shadow:0 4px 0 #000,inset 0 1px 0 #ffffff18;animation:flap .55s cubic-bezier(.3,1.4,.5,1) var(--d) both;transform-origin:50% 50%}
+.flaps i::after{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:#0000008c}
+.flaps i.lost{color:#fff;background:linear-gradient(#ec3a41 0 50%,#d8232b 50%);transform:rotate(-9deg) translateY(5px);animation:flap .55s cubic-bezier(.3,1.4,.5,1) var(--d) both,wob 3.2s ease-in-out 1.2s infinite}
+@keyframes flap{from{transform:rotateX(-100deg);opacity:0}}
+@keyframes wob{0%,100%{transform:rotate(-9deg) translateY(5px)}50%{transform:rotate(-4deg) translateY(2px)}}
+.board{border-radius:18px;background:#0b0b0d;border:2px solid #2a2a30;padding:10px 10px 12px;display:grid;gap:6px;box-shadow:0 14px 34px #000a,inset 0 0 0 1px #ffffff08}
+.bh,.br{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,.9fr) minmax(0,.9fr);gap:8px;align-items:center}
+.bh{font-size:12px;font-weight:800;color:#8d8d95;padding:2px 8px 4px}
+.bh span:first-child{display:flex;align-items:center;gap:6px;color:var(--y)}
+.bh svg{width:16px;height:16px}
+.br{padding:9px 8px;border-radius:8px;background:linear-gradient(#19191d 0 50%,#151518 50%);box-shadow:inset 0 -1px 0 #000}
+.br span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.br .say{color:#f4f1e8;font-weight:700;font-size:17px}
+.br .frm{font-family:"Archivo Black";color:var(--y);font-size:15px;letter-spacing:3px}
+.br .st{font-size:12px;font-weight:800;color:#9ED8FF;text-align:right}
+.br .st.r{color:#ff5a60}
+.br.flip span{animation:rf .42s ease}
+@keyframes rf{0%{transform:rotateX(0)}45%{transform:rotateX(90deg);opacity:.2}100%{transform:none}}
+.tagline{text-align:center;font-weight:800;font-size:18px;text-wrap:balance}.tagline span{color:#ff6a70}
+.ticket{position:relative;display:grid;gap:12px;padding:18px 18px 20px;border-radius:22px;background:linear-gradient(160deg,#25252b,#1c1c20);border:2px solid var(--line);box-shadow:0 12px 28px #0008}
+.tk-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tk-top span{font-weight:800;font-size:13px;color:var(--mute)}
+.tk-top b{font-family:"Archivo Black";font-weight:400;font-size:13px;color:var(--y)}
+.tk-cut{position:relative;height:0;border-top:2px dashed var(--line);margin:6px -18px}
+.tk-cut::before,.tk-cut::after{content:"";position:absolute;top:-13px;width:24px;height:24px;border-radius:50%;background:var(--bg);border:2px solid var(--line)}
+.tk-cut::before{left:-13px}.tk-cut::after{right:-13px}
+.joinrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}.joinrow .btn{width:auto}
+.pp{display:grid;grid-template-columns:48px minmax(0,1fr) 24px;align-items:center;gap:14px;width:100%;text-align:left;padding:14px 16px;border-radius:22px;background:var(--panel);border:2px solid var(--line)}
+.pp:active{transform:translateY(2px)}
+.pp .ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:#2d1a1b;color:#ff6a70;border:2px solid #4a2427}
+.pp svg{width:24px;height:24px}
+.pp b{display:block;font-size:18px}.pp small{color:var(--mute);font-size:14px}
+.pp .ar{color:var(--mute)}
+</style>
+
+<style>
+/* lobby */
+.bigcode{text-align:center;padding:18px;border-radius:24px;background:var(--panel);border:2px solid var(--line)}
+.bigcode b{color:var(--y)}.bigcode small{color:var(--mute)}
+.bigcode small{display:block;font-weight:800;font-size:14px}
+.bigcode b{display:block;font-family:"Archivo Black";font-size:clamp(48px,16vw,72px);letter-spacing:8px;line-height:1.1;font-weight:400}
+.plist{display:flex;flex-wrap:wrap;gap:8px}
+.pc{display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:30px;background:var(--soft);font-weight:800;font-size:15px}
+.pc i{width:24px;height:24px;border-radius:50%;border:2px solid #000;flex:none}
+.pc em{font-style:normal;font-size:11px;padding:2px 7px;border-radius:10px;border:1.5px solid var(--y);color:var(--y)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.row b{font-size:16px}
+.step{display:flex;align-items:center;gap:6px}
+.step button{width:44px;height:44px;border-radius:12px;background:var(--soft);border:2px solid var(--line);font-size:22px;font-weight:800}
+.step button:disabled{opacity:.35}
+.step output{min-width:54px;text-align:center;font-family:"Archivo Black";font-size:20px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;padding:5px;border-radius:14px;background:var(--soft)}
+.seg button{min-height:44px;padding:0 12px;border-radius:10px;font-weight:800;font-size:15px}
+.seg button[aria-pressed=true]{background:#38383f;color:var(--y);box-shadow:inset 0 0 0 2px #FFE55699}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:6px 12px;border-radius:30px;background:var(--soft);border:2px solid var(--line);font-weight:800;font-size:14px}
+.chip.r{border-color:var(--red);color:#ff8a8f}
+details.how{border-radius:20px;background:var(--panel);border:2px solid var(--line);padding:2px 16px}
+details.how summary{min-height:48px;display:flex;align-items:center;font-weight:800;cursor:pointer}
+details.how ol{margin:0 0 14px;padding-left:20px;display:grid;gap:6px;font-size:15px}
+.wait{flex:1;display:grid;place-items:center;text-align:center;gap:14px;align-content:center}
+.dots{display:inline-flex;gap:6px}.dots i{width:10px;height:10px;border-radius:50%;background:var(--y);animation:dp 1.2s infinite}.dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}
+@keyframes dp{50%{opacity:.25;transform:scale(.7)}}
+</style>
+
+<style>
+/* role card */
+.card{perspective:1400px;width:min(100%,calc(58vh*.7),calc(58dvh*.7));aspect-ratio:.7;margin:6px auto 0;cursor:pointer;outline:none}
+.card .inner{position:relative;width:100%;height:100%;transition:transform .6s cubic-bezier(.3,.7,.3,1.15);transform-style:preserve-3d}
+.card.flip .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:28px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;border:3px solid #000;box-shadow:0 10px 0 #000}
+.front{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:26px;text-align:center;color:var(--char);background-image:repeating-linear-gradient(-45deg,#ffffff38 0 14px,transparent 14px 28px)}
+.front::after{content:"";position:absolute;inset:12px;border-radius:18px;border:2px solid #0003;pointer-events:none}
+.front .pip{position:absolute;top:24px;left:24px;font-weight:800;font-size:13px}
+.front svg{width:min(42%,150px)}
+.front .pname{font-family:"Archivo Black";font-size:clamp(30px,9vw,44px);line-height:1.05;overflow-wrap:anywhere}
+.front .tap{font-weight:800;font-size:15px;padding:9px 18px;border-radius:30px;background:var(--char);color:#fff}
+.back{transform:rotateY(180deg);background:#1b1b1f;background-image:radial-gradient(#ffffff10 1.5px,transparent 1.6px);background-size:16px 16px;display:flex;flex-direction:column}
+.back .band{height:48px;flex:none;border-bottom:3px solid #000;display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--char);padding:0 16px;white-space:nowrap;overflow:hidden}
+.back .body{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:18px;text-align:center}
+.rk{font-family:"Archivo Black";font-size:clamp(34px,10vw,46px);line-height:1}
+.rk.imp{color:var(--red)}.rk.det{color:var(--y)}
+.cn{font-family:"Archivo Black";font-size:clamp(28px,8.5vw,40px);line-height:1.05;overflow-wrap:anywhere}
+.ln{font-weight:800;color:var(--mute)}
+.mt{font-size:15px;padding:6px 12px;border-radius:12px;border:2px dashed var(--red)}
+.sm{font-size:13px;color:var(--mute);max-width:30ch}
+.sm2{font-size:17px;font-weight:700;max-width:26ch}
+.back .hide{font-size:13px;font-weight:800;color:#77777e;padding:0 0 14px;text-align:center}
+.mine{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:var(--panel);border:2px solid var(--line)}
+.mine.imp{border-color:var(--red)}
+.mine b{font-family:"Archivo Black";font-weight:400}
+</style>
+
+<style>
+/* play */
+.listen{display:grid;justify-items:center;gap:12px;padding:20px 16px;border-radius:24px;background:var(--panel);border:2px solid var(--line);text-align:center}
+.playbig{width:132px;height:132px;border-radius:50%;display:grid;place-items:center;background:var(--y);color:var(--char);border:3px solid #000;box-shadow:0 8px 0 #000}
+.playbig:active{transform:translateY(4px);box-shadow:0 3px 0 #000}
+.playbig svg{width:58px;height:58px;margin-left:8px}
+.playbig.on{background:var(--red);color:#fff;animation:pl 1s ease-in-out infinite}
+@keyframes pl{50%{transform:scale(1.05)}}
+.spk{width:64px;height:64px;color:var(--y)}
+.tmr{font-family:"Archivo Black";font-size:22px;font-variant-numeric:tabular-nums}
+.tmr.low{color:var(--red)}
+.cards3{display:grid;gap:10px}
+.cv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;text-align:left;padding:14px;border-radius:18px;background:var(--panel);border:2.5px solid var(--line);min-height:72px}
+.cv[aria-pressed=true]{border-color:#FFE556b3;background:#26251f}
+.cv b{display:block;font-size:18px}.cv small{color:var(--mute);font-size:14px}
+.vd{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;max-width:120px}
+.vd i{width:20px;height:20px;border-radius:50%;border:2px solid #000}
+.clue{padding:16px;border-radius:20px;background:var(--panel);border:2.5px solid #FFE55680;display:grid;gap:6px;text-align:center}
+.clue .k{font-weight:800;font-size:14px;color:var(--y)}
+.clue .v{font-family:"Archivo Black";font-size:clamp(24px,7vw,32px);line-height:1.15;overflow-wrap:anywhere}
+.srch{position:relative}
+#sug{display:grid;gap:6px;margin-top:6px}
+#sug button{text-align:left;padding:12px 14px;min-height:48px;border-radius:12px;background:var(--soft);border:2px solid var(--line);font-weight:700;font-size:16px}
+#sug button mark{background:none;color:var(--y)}
+.tal{display:grid;gap:8px}
+.tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;border-radius:14px;background:var(--panel);border:2px solid var(--line);position:relative;overflow:hidden}
+.tr.me{border-color:#FFE55699}
+.tr .fill{position:absolute;inset:0 auto 0 0;background:#ffffff12}
+.tr>*{position:relative}
+.tr b{font-size:17px}.tr small{display:block;color:var(--mute);font-size:13px}
+.tr .n{font-family:"Archivo Black";font-size:22px}
+.pv{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.pv button{display:flex;align-items:center;gap:10px;padding:10px 12px;min-height:56px;border-radius:14px;background:var(--panel);border:2.5px solid var(--line);font-weight:800;text-align:left}
+.pv button[aria-pressed=true]{border-color:var(--red);background:#2d1a1b}
+.pv i{width:24px;height:24px;border-radius:50%;border:2px solid #000;flex:none}
+</style>
+
+<style>
+/* result */
+.verdict{text-align:center;display:grid;gap:8px;padding:8px 0}
+.verdict .big{font-family:"Archivo Black";font-size:clamp(40px,13vw,60px);line-height:1}
+.verdict .big.ok{color:var(--y)}.verdict .big.no{color:var(--red)}
+.ans{border-radius:22px;background:var(--panel);border:2px solid var(--line);overflow:hidden}
+.ans .t{padding:18px 16px;display:grid;gap:4px;text-align:center}
+.ans .t small{font-weight:800;color:var(--mute);font-size:14px}
+.ans .t b{font-family:"Archivo Black";font-weight:400;font-size:clamp(34px,10vw,48px);line-height:1.05}
+.ans .m{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));border-top:2px solid var(--line)}
+.ans .m div{padding:12px;display:grid;gap:2px}
+.ans .m div+div{border-left:2px solid var(--line)}
+.ans .m small{font-size:13px;color:var(--mute);font-weight:700}
+.ans .m b{font-weight:800;overflow-wrap:anywhere}
+.said{font-size:17px;padding:12px 16px;border-top:2px solid var(--line);text-align:center}
+.sb{display:grid;gap:8px}
+.sr{display:grid;grid-template-columns:28px minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:10px 12px;border-radius:14px;background:var(--panel);border:2px solid var(--line)}
+.sr.top{border-color:#FFE55699}
+.sr i{width:24px;height:24px;border-radius:50%;border:2px solid #000}
+.sr b{font-weight:800}.sr em{font-style:normal;font-size:11px;padding:2px 7px;border-radius:10px;background:var(--red);color:#fff;margin-left:6px}
+.sr .p{font-weight:800;color:var(--y);font-size:14px}
+.sr .s{font-family:"Archivo Black";font-size:22px;min-width:30px;text-align:right}
+.crown{text-align:center;display:grid;gap:6px}
+.crown b{font-family:"Archivo Black";font-weight:400;font-size:clamp(36px,11vw,52px);color:var(--y);line-height:1.05}
+.lines{display:grid;gap:6px}
+.lines button{text-align:left;padding:10px 12px;min-height:46px;border-radius:12px;background:var(--soft);border:2px solid var(--line);font-weight:700;font-size:15px}
+.lines button[aria-pressed=true]{border-color:#FFE556b3;color:var(--y)}
+.said small{display:block;color:var(--mute);font-size:14px;margin-top:4px}
+/* one phone */
+.turn{text-align:center;display:grid;gap:2px;padding:12px;border-radius:16px;background:var(--soft)}
+.turn small{color:var(--mute);font-weight:700;font-size:13px}.turn b{font-family:"Archivo Black";font-weight:400;font-size:24px}
+.brag{text-align:center;padding:12px;border-radius:16px;border:2px dashed #FFE55680;font-weight:700}.brag b{color:var(--y)}
+.nrow{display:grid;grid-template-columns:28px minmax(0,1fr) 44px;gap:8px;align-items:center}
+.nrow i{width:24px;height:24px;border-radius:50%;border:2px solid #000}
+.x{width:44px;height:44px;border-radius:12px;background:var(--soft);border:2px solid var(--line);font-size:22px}
+.addp{width:100%;min-height:50px;border-radius:14px;border:2px dashed var(--line);font-weight:800;color:var(--mute)}
+</style>
+
+<script src="phrases.js"></script>
+<script>
+{
+const COLS=['#FFE556','#4FC3F7','#C7A6FF','#FF9FC6','#FFB74D','#FF8A65','#A9B8FF','#9ED8FF','#E6C36A','#F7B7A3','#E7A6E8','#FFD3A1'];
+// [country, language, voice code, national dish, currency, capital, landmark, neighbour, easy, unique script, fallback greeting]
+const C=[
+['Italy','Italian','it-IT','Pizza Napoletana','Euro','Rome','The Colosseum','France',1,0,'Ciao, come stai?'],
+['France','French','fr-FR','Coq au vin','Euro','Paris','The Eiffel Tower','Belgium',1,0,'Bonjour, comment ça va ?'],
+['Germany','German','de-DE','Bratwurst','Euro','Berlin','Brandenburg Gate','Poland',1,0,'Hallo, wie geht es dir?'],
+['Spain','Spanish','es-ES','Paella','Euro','Madrid','La Sagrada Família','Portugal',1,0,'Hola, ¿qué tal?'],
+['Mexico','Spanish','es-MX','Tacos','Mexican peso','Mexico City','Chichén Itzá','United States',1,0,'Hola, ¿cómo estás?'],
+['Argentina','Spanish','es-AR','Asado','Argentine peso','Buenos Aires','Iguazú Falls','Chile',1,0,'Hola, ¿cómo andás?'],
+['Portugal','Portuguese','pt-PT','Bacalhau (salt cod)','Euro','Lisbon','Belém Tower','Spain',1,0,'Olá, como estás?'],
+['Brazil','Portuguese','pt-BR','Feijoada','Real','Brasília','Christ the Redeemer','Argentina',1,0,'Oi, tudo bem?'],
+['Netherlands','Dutch','nl-NL','Stamppot','Euro','Amsterdam','Kinderdijk windmills','Belgium',1,0,'Hallo, hoe gaat het?'],
+['Greece','Greek','el-GR','Moussaka','Euro','Athens','The Acropolis','Albania',1,1,'Γεια σου, τι κάνεις;'],
+['Russia','Russian','ru-RU','Pelmeni','Ruble','Moscow','Red Square','Kazakhstan',1,0,'Привет, как дела?'],
+['Japan','Japanese','ja-JP','Sushi','Yen','Tokyo','Mount Fuji','South Korea (across the sea)',1,1,'こんにちは、お元気ですか？'],
+['China','Mandarin Chinese','zh-CN','Peking duck','Yuan (renminbi)','Beijing','The Great Wall','Mongolia',1,0,'你好，你好吗？'],
+['South Korea','Korean','ko-KR','Kimchi','Won','Seoul','Gyeongbokgung Palace','North Korea',1,1,'안녕하세요, 잘 지내세요?'],
+['India','Hindi','hi-IN','Butter chicken','Rupee','New Delhi','The Taj Mahal','Pakistan',1,0,'नमस्ते, आप कैसे हैं?'],
+['Turkey','Turkish','tr-TR','Kebab','Lira','Ankara','Hagia Sophia','Greece',1,0,'Merhaba, nasılsın?'],
+['Poland','Polish','pl-PL','Pierogi','Złoty','Warsaw','Wawel Castle','Germany',1,0,'Cześć, jak się masz?'],
+['Sweden','Swedish','sv-SE','Meatballs','Krona','Stockholm','The Vasa ship museum','Norway',1,0,'Hej, hur mår du?'],
+['Egypt','Arabic','ar-EG','Koshari','Egyptian pound','Cairo','The Pyramids of Giza','Libya',1,0,'أهلاً، إزيك؟'],
+['Thailand','Thai','th-TH','Pad thai','Baht','Bangkok','The Grand Palace','Cambodia',1,1,'สวัสดีครับ สบายดีไหมครับ'],
+['Vietnam','Vietnamese','vi-VN','Phở','Đồng','Hanoi','Ha Long Bay','Cambodia',1,0,'Xin chào, bạn có khỏe không?'],
+['Indonesia','Indonesian','id-ID','Nasi goreng','Rupiah','Jakarta','Borobudur temple','Malaysia',1,0,'Halo, apa kabar?'],
+['Canada','French (Québec)','fr-CA','Poutine','Canadian dollar','Ottawa','Niagara Falls','United States',0,0,'Bonjour, comment ça va?'],
+['Austria','German','de-AT','Wiener schnitzel','Euro','Vienna','Schönbrunn Palace','Germany',0,0,'Servus, wie geht es dir?'],
+['Ukraine','Ukrainian','uk-UA','Borscht','Hryvnia','Kyiv','St Sophia Cathedral','Poland',0,0,'Привіт, як справи?'],
+['Israel','Hebrew','he-IL','Falafel','Shekel','Jerusalem','The Western Wall','Jordan',0,1,'שלום, מה שלומך?'],
+['Philippines','Filipino','fil-PH','Adobo','Peso','Manila','The Chocolate Hills','Malaysia (across the sea)',0,0,'Kumusta ka?'],
+['Finland','Finnish','fi-FI','Karelian pies','Euro','Helsinki','Santa Claus Village','Sweden',0,0,'Hei, mitä kuuluu?'],
+['Hungary','Hungarian','hu-HU','Goulash','Forint','Budapest','The Parliament building','Austria',0,0,'Szia, hogy vagy?'],
+['Czech Republic','Czech','cs-CZ','Svíčková (beef in cream sauce)','Koruna','Prague','Charles Bridge','Slovakia',0,0,'Ahoj, jak se máš?'],
+['Romania','Romanian','ro-RO','Sarmale (cabbage rolls)','Leu','Bucharest','Bran Castle','Hungary',0,0,'Salut, ce mai faci?'],
+['Denmark','Danish','da-DK','Smørrebrød','Krone','Copenhagen','The Little Mermaid statue','Germany',0,0,'Hej, hvordan har du det?'],
+['Norway','Norwegian','nb-NO','Fårikål (lamb and cabbage)','Krone','Oslo','Geirangerfjord','Sweden',0,0,'Hei, hvordan har du det?'],
+['Iceland','Icelandic','is-IS','Hákarl (fermented shark)','Króna','Reykjavík','The Blue Lagoon','Greenland (across the sea)',0,0,'Halló, hvað segirðu?'],
+['Croatia','Croatian','hr-HR','Black risotto','Euro','Zagreb','Dubrovnik old town','Slovenia',0,0,'Bok, kako si?'],
+['Serbia','Serbian','sr-RS','Pljeskavica','Dinar','Belgrade','Belgrade Fortress','Hungary',0,0,'Здраво, како си?'],
+['Bulgaria','Bulgarian','bg-BG','Banitsa','Euro (until recently the lev)','Sofia','Rila Monastery','Romania',0,0,'Здравей, как си?'],
+['Slovakia','Slovak','sk-SK','Bryndzové halušky','Euro','Bratislava','Spiš Castle','Czech Republic',0,0,'Ahoj, ako sa máš?'],
+['Lithuania','Lithuanian','lt-LT','Cepelinai (potato dumplings)','Euro','Vilnius','The Hill of Crosses','Latvia',0,0,'Labas, kaip sekasi?'],
+['Latvia','Latvian','lv-LV','Grey peas with bacon','Euro','Riga','House of the Blackheads','Estonia',0,0,'Sveiki, kā tev iet?'],
+['Estonia','Estonian','et-EE','Verivorst (blood sausage)','Euro','Tallinn','Tallinn old town','Latvia',0,0,'Tere, kuidas läheb?'],
+['Georgia','Georgian','ka-GE','Khachapuri','Lari','Tbilisi','Gergeti Trinity Church','Armenia',0,1,'გამარჯობა, როგორ ხარ?'],
+['Armenia','Armenian','hy-AM','Khorovats (barbecue)','Dram','Yerevan','Views of Mount Ararat','Georgia',0,1,'Բարև, ինչպե՞ս ես։'],
+['Iran','Persian','fa-IR','Chelow kebab','Rial','Tehran','Persepolis','Iraq',0,0,'سلام، حالت چطوره؟'],
+['Pakistan','Urdu','ur-PK','Nihari','Rupee','Islamabad','Badshahi Mosque','India',0,0,'السلام علیکم، آپ کیسے ہیں؟'],
+['Bangladesh','Bengali','bn-BD','Hilsa fish curry','Taka','Dhaka','The Sundarbans','India',0,0,'হ্যালো, আপনি কেমন আছেন?'],
+['Malaysia','Malay','ms-MY','Nasi lemak','Ringgit','Kuala Lumpur','The Petronas Towers','Thailand',0,0,'Hai, apa khabar?'],
+['Cambodia','Khmer','km-KH','Fish amok','Riel','Phnom Penh','Angkor Wat','Thailand',0,1,'សួស្តី សុខសប្បាយទេ?'],
+['Mongolia','Mongolian','mn-MN','Buuz (steamed dumplings)','Tögrög','Ulaanbaatar','The Genghis Khan statue','China',0,0,'Сайн байна уу?'],
+['Nepal','Nepali','ne-NP','Dal bhat','Rupee','Kathmandu','Mount Everest','India',0,0,'नमस्ते, तपाईंलाई कस्तो छ?'],
+['Sri Lanka','Sinhala','si-LK','Rice and curry','Rupee','Sri Jayawardenepura Kotte','Sigiriya rock fortress','India (across the sea)',0,1,'ආයුබෝවන්, ඔබට කොහොමද?'],
+['Myanmar','Burmese','my-MM','Mohinga (fish noodle soup)','Kyat','Naypyidaw','Shwedagon Pagoda','Thailand',0,1,'မင်္ဂလာပါ၊ နေကောင်းလား။'],
+['Ethiopia','Amharic','am-ET','Injera with wat','Birr','Addis Ababa','The rock churches of Lalibela','Kenya',0,1,'ሰላም፣ እንዴት ነህ?'],
+['Kenya','Swahili','sw-KE','Ugali','Kenyan shilling','Nairobi','The Maasai Mara','Tanzania',0,0,'Habari, hujambo?'],
+['South Africa','Afrikaans','af-ZA','Bobotie','Rand','Pretoria','Table Mountain','Namibia',0,0,'Hallo, hoe gaan dit?'],
+['Saudi Arabia','Arabic','ar-SA','Kabsa','Riyal','Riyadh','The Kingdom Centre tower','Jordan',0,0,'مرحبا، كيف حالك؟'],
+['Morocco','Arabic','ar-MA','Tagine','Dirham','Rabat','Hassan II Mosque','Algeria',0,0,'السلام، لاباس عليك؟'],
+['Lebanon','Arabic','ar-LB','Tabbouleh','Lebanese pound','Beirut','The ruins of Baalbek','Syria',0,0,'مرحبا، كيفك؟'],
+['Chile','Spanish','es-CL','Pastel de choclo','Chilean peso','Santiago','The Easter Island statues','Argentina',0,0,'Hola, ¿cómo estás?'],
+['Colombia','Spanish','es-CO','Bandeja paisa','Colombian peso','Bogotá','Cartagena old town','Venezuela',0,0,'Hola, ¿cómo estás?'],
+['Peru','Spanish','es-PE','Ceviche','Sol','Lima','Machu Picchu','Bolivia',0,0,'Hola, ¿cómo estás?'],
+['Cuba','Spanish','es-CU','Ropa vieja','Cuban peso','Havana','Old Havana','Jamaica (across the sea)',0,0,'Hola, ¿qué volá?'],
+['Taiwan','Mandarin Chinese','zh-TW','Beef noodle soup','New Taiwan dollar','Taipei','Taipei 101','China (across the strait)',0,0,'你好，你好嗎？'],
+['Wales','Welsh','cy-GB','Cawl (lamb stew)','Pound sterling','Cardiff','Snowdon (Yr Wyddfa)','England',0,0,'Helo, sut wyt ti?'],
+['Albania','Albanian','sq-AL','Tavë kosi','Lek','Tirana','The old town of Berat','Greece',0,0,'Përshëndetje, si je?']
+];
+const WORLD='Afghanistan|Albania|Algeria|Andorra|Angola|Antigua and Barbuda|Argentina|Armenia|Australia|Austria|Azerbaijan|Bahamas|Bahrain|Bangladesh|Barbados|Belarus|Belgium|Belize|Benin|Bhutan|Bolivia|Bosnia and Herzegovina|Botswana|Brazil|Brunei|Bulgaria|Burkina Faso|Burundi|Cambodia|Cameroon|Canada|Cape Verde|Central African Republic|Chad|Chile|China|Colombia|Comoros|Congo|Democratic Republic of the Congo|Costa Rica|Croatia|Cuba|Cyprus|Czech Republic|Denmark|Djibouti|Dominica|Dominican Republic|East Timor|Ecuador|Egypt|El Salvador|England|Equatorial Guinea|Eritrea|Estonia|Eswatini|Ethiopia|Fiji|Finland|France|Gabon|Gambia|Georgia|Germany|Ghana|Greece|Grenada|Guatemala|Guinea|Guinea-Bissau|Guyana|Haiti|Honduras|Hungary|Iceland|India|Indonesia|Iran|Iraq|Ireland|Israel|Italy|Ivory Coast|Jamaica|Japan|Jordan|Kazakhstan|Kenya|Kiribati|Kosovo|Kuwait|Kyrgyzstan|Laos|Latvia|Lebanon|Lesotho|Liberia|Libya|Liechtenstein|Lithuania|Luxembourg|Madagascar|Malawi|Malaysia|Maldives|Mali|Malta|Marshall Islands|Mauritania|Mauritius|Mexico|Micronesia|Moldova|Monaco|Mongolia|Montenegro|Morocco|Mozambique|Myanmar|Namibia|Nauru|Nepal|Netherlands|New Zealand|Nicaragua|Niger|Nigeria|North Korea|North Macedonia|Northern Ireland|Norway|Oman|Pakistan|Palau|Palestine|Panama|Papua New Guinea|Paraguay|Peru|Philippines|Poland|Portugal|Qatar|Romania|Russia|Rwanda|Saint Kitts and Nevis|Saint Lucia|Saint Vincent and the Grenadines|Samoa|San Marino|Sao Tome and Principe|Saudi Arabia|Scotland|Senegal|Serbia|Seychelles|Sierra Leone|Singapore|Slovakia|Slovenia|Solomon Islands|Somalia|South Africa|South Korea|South Sudan|Spain|Sri Lanka|Sudan|Suriname|Sweden|Switzerland|Syria|Taiwan|Tajikistan|Tanzania|Thailand|Togo|Tonga|Trinidad and Tobago|Tunisia|Turkey|Turkmenistan|Tuvalu|Uganda|Ukraine|United Arab Emirates|United Kingdom|United States|Uruguay|Uzbekistan|Vanuatu|Vatican City|Venezuela|Vietnam|Wales|Yemen|Zambia|Zimbabwe'.split('|');
+const ALL=[...new Set([...WORLD,...C.map(c=>c[0])])].sort((a,b)=>a.localeCompare(b));
+const CARDS={reveal:['Reveal Text','See the sentence written down'],dish:['National Dish','The country’s famous dish'],money:['Currency','The money they use'],capital:['Capital Letter','First letter of the capital city'],landmark:['Famous Landmark','Something you’d visit there'],neighbour:['A Neighbour','A country next door'],count:['Count to Five','Hear the visitor count 1 to 5'],thanks:['Thank You','Hear the visitor say thank you']};
+const DEF_SENT='Hello! Can you guess which country I come from?';
+const ICON={
+ plane:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 15.5v-2l-8-5V3.8a1.5 1.5 0 0 0-3 0v4.7l-8 5v2l8-2.5v5.2L7.5 19.7V21l4-1 4 1v-1.3L13 18.2V13z"/></svg>',
+ phone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>',
+ arrow:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>',
+ play:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg>',
+ spk:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5v14l-4.5-4.5H4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>',
+ bubble:'<svg viewBox="0 0 100 92" aria-hidden="true"><path d="M50 6C25 6 6 21 6 40c0 11 6 20 16 26l-4 18 19-11c4 1 8 1 13 1 25 0 44-15 44-34S75 6 50 6z" fill="#141416" stroke="#000" stroke-width="3"/><text x="50" y="56" text-anchor="middle" font-family="Archivo Black,sans-serif" font-size="40" fill="#fff">?</text></svg>'
+};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rnd=n=>Math.floor(Math.random()*n);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const norm=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const store={get(k,d){try{const v=localStorage.getItem('wyf.'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('wyf.'+k,JSON.stringify(v))}catch(e){}}};
+// Room connection to our own server (server.js). Same shape the game used before: join(), presence(), peers(), onPeers(), leave().
+function makeRoom(){
+ if(!('WebSocket' in window)||location.protocol==='file:')return null;
+ return {join(name){return new Promise((resolve,reject)=>{
+  let ws=null,peers=[],hs=[],mine={},closed=false,first=true,timer=null;
+  const api={
+   presence(p){for(const k in p){if(p[k]===null)delete mine[k];else mine[k]=p[k]}if(ws&&ws.readyState===1)ws.send(JSON.stringify({t:'pres',p:mine}));return Promise.resolve()},
+   peers:()=>peers,
+   onPeers(h){hs.push(h);return()=>{hs=hs.filter(x=>x!==h)}},
+   leave(){closed=true;clearTimeout(timer);try{if(ws){ws.send(JSON.stringify({t:'leave'}));ws.close()}}catch(e){}return Promise.resolve()},
+   connected:()=>!!ws&&ws.readyState===1};
+  const open=()=>{
+   ws=new WebSocket((location.protocol==='https:'?'wss://':'ws://')+location.host+'/ws');
+   ws.onopen=()=>{ws.send(JSON.stringify({t:'join',room:name,p:mine}));if(first){first=false;resolve(api)}};
+   ws.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch(x){return}if(m.t==='peers'&&Array.isArray(m.peers)){peers=m.peers.map(x=>({peer:x.id,isMe:x.id===m.me,sameTab:x.id===m.me,presence:x.p||{}}));hs.forEach(h=>{try{h({peers})}catch(x){}})}};
+   ws.onclose=()=>{if(closed)return;if(first){first=false;reject(new Error('connect'));return}clearTimeout(timer);timer=setTimeout(open,1500)};
+  };
+  document.addEventListener('visibilitychange',()=>{if(!closed&&document.visibilityState==='visible'&&(!ws||ws.readyState>1)){clearTimeout(timer);open()}});
+  open();
+ })}};
+}
+let voices=[];
+const loadVoices=()=>{try{voices=speechSynthesis.getVoices()||[]}catch(e){voices=[]}};
+const langBase=l=>{const b=String(l).replace('_','-').toLowerCase().split('-')[0];return b==='no'?'nb':b==='iw'?'he':b==='tl'?'fil':b};
+const canSpeak=code=>!voices.length||voices.some(v=>langBase(v.lang)===langBase(code));
+const phraseKey=c=>window.PHRASES&&PHRASES[c[2]]?c[2]:c[2].split('-')[0];
+
+let pid=null;try{pid=sessionStorage.getItem('wyf.pid')}catch(e){}
+if(!pid){pid=Math.random().toString(36).slice(2,10);try{sessionStorage.setItem('wyf.pid',pid)}catch(e){}}
+const S=Object.assign({imp:1,diff:'easy',timer:0,mode:'rounds',rounds:5,target:5,line:'random'},store.get('set',{}));
+const saveS=()=>store.set('set',S);
+let local=false,LP=[],LV={},lastTurn='',setupNames=store.get('lnames',['','','']),name=store.get('name',''),joinCode='',roomApi,roomState='loading',R=null,code='',host=false,G=null,myV={},flipped=false,seen=false,peek=false,q='',err='',busy='',used=[],tts=null,sample=null,lastRid=-1,leaveArm=false,speaking=false,hostNote='';
+const tcache={};
+const app=document.getElementById('app');
+
+roomApi=makeRoom();roomState=roomApi?'ok':'none';
+try{fetch('/health',{cache:'no-store'}).catch(()=>{})}catch(e){}
+loadVoices();try{speechSynthesis.onvoiceschanged=()=>{loadVoices();if(!R||hostG()?.ph==='lobby')render()}}catch(e){}
+
+/* ---------- room plumbing ---------- */
+const stSum=()=>({imp:S.imp,diff:S.diff,timer:S.timer,mode:S.mode,rounds:S.rounds,target:S.target});
+function pres(){if(!R||local)return;const p={pid,nm:name,v:myV};if(host)Object.assign(p,{host:1,g:G});R.presence(p).catch(()=>{})}
+function conn(){const m={};if(local){for(const p of LP)m[p.p]={pid:p.p,nm:p.n,v:LV[p.p]||{}};return m}if(R)for(const p of R.peers()){const pr=p.presence||{};if(typeof pr.pid==='string'&&typeof pr.nm==='string')m[pr.pid]=pr}m[pid]={pid,nm:name,v:myV};return m}
+function hostG(){if(host)return G;if(!R)return null;for(const p of R.peers()){const pr=p.presence||{};if(pr.host&&pr.g&&typeof pr.g==='object')return Object.assign({hn:String(pr.nm||'the host')},pr.g)}return null}
+const vOf=(pr,g)=>pr&&pr.v&&pr.v.r===g.rid?pr.v:{};
+const nameOf=(g,id)=>{const p=(g.pl||[]).find(x=>x.p===id);return p?p.n:'Someone'};
+const colOf=(g,id)=>{const p=(g.pl||[]).find(x=>x.p===id);return COLS[(p?p.c:0)%COLS.length]};
+const KEY={role:'ready',play:'card',guess:'guess',imp:'imp'};
+function turnId(g){const k=KEY[g.ph];if(!k)return null;const m=conn();const p=g.pl.find(p=>m[p.p]&&!vOf(m[p.p],g)[k]);return p?p.p:null}
+const who=g=>local?turnId(g):pid;
+function setV(patch){const g=hostG();if(!g)return;
+ if(local){const id=turnId(g);if(!id)return;const v=LV[id]&&LV[id].r===g.rid?LV[id]:{r:g.rid};LV[id]=Object.assign(v,patch);hostTick();render();return}
+ if(myV.r!==g.rid)myV={r:g.rid};Object.assign(myV,patch);pres();if(host)hostTick();render()}
+function genCode(){const L='ABCDEFGHJKLMNPQRSTUVWXYZ';let s='';for(let i=0;i<4;i++)s+=L[rnd(L.length)];return s}
+
+async function enter(asHost){
+ name=(document.getElementById('nm')?.value||name).trim().slice(0,18);store.set('name',name);
+ if(!name){err='Type your name first.';render();return}
+ if(!roomApi){err='Multiplayer isn’t available in this view.';render();return}
+ if(asHost)code=genCode();else{code=joinCode.trim().toUpperCase();if(!/^[A-Z]{4}$/.test(code)){err='Room codes are 4 letters.';render();return}}
+ err='';busy='Connecting…';render();
+ try{R=await roomApi.join('wyf-'+code.toLowerCase())}catch(e){busy='';err='Couldn’t reach the server. If nobody has played for a while it takes about a minute to wake up, so try again shortly.';render();return}
+ host=asHost;busy='';myV={};used=[];
+ if(host)G={ph:'lobby',rid:0,round:0,pl:[],sc:{},st:stSum(),imp:[]};
+ R.onPeers(()=>{if(host)hostTick();render()});
+ pres();render();
+}
+async function leave(){try{if(R)await R.leave()}catch(e){}R=null;local=false;LP=[];LV={};host=false;G=null;code='';myV={};leaveArm=false;try{speechSynthesis.cancel()}catch(e){}render()}
+
+/* ---------- host logic ---------- */
+function active(){const m=conn();return{m,act:G.pl.filter(p=>m[p.p])}}
+function score(){
+ const pts={};for(const p of G.pl){const isI=G.imp.includes(p.p);const s=G.ok?(isI?0:1):(isI?(G.caught?1:2):0);pts[p.p]=s;G.sc[p.p]=(G.sc[p.p]||0)+s}
+ G.pts=pts;G.over=S.mode==='rounds'?G.round>=S.rounds:Object.values(G.sc).some(x=>x>=S.target);
+}
+function hostTick(){
+ if(!host||!G)return;const {m,act}=active();if(!act.length)return;let ch=false;
+ const vs=act.map(p=>[p,vOf(m[p.p],G)]);
+ if(G.ph==='role'&&vs.every(([,v])=>v.ready)){G.ph='play';G.end=S.timer?Date.now()+S.timer*60000:0;ch=true}
+ else if(G.ph==='play'&&vs.every(([,v])=>v.card&&G.opts.includes(v.card))){
+  const t={};vs.forEach(([,v])=>t[v.card]=(t[v.card]||0)+1);const mx=Math.max(...Object.values(t)),top=Object.keys(t).filter(k=>t[k]===mx);
+  if(top.length===1){G.card=top[0];G.ph='guess';ch=true}
+ }
+ else if(G.ph==='guess'&&vs.every(([,v])=>v.guess)){
+  const t={};vs.forEach(([,v])=>{t[v.guess]=(t[v.guess]||0)+1});const need=Math.floor(act.length/2)+1;
+  const win=Object.keys(t).find(k=>t[k]>=need);
+  if(win){G.guess=win;G.ok=win===C[G.ci][0];G.brag=G.ok?[]:vs.filter(([,v])=>v.guess===C[G.ci][0]).map(([p])=>p.p);if(G.ok){G.out=null;G.caught=false;score();G.ph='result'}else G.ph='imp';ch=true}
+ }
+ else if(G.ph==='imp'&&vs.every(([,v])=>v.imp)){
+  const t={};vs.forEach(([,v])=>t[v.imp]=(t[v.imp]||0)+1);const mx=Math.max(...Object.values(t)),top=Object.keys(t).filter(k=>t[k]===mx);
+  G.out=top.length===1?top[0]:null;G.caught=!!G.out&&G.imp.includes(G.out);score();G.ph='result';ch=true;
+ }
+ if(ch){pres();render()}
+}
+function phrase(c){
+ const ph=(window.PHRASES||{})[phraseKey(c)];
+ const i=S.line==='random'?rnd(6):Math.min(5,Math.max(0,+S.line||0));
+ if(!ph)return{tx:c[10],en:'Hello, how are you?',cnt:'',thx:''};
+ return{tx:ph[i],en:(window.SENTENCES||[])[i]||'',cnt:ph[6]||'',thx:ph[7]||''};
+}
+async function startRound(){
+ if(busy)return;const m=conn();
+ let pl=G.pl.filter(p=>m[p.p]).map(p=>({p:p.p,n:String(m[p.p].nm).slice(0,18)}));
+ for(const id in m)if(!pl.some(p=>p.p===id))pl.push({p:id,n:String(m[id].nm).slice(0,18)});
+ pl=pl.slice(0,12).map((p,i)=>({...p,c:i}));
+ if(pl.length<3){err='You need at least 3 players to start.';render();return}
+ err='';busy='prep';
+ let pool=C.map((c,i)=>i).filter(i=>S.diff==='all'||C[i][8]);const sp=pool.filter(i=>canSpeak(C[i][2]));if(sp.length)pool=sp;let fresh=pool.filter(i=>!used.includes(i));if(!fresh.length){used=[];fresh=pool}
+ const ci=fresh[rnd(fresh.length)];used.push(ci);
+ const ni=Math.max(1,Math.min(S.imp,pl.length-2));const imp=shuffle(pl.map(p=>p.p)).slice(0,ni);
+ const t=phrase(C[ci]);
+ const avail=Object.keys(CARDS).filter(k=>!(k==='reveal'&&C[ci][9])&&!(k==='count'&&!t.cnt)&&!(k==='thanks'&&!t.thx));
+ for(const p of pl)if(!(p.p in G.sc))G.sc[p.p]=0;
+ G={...G,ph:'role',rid:G.rid+1,round:G.round+1,ci,imp,tx:t.tx,en:t.en,cnt:t.cnt,thx:t.thx,opts:shuffle(avail).slice(0,3),card:null,guess:null,ok:null,out:null,caught:null,pts:{},end:0,over:false,st:stSum(),pl};
+ busy='';pres();render();
+}
+async function say(text,lang){
+ if(!text)return;speaking=true;render();
+ let done=false;
+ if(!done&&'speechSynthesis' in window){
+  await new Promise(res=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=lang;const base=lang.slice(0,2).toLowerCase();const vs=speechSynthesis.getVoices();const v=vs.find(x=>x.lang.replace('_','-').toLowerCase()===lang.toLowerCase())||vs.find(x=>langBase(x.lang)===langBase(lang));if(v)u.voice=v;u.onend=u.onerror=()=>res();speechSynthesis.speak(u);setTimeout(res,20000)}catch(e){res()}});
+ }
+ speaking=false;render();
+}
+
+/* ---------- views ---------- */
+const top=()=>`<div class="top"><span style="display:flex;gap:8px;align-items:center">${R||local?`<button class="ico ${leaveArm?'arm':''}" data-a="leave">${leaveArm?(local?'Tap Again to Quit':'Tap Again to Leave'):(local?'Quit':'Leave')}</button>`:''}${R||local?'<span class="brand"><small>LOST IN</small><b>TRANSLATION</b></span>':''}</span>${R?`<span class="codechip">${esc(code)}</span>`:local?'<span class="codechip">ONE PHONE</span>':''}</div>`;
+const MSG='Multiplayer needs the game server. Open the game from its web address, or use Pass and Play.';
+const BOARD=[['Ciao!','LANDED'],['Hola, ¿qué tal?','BOARDING'],['こんにちは','LYING'],['Привет!','LANDED'],['Bonjour !','DELAYED'],['Merhaba!','LANDED'],['안녕하세요','BOARDING'],['Γεια σου!','LYING'],['Olá, tudo bem?','LANDED'],['नमस्ते','DELAYED'],['Hallo!','LANDED'],['Sawasdee','LYING']];
+function home(){
+ const T=[...'TRANSLATION'];
+ return top()+`<div class="home">
+ <header class="hero"><p class="kick">A party game of accents and lies</p>
+ <h1 class="logo" aria-label="Lost in Translation"><span class="sm">LOST IN</span><span class="flaps" aria-hidden="true">${T.map((c,i)=>`<i class="${i===4?'lost':''}" style="--d:${120+i*70}ms">${c}</i>`).join('')}</span></h1></header>
+ <div class="board" aria-hidden="true"><div class="bh"><span>${ICON.plane}Arrivals</span><span>From</span><span style="text-align:right">Status</span></div>
+ ${[0,1,2].map(i=>`<div class="br"><span class="say">${esc(BOARD[i][0])}</span><span class="frm">???</span><span class="st ${BOARD[i][1]==='LYING'?'r':''}">${BOARD[i][1]}</span></div>`).join('')}</div>
+ <p class="tagline">A visitor speaks. You guess the country. <span>One of you is lying.</span></p>
+ ${roomState==='none'?`<p class="err" style="text-align:center">${MSG}</p>`:''}
+ <section class="ticket"><div class="tk-top"><span>Boarding pass</span><b>PLAY TOGETHER</b></div>
+ <div><label class="lab" for="nm">Passenger Name</label><input type="text" id="nm" value="${esc(name)}" maxlength="18" autocapitalize="words" autocomplete="off"></div>
+ <button class="btn" data-a="create" ${roomState!=='ok'||busy?'disabled':''}>${busy||'Create a Game'}</button>
+ <div class="tk-cut"></div>
+ <div><label class="lab" for="code">Got a Room Code?</label><div class="joinrow"><input type="text" id="code" value="${esc(joinCode)}" maxlength="4" placeholder="CODE" autocapitalize="characters" autocomplete="off" aria-label="Room code"><button class="btn alt" data-a="join" ${roomState!=='ok'||busy?'disabled':''}>Join</button></div></div>
+ ${err?`<p class="err">${esc(err)}</p>`:''}</section>
+ <button class="pp" data-a="local"><span class="ic">${ICON.phone}</span><span><b>Pass and Play</b><small>One phone, passed around the room</small></span><span class="ar">${ICON.arrow}</span></button></div>`;
+}
+let boardI=3;
+setInterval(()=>{const rows=document.querySelectorAll('.br');if(!rows.length||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const row=rows[boardI%3],[w,st]=BOARD[boardI%BOARD.length];row.classList.remove('flip');void row.offsetWidth;row.classList.add('flip');
+ setTimeout(()=>{const a=row.querySelector('.say'),b=row.querySelector('.st');if(!a||!b)return;a.textContent=w;b.textContent=st;b.classList.toggle('r',st==='LYING')},190);boardI++},1700);
+function stChips(st){return `<div class="chips"><span class="chip r">${st.imp} Imposter${st.imp>1?'s':''}</span><span class="chip">${st.diff==='easy'?'Easy Countries':'All Countries'}</span><span class="chip">${st.timer?st.timer+' Min Timer':'No Timer'}</span><span class="chip">${st.mode==='rounds'?st.rounds+' Rounds':'First to '+st.target}</span></div>`}
+const howTo=`<details class="how"><summary>How to Play</summary><ol><li>Everyone flips their card. Detectives get no answer. The Imposter sees the country.</li><li>The host’s phone plays the visitor. Replay as much as you like.</li><li>Vote on one clue card. A tie means someone has to switch.</li><li>Search and vote for a country. More than half the players locks it in.</li><li>Right: Detectives get 1 point each. Wrong: vote out the Imposter. Still hidden: Imposter gets 2. Caught: Imposter gets 1.</li></ol></details>`;
+function lobby(g){
+ const m=conn(),ids=Object.keys(m);
+ const players=ids.map((id,i)=>`<span class="pc"><i style="background:${COLS[i%COLS.length]}"></i>${esc(String(m[id].nm).slice(0,18))}${m[id].host||(host&&id===pid)?'<em>HOST</em>':''}${id===pid?' <span class="note">(you)</span>':''}</span>`).join('');
+ const settings=host?settingsHtml():stChips(g.st||{});
+ return top()+`<div class="stack"><div class="bigcode"><small>Room Code</small><b>${esc(code)}</b><small>Everyone opens this game and joins with this code</small></div>
+ <div class="sec"><div class="row"><b>Players (${ids.length})</b><span class="note">${ids.length<3?'Need at least 3':'Ready to go'}</span></div><div class="plist">${players}</div></div>
+ ${settings}${howTo}${err?`<p class="err">${esc(err)}</p>`:''}</div>
+ <div class="foot">${host?`<button class="btn" data-a="start" ${ids.length<3?'disabled':''}>Start Game</button>`:`<p class="note" style="text-align:center">Waiting for ${esc(g.hn)} to start the game…</p>`}</div>`;
+}
+const stepper=(k,v,lo,hi,label)=>`<div class="step"><button data-a="dec" data-k="${k}" ${v<=lo?'disabled':''} aria-label="Less">−</button><output>${label??v}</output><button data-a="inc" data-k="${k}" ${v>=hi?'disabled':''} aria-label="More">+</button></div>`;
+const seg=(k,opts)=>`<div class="seg">${opts.map(([v,l])=>`<button data-a="seg" data-k="${k}" data-v="${v}" aria-pressed="${S[k]===v}">${l}</button>`).join('')}</div>`;
+function settingsHtml(){return `<div class="sec"><div class="row"><b>Imposters</b>${stepper('imp',S.imp,1,4)}</div>${S.imp>1?'<p class="note">Imposters will know who each other are. They get capped so at least 2 Detectives play.</p>':''}
+ <div><span class="lab">Countries</span>${seg('diff',[['easy','Easy'],['all','All (Harder)']])}</div>
+ <div class="row"><b>Timer</b>${stepper('timer',S.timer,0,10,S.timer?S.timer+' min':'Off')}</div>
+ <div><span class="lab">Game Ends After</span>${seg('mode',[['rounds','Set Rounds'],['target','First to Points']])}</div>
+ <div class="row"><b>${S.mode==='rounds'?'Rounds':'Points to Win'}</b>${S.mode==='rounds'?stepper('rounds',S.rounds,1,20):stepper('target',S.target,1,20)}</div>
+ <div><span class="lab">Visitor’s Sentence</span><div class="lines">${[['random','Random every round'],...(window.SENTENCES||[]).map((x,i)=>[String(i),x])].map(([v,l])=>`<button data-a="seg" data-k="line" data-v="${v}" aria-pressed="${S.line===v}">${esc(l)}</button>`).join('')}</div></div>
+ ${voices.length?`<p class="note">This phone can speak ${C.filter(c=>canSpeak(c[2])).length} of ${C.length} countries. Countries it can’t speak are skipped.</p>`:''}</div></div>`}
+function setup(){
+ const n=setupNames.filter(x=>x.trim()).length;
+ return top()+`<div class="stack"><h2>Who’s <span class="y">Playing?</span></h2><p class="note">One phone, passed around. Each player sees their own card, then hands it on.</p>
+ <div class="sec">${setupNames.map((v,i)=>`<div class="nrow"><i style="background:${COLS[i%COLS.length]}"></i><input type="text" data-n="${i}" id="ln${i}" value="${esc(v)}" maxlength="18" autocapitalize="words" autocomplete="off" aria-label="Player ${i+1} name"><button class="x" data-a="delp" data-i="${i}" aria-label="Remove player ${i+1}" ${setupNames.length<=3?'disabled':''}>×</button></div>`).join('')}
+ ${setupNames.length<12?'<button class="addp" data-a="addp">+ Add Player</button>':''}</div>
+ ${settingsHtml()}${howTo}${err?`<p class="err">${esc(err)}</p>`:''}</div>
+ <div class="foot"><button class="btn" data-a="lstart" ${n<3?'disabled':''}>${n<3?'Add at Least 3 Players':'Start Game'}</button></div>`;
+}
+function myRole(g,id){const isI=g.imp.includes(id);const c=C[g.ci];const mates=g.imp.filter(x=>x!==id).map(x=>nameOf(g,x));
+ return isI?`<p class="rk imp">IMPOSTER!</p><p class="cn">${esc(c[0])}</p><p class="ln">Language: ${esc(c[1])}</p>${mates.length?`<p class="mt">Fellow imposter${mates.length>1?'s':''}: <b>${mates.map(esc).join(', ')}</b></p>`:''}<p class="sm">Don’t let them guess the right country.</p>`
+ :`<p class="rk det">DETECTIVE</p><p class="sm2">Listen closely and work out which country the visitor is from.</p><p class="sm">${g.imp.length>1?`There are ${g.imp.length} imposters`:'One player is the imposter'} and already knows the answer. Don’t get led astray.</p>`}
+const turnBox=(g,id,what,note)=>local&&id?`<div class="turn"><small>${note||'Pass the phone to'}</small><b style="color:${colOf(g,id)}">${esc(nameOf(g,id))}</b><small>${what}</small></div>`:'';
+function role(g){
+ const id=who(g),me=g.pl.find(p=>p.p===id);if(!me)return spectator(g);
+ const col=COLS[me.c%COLS.length],m=conn(),v=vOf(m[id],g);
+ const waiting=g.pl.filter(p=>m[p.p]&&!vOf(m[p.p],g).ready).length;
+ const idx=g.pl.findIndex(p=>p.p===id),next=g.pl.slice(idx+1).find(p=>m[p.p]);
+ const btn=local?(next?`Hide & Pass to ${esc(next.n)}`:'Hide & Start'):'I’m Ready';
+ return top()+`<p class="note" style="text-align:center">Round ${g.round} · ${flipped?'Remember it, then tap to hide':local?`Pass the phone to <b style="color:var(--ink)">${esc(me.n)}</b>`:'Keep your screen to yourself'}</p>
+ <div class="card ${flipped?'flip':''}" id="card" data-a="flip" role="button" tabindex="0" aria-label="Flip your role card"><div class="inner">
+ <div class="face front" style="background-color:${col}"><span class="pip">ROUND ${g.round}${local?` · ${idx+1} OF ${g.pl.length}`:''}</span>${ICON.bubble}<p class="pname">${esc(me.n)}</p><span class="tap">Tap to Flip</span></div>
+ <div class="face back"><div class="band" style="background:${col}">${esc(me.n)}</div><div class="body">${myRole(g,id)}</div><p class="hide">Tap to Hide</p></div></div></div>
+ <div class="foot">${!local&&v.ready?`<p class="note" style="text-align:center">You’re ready. Waiting for ${waiting} more…</p>`:`<button class="btn" data-a="ready" id="rdy" ${seen?'':'disabled'}>${btn}</button>`}</div>`;
+}
+function spectator(g){return top()+`<div class="wait"><div class="dots"><i></i><i></i><i></i></div><h2>Round in <span class="y">Progress</span></h2><p class="mute">You’ll be dealt in next round.</p></div>`}
+function mine(g){if(local||!g.pl.some(p=>p.p===pid))return'';const isI=g.imp.includes(pid);
+ return `<button class="mine ${isI?'imp':''}" data-a="peek" style="width:100%;text-align:left">${peek?(isI?`<span><b style="color:var(--red)">IMPOSTER</b> · ${esc(C[g.ci][0])} (${esc(C[g.ci][1])})${g.imp.length>1?` · with ${g.imp.filter(x=>x!==pid).map(x=>esc(nameOf(g,x))).join(', ')}`:''}</span>`:`<span><b style="color:var(--y)">DETECTIVE</b> · work out the country</span>`):'<span class="note" style="font-weight:800">Tap to peek at your card</span>'}</button>`}
+function timerHtml(g){return g.end?`<span class="tmr" id="tmr">${fmt(g.end-Date.now())}</span>`:''}
+const fmt=ms=>{if(ms<=0)return'Time’s Up!';const s=Math.ceil(ms/1000);return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`};
+function listen(g){
+ return host?`<div class="listen"><button class="playbig ${speaking?'on':''}" data-a="say" aria-label="Play the visitor">${ICON.play}</button><b>${speaking?'The Visitor Is Speaking…':'Play the Visitor'}</b><span class="note">Tap as many times as you like</span>${timerHtml(g)}</div>`
+ :`<div class="listen"><span class="spk">${ICON.spk}</span><b>Listen to ${esc(g.hn)}’s phone</b><span class="note">Ask them to play it again whenever you like</span>${timerHtml(g)}</div>`}
+function voters(g,ids){return `<span class="vd">${ids.map(id=>`<i style="background:${colOf(g,id)}" title="${esc(nameOf(g,id))}"></i>`).join('')}</span>`}
+function play(g){
+ const id=who(g),m=conn(),act=g.pl.filter(p=>m[p.p]),my=vOf(m[id],g);const by={};
+ act.forEach(p=>{const v=vOf(m[p.p],g);if(v.card)(by[v.card]=by[v.card]||[]).push(p.p)});
+ const allIn=act.every(p=>vOf(m[p.p],g).card);const counts=g.opts.map(k=>(by[k]||[]).length),mx=Math.max(...counts),tie=allIn&&counts.filter(x=>x===mx).length>1;
+ const can=local?!!id:g.pl.some(p=>p.p===pid);
+ return top()+`<div class="stack">${listen(g)}${mine(g)}<h2>Pick a <span class="y">Clue</span></h2>${turnBox(g,id,'Tap the clue you want')}
+ <div class="cards3">${g.opts.map(k=>`<button class="cv" data-a="card" data-k="${k}" aria-pressed="${my.card===k}" ${can?'':'disabled'}><span><b>${CARDS[k][0]}</b><small>${CARDS[k][1]}</small></span>${voters(g,by[k]||[])}</button>`).join('')}</div>
+ <p class="${tie?'err':'note'}" style="text-align:center">${tie?(local?'It’s a tie. Talk it over, then vote again.':'It’s a tie. Someone needs to change their vote.'):allIn?'':`${act.filter(p=>!vOf(m[p.p],g).card).length} still to vote`}</p>
+ ${tie&&local?'<button class="btn alt" data-a="revote" data-k="card">Vote Again</button>':''}</div>`;
+}
+function clue(g){const c=C[g.ci],k=g.card;let body;
+ if(k==='reveal')body=`<p class="v">${esc(g.tx)}</p>`;
+ else if(k==='count'||k==='thanks')body=host?`<button class="btn" data-a="sayclue">${ICON.play}${speaking?'Playing…':'Play Clue'}</button>`:`<p class="v" style="font-size:20px">Listen to ${esc(g.hn)}’s phone</p>`;
+ else{const val={dish:c[3],money:c[4],capital:Array.from(c[5])[0]+'…',landmark:c[6],neighbour:c[7]}[k];body=`<p class="v">${esc(val)}</p>`}
+ return `<div class="clue"><p class="k">Clue: ${CARDS[k][0]}</p>${body}</div>`}
+function sugHtml(){const n=norm(q.trim());if(!n)return'';
+ const hits=ALL.filter(x=>{const a=norm(x);return a.startsWith(n)||a.split(/[\s-]+/).some(w=>w.startsWith(n))}).slice(0,6);
+ if(!hits.length)return`<p class="note">No country matches “${esc(q)}”</p>`;
+ return hits.map(x=>{const a=norm(x),i=a.indexOf(n);return `<button data-a="vote" data-c="${esc(x)}">${i>=0?esc(x.slice(0,i))+'<mark>'+esc(x.slice(i,i+n.length))+'</mark>'+esc(x.slice(i+n.length)):esc(x)}</button>`}).join('')}
+function guess(g){
+ const id=who(g),m=conn(),act=g.pl.filter(p=>m[p.p]),my=vOf(m[id],g),need=Math.floor(act.length/2)+1,by={};
+ act.forEach(p=>{const v=vOf(m[p.p],g);if(v.guess)(by[v.guess]=by[v.guess]||[]).push(p.p)});
+ const rows=Object.entries(by).sort((a,b)=>b[1].length-a[1].length);const can=local?!!id:g.pl.some(p=>p.p===pid);
+ const left=act.filter(p=>!vOf(m[p.p],g).guess).length,stuck=!left;
+ return top()+`<div class="stack">${clue(g)}${listen(g)}${mine(g)}<h2>Where Are They <span class="y">From?</span></h2>${turnBox(g,id,'Search and pick your country')}
+ ${can?`<div class="srch"><input type="text" id="srch" value="${esc(q)}" placeholder="Search a country…" autocomplete="off" aria-label="Search a country"><div id="sug">${sugHtml()}</div></div>`:''}
+ <p class="${stuck?'err':'note'}">${stuck?(local?'No majority yet. Talk it over, then vote again.':'No majority yet. Talk it over and change your votes.'):`${!local&&my.guess?`Your vote: <b style="color:var(--ink)">${esc(my.guess)}</b>. `:''}Everyone votes. ${left} still to vote. You need ${need} of ${act.length} on one country.`}</p>
+ ${stuck&&local?'<button class="btn alt" data-a="revote" data-k="guess">Vote Again</button>':''}
+ <div class="tal">${rows.map(([c,ids])=>`<div class="tr ${!local&&my.guess===c?'me':''}"><span class="fill" style="width:${ids.length/act.length*100}%"></span><span><b>${esc(c)}</b><small>${ids.map(i=>esc(nameOf(g,i))).join(', ')}</small></span><span class="n">${ids.length}</span></div>`).join('')||'<p class="note">No votes yet.</p>'}</div></div>`;
+}
+function impVote(g){
+ const id=who(g),m=conn(),act=g.pl.filter(p=>m[p.p]),my=vOf(m[id],g),left=act.filter(p=>!vOf(m[p.p],g).imp).length,can=local?!!id:g.pl.some(p=>p.p===pid);
+ return top()+`<div class="stack"><div class="verdict"><p class="big no">WRONG!</p><p class="mute">The visitor isn’t from ${esc(g.guess)}.</p></div>${mine(g)}
+ <h2>Vote Out the <span class="r">Imposter</span></h2>${turnBox(g,id,'Vote in secret, then pass it on')}
+ <div class="pv">${g.pl.filter(p=>p.p!==id).map(p=>`<button data-a="imp" data-p="${esc(p.p)}" aria-pressed="${!local&&my.imp===p.p}" ${can?'':'disabled'}><i style="background:${COLS[p.c%COLS.length]}"></i>${esc(p.n)}</button>`).join('')}</div>
+ <p class="note" style="text-align:center">${left?`Waiting for ${left} more vote${left>1?'s':''}…`:'Counting…'} A tied vote means the imposter stays hidden.</p></div>`;
+}
+function board(g,showPts){const rows=g.pl.slice().sort((a,b)=>(g.sc[b.p]||0)-(g.sc[a.p]||0));const mx=Math.max(...rows.map(p=>g.sc[p.p]||0));
+ return `<div class="sb">${rows.map(p=>`<div class="sr ${(g.sc[p.p]||0)===mx&&mx>0?'top':''}"><i style="background:${COLS[p.c%COLS.length]}"></i><span><b>${esc(p.n)}</b>${g.imp.includes(p.p)?'<em>IMPOSTER</em>':''}</span><span class="p">${showPts&&g.pts[p.p]?'+'+g.pts[p.p]:''}</span><span class="s">${g.sc[p.p]||0}</span></div>`).join('')}</div>`}
+function result(g){const c=C[g.ci],imps=g.imp.map(x=>esc(nameOf(g,x))).join(' & ');
+ const line=g.ok?`The Detectives got it. ${imps} ${g.imp.length>1?'fail':'fails'}.`:g.caught?`${esc(nameOf(g,g.out))} was voted out. Caught! Imposter${g.imp.length>1?'s':''} still ${g.imp.length>1?'get':'gets'} 1 point.`:g.out?`${esc(nameOf(g,g.out))} was voted out, but wasn’t the imposter.`:'The vote was tied, so the imposter stayed hidden.';
+ const brag=(g.brag||[]).map(x=>esc(nameOf(g,x)));
+ return top()+`<div class="stack"><div class="verdict"><p class="big ${g.ok?'ok':'no'}">${g.ok?'CORRECT!':g.caught?'CAUGHT!':'IMPOSTER WINS!'}</p><p class="mute">${line}</p></div>
+ <div class="ans"><div class="t"><small>The Visitor Was From</small><b>${esc(c[0])}</b></div><div class="m"><div><small>Language</small><b>${esc(c[1])}</b></div><div><small>You Guessed</small><b>${esc(g.guess)}</b></div><div><small>Imposter${g.imp.length>1?'s':''}</small><b style="color:#ff8a8f">${imps}</b></div></div><p class="said">“${esc(g.tx)}”${g.en?`<small>${esc(g.en)}</small>`:''}</p></div>
+ ${brag.length?`<p class="brag">Bragging rights: <b>${brag.join(' & ')}</b> voted ${esc(c[0])}!</p>`:''}
+ <h2 style="font-size:26px">Scores${g.st&&g.st.mode==='rounds'?` <span class="note" style="font-family:Rubik;font-size:15px">Round ${g.round} of ${g.st.rounds}</span>`:g.st?` <span class="note" style="font-family:Rubik;font-size:15px">First to ${g.st.target}</span>`:''}</h2>${board(g,true)}</div>
+ <div class="foot">${host?`<button class="btn" data-a="next">${g.over?'See Final Results':'Next Round'}</button>`:`<p class="note" style="text-align:center">Waiting for ${esc(g.hn)} to continue…</p>`}</div>`;
+}
+function over(g){const rows=g.pl.slice().sort((a,b)=>(g.sc[b.p]||0)-(g.sc[a.p]||0));const mx=g.sc[rows[0].p]||0;const w=rows.filter(p=>(g.sc[p.p]||0)===mx).map(p=>esc(p.n));
+ return top()+`<div class="stack"><div class="crown"><p class="mute" style="font-weight:800">${w.length>1?'It’s a Draw!':'The Winner Is'}</p><b>${w.join(' & ')}</b><p class="mute">${mx} point${mx===1?'':'s'}</p></div>${board(g,false)}</div>
+ <div class="foot">${host?`<button class="btn" data-a="again">${local?'Play Again':'Back to Lobby'}</button>`:`<p class="note" style="text-align:center">Waiting for ${esc(g.hn)}…</p>`}</div>`;
+}
+function room(){
+ const g=hostG();
+ if(!g)return top()+`<div class="wait"><div class="dots"><i></i><i></i><i></i></div><h2>Looking for <span class="y">${esc(code)}</span></h2><p class="mute">Waiting for the host. If nothing shows up, check the code.</p></div>`;
+ if(g.rid!==lastRid){lastRid=g.rid;flipped=false;seen=false;peek=false;q='';if(myV.r!==g.rid)myV={r:g.rid}}
+ if(local){const t=g.ph+':'+turnId(g);if(t!==lastTurn){lastTurn=t;flipped=false;seen=false;q=''}}
+ switch(g.ph){
+  case 'lobby':return local?setup():lobby(g);
+  case 'prep':return top()+`<div class="wait"><div class="dots"><i></i><i></i><i></i></div><h2>A Visitor Is <span class="y">Coming…</span></h2><p class="mute">Getting the next round ready</p></div>`;
+  case 'role':return role(g);
+  case 'play':return play(g);
+  case 'guess':return guess(g);
+  case 'imp':return impVote(g);
+  case 'result':return result(g)+(host&&hostNote?`<p class="note" style="text-align:center">${esc(hostNote)}</p>`:'');
+  case 'over':return over(g);
+ }
+ return top();
+}
+function render(){
+ const a=document.activeElement,id=a&&a.id,ss=a&&typeof a.selectionStart==='number'?a.selectionStart:null,sy=scrollY;
+ app.innerHTML=R||local?room():home();
+ if(id){const el=document.getElementById(id);if(el&&el!==document.body){el.focus({preventScroll:true});if(ss!==null)try{el.setSelectionRange(ss,ss)}catch(e){}}}
+ scrollTo(0,sy);
+}
+
+/* ---------- events ---------- */
+app.addEventListener('click',e=>{
+ const t=e.target.closest('[data-a]');if(!t||t.disabled)return;const a=t.dataset.a,k=t.dataset.k;
+ if(a!=='leave'&&leaveArm){leaveArm=false}
+ const g=hostG();
+ switch(a){
+  case 'create':enter(true);break;
+  case 'join':enter(false);break;
+  case 'leave':if(!leaveArm){leaveArm=true;render();setTimeout(()=>{if(leaveArm){leaveArm=false;render()}},3500)}else leave();break;
+  case 'inc':case 'dec':{const lim={imp:[1,4],timer:[0,10],rounds:[1,20],target:[1,20]}[k];S[k]=Math.min(lim[1],Math.max(lim[0],S[k]+(a==='inc'?1:-1)));saveS();G.st=stSum();pres();render();break}
+  case 'seg':S[k]=t.dataset.v;saveS();G.st=stSum();pres();render();break;
+  case 'start':G.sc={};G.round=0;used=[];startRound();break;
+  case 'flip':flipped=!flipped;seen=true;document.getElementById('card').classList.toggle('flip',flipped);{const r=document.getElementById('rdy');if(r)r.disabled=false}break;
+  case 'ready':flipped=false;setV({ready:1});break;
+  case 'local':local=true;host=true;R=null;LV={};used=[];G={ph:'lobby',rid:0,round:0,pl:[],sc:{},st:stSum(),imp:[]};err='';render();scrollTo(0,0);break;
+  case 'addp':setupNames.push('');store.set('lnames',setupNames);render();{const el=document.getElementById('ln'+(setupNames.length-1));if(el)el.focus()}break;
+  case 'delp':setupNames.splice(+t.dataset.i,1);store.set('lnames',setupNames);render();break;
+  case 'lstart':{const ns=setupNames.map(x=>x.trim()).filter(Boolean);if(ns.length<3)break;LP=ns.slice(0,12).map((n,i)=>({p:'l'+i,n}));LV={};G.sc={};G.round=0;G.pl=[];used=[];startRound();break}
+  case 'revote':{if(!G)break;for(const id in LV)if(LV[id].r===G.rid)delete LV[id][k];render();break}
+  case 'peek':peek=!peek;render();break;
+  case 'say':if(g)say(g.tx,C[g.ci][2]);break;
+  case 'sayclue':if(g)say(g.card==='count'?g.cnt:g.thx,C[g.ci][2]);break;
+  case 'card':setV({card:k});break;
+  case 'vote':q='';setV({guess:t.dataset.c});break;
+  case 'imp':setV({imp:t.dataset.p});break;
+  case 'next':if(G.over){G.ph='over';pres();render()}else startRound();break;
+  case 'again':G={ph:'lobby',rid:G.rid+1,round:0,pl:local?[]:G.pl,sc:{},st:stSum(),imp:[]};LV={};used=[];pres();render();break;
+ }
+});
+app.addEventListener('keydown',e=>{
+ if((e.key==='Enter'||e.key===' ')&&e.target.id==='card'){e.preventDefault();e.target.click()}
+ if(e.key==='Enter'&&e.target.id==='code'){e.preventDefault();enter(false)}
+ if(e.key==='Enter'&&e.target.id==='srch'){const b=document.querySelector('#sug button');if(b){e.preventDefault();b.click()}}
+});
+app.addEventListener('input',e=>{
+ const id=e.target.id;
+ if(id==='nm'){name=e.target.value.slice(0,18);store.set('name',name)}
+ else if(id==='code'){joinCode=e.target.value.toUpperCase().replace(/[^A-Z]/g,'').slice(0,4);e.target.value=joinCode}
+ else if(id==='sent'){S.sent=e.target.value;saveS()}
+ else if(e.target.dataset.n!==undefined&&local){setupNames[+e.target.dataset.n]=e.target.value;store.set('lnames',setupNames);const b=document.querySelector('[data-a=lstart]');if(b){const n=setupNames.filter(x=>x.trim()).length;b.disabled=n<3;b.textContent=n<3?'Add at Least 3 Players':'Start Game'}}
+ else if(id==='srch'){q=e.target.value;document.getElementById('sug').innerHTML=sugHtml()}
+});
+setInterval(()=>{const el=document.getElementById('tmr');const g=R&&hostG();if(el&&g&&g.end){const ms=g.end-Date.now();el.textContent=fmt(ms);el.classList.toggle('low',ms<=15000)}},500);
+render();
+}
+</script>
+</body>
+</html>

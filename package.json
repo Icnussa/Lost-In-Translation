@@ -1,0 +1,17 @@
+{
+  "name": "lost-in-translation",
+  "version": "1.0.0",
+  "description": "Party game: a visitor speaks, you guess the country, one of you is the imposter.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  },
+  "license": "UNLICENSED",
+  "private": true
+}
