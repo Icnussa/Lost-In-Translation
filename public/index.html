@@ -792,11 +792,13 @@ function soloView(){
  const c=C[s.ci];
  const head=`<div class="row"><span class="chip">Round ${s.round} of ${S.srounds}</span><span class="chip">Score ${s.score}</span></div>`;
  if(s.ph==='result')return top()+`<div class="stack">${head}<div class="verdict"><p class="big ${s.ok?'ok':'no'}">${s.ok?'CORRECT!':'NOT QUITE!'}</p><p class="mute">${s.ok?'+1 point':`You guessed ${esc(s.guess)}`}</p></div>
- <div class="ans"><div class="t"><small>The Visitor Was From</small><b>${esc(c[0])}</b></div><div class="m"><div><small>Language</small><b>${esc(c[1])}</b></div>${s.card?`<div><small>Your Clue</small><b>${esc(CARDS[s.card][0])}</b></div>`:''}</div><p class="said">“${esc(s.tx)}”${s.en?`<small>${esc(s.en)}</small>`:''}</p></div></div>
+ <div class="ans"><div class="t"><small>The Visitor Was From</small><b>${esc(c[0])}</b></div><div class="m"><div><small>Language</small><b>${esc(c[1])}</b></div><div><small>Your Clue</small><b>${s.card?esc(CARDS[s.card][0]):'No clue used'}</b></div></div><p class="said">“${esc(s.tx)}”${s.en?`<small>${esc(s.en)}</small>`:''}</p></div></div>
  <div class="foot"><button class="btn" data-a="snext">${s.round>=S.srounds?'See Final Score':'Next Visitor'}</button></div>`;
  const visitor=s.read?`<div class="clue"><p class="k">The Visitor Says</p><p class="v">${esc(s.tx)}</p></div>`:listen(s);
- const pick=s.card?clue(s):`<h2>Pick a <span class="y">Clue</span></h2><div class="cards3">${s.opts.map(k=>`<button class="cv" data-a="scard" data-k="${k}"><span><b>${CARDS[k][0]}</b><small>${s.read&&READ_DESC[k]||CARDS[k][1]}</small></span></button>`).join('')}</div>`;
- return top()+`<div class="stack">${head}${visitor}${pick}${s.card?`<h2>Where Are They <span class="y">From?</span></h2><div class="srch"><input type="text" id="srch" value="${esc(q)}" placeholder="Search a country…" autocomplete="off" aria-label="Search a country"><div id="sug">${sugHtml()}</div></div>`:''}</div>`;
+ const pick=s.card?clue(s):`<h2>Or Pick a <span class="y">Clue</span></h2><div class="cards3">${s.opts.map(k=>`<button class="cv" data-a="scard" data-k="${k}"><span><b>${CARDS[k][0]}</b><small>${s.read&&READ_DESC[k]||CARDS[k][1]}</small></span></button>`).join('')}</div>`;
+ const search=`<div class="srch"><input type="text" id="srch" value="${esc(q)}" placeholder="Search a country…" autocomplete="off" aria-label="Search a country"><div id="sug">${sugHtml()}</div></div>`;
+ if(!s.card)return top()+`<div class="stack">${head}${visitor}<h2>Know It <span class="y">Already?</span></h2><p class="note" style="margin-top:-6px">Guess straight away, or pick a clue below first.</p>${search}${pick}</div>`;
+ return top()+`<div class="stack">${head}${visitor}${pick}<h2>Where Are They <span class="y">From?</span></h2>${search}</div>`;
 }
 function render(){
  const a=document.activeElement,id=a&&a.id,ss=a&&typeof a.selectionStart==='number'?a.selectionStart:null,sy=scrollY;
