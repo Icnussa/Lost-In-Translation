@@ -55,6 +55,13 @@ PREFERRED = {
     "Lebanon": "ar-LB-LaylaNeural", "Chile": "es-CL-CatalinaNeural", "Colombia": "es-CO-SalomeNeural",
     "Peru": "es-PE-CamilaNeural", "Cuba": "es-CU-BelkysNeural", "Taiwan": "zh-TW-HsiaoChenNeural",
     "Wales": "cy-GB-NiaNeural", "Albania": "sq-AL-AnilaNeural",
+    "Slovenia": "sl-SI-PetraNeural", "Kazakhstan": "kk-KZ-AigulNeural", "Uzbekistan": "uz-UZ-MadinaNeural",
+    "Azerbaijan": "az-AZ-BanuNeural", "Bosnia and Herzegovina": "bs-BA-VesnaNeural", "North Macedonia": "mk-MK-MarijaNeural",
+    "Malta": "mt-MT-GraceNeural", "Ireland": "ga-IE-OrlaNeural", "Laos": "lo-LA-KeomanyNeural",
+    "Somalia": "so-SO-UbaxNeural", "Tanzania": "sw-TZ-RehemaNeural", "Algeria": "ar-DZ-AminaNeural",
+    "Tunisia": "ar-TN-ReemNeural", "Iraq": "ar-IQ-RanaNeural", "Jordan": "ar-JO-SanaNeural",
+    "Venezuela": "es-VE-PaolaNeural", "Uruguay": "es-UY-ValentinaNeural", "Switzerland": "de-CH-LeniNeural",
+    "Belgium": "nl-BE-DenaNeural",
 }
 
 

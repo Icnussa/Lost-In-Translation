@@ -103,6 +103,11 @@ h2{font-size:32px}h2 .r{color:var(--red)}h2 .y{color:var(--y)}
 .pp .ar{color:var(--mute)}
 .solob{display:block;margin:2px auto 0;min-height:44px;padding:0 18px;border-radius:22px;font-weight:800;font-size:15px;color:var(--mute);border:2px solid var(--line)}
 .solob:active{transform:translateY(1px)}
+.minirow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.minirow .solob{margin:2px 0 0}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center;text-align:center}
+.vs .pl b{display:block;font-family:"Archivo Black";font-weight:400;font-size:30px;line-height:1}.vs .pl small{color:var(--mute);font-weight:700;overflow-wrap:anywhere}
+.vs .x{font-family:"Archivo Black";color:var(--mute)}
+.dres{display:grid;gap:8px}.dres .tr b{font-size:16px}.dres .ok{color:var(--y)}.dres .no{color:#ff8a8f}
 </style>
 
 <style>
@@ -307,7 +312,27 @@ const C=[
 ['Cuba','Spanish','es-CU','Ropa vieja','Peso','Havana','Old Havana','Jamaica (across the sea)',0,0,'Hola, ¿qué volá?'],
 ['Taiwan','Mandarin Chinese','zh-TW','Beef noodle soup','Dollar','Taipei','Taipei 101','China (across the strait)',0,0,'你好，你好嗎？'],
 ['Wales','Welsh','cy-GB','Cawl (lamb stew)','Pound sterling','Cardiff','Snowdon (Yr Wyddfa)','England',0,0,'Helo, sut wyt ti?'],
-['Albania','Albanian','sq-AL','Tavë kosi','Lek','Tirana','The old town of Berat','Greece',0,0,'Përshëndetje, si je?']
+['Albania','Albanian','sq-AL','Tavë kosi','Lek','Tirana','The old town of Berat','Greece',0,0,'Përshëndetje, si je?'],
+['Slovenia','Slovenian','sl-SI','Potica (nut roll)','Euro','Ljubljana','Lake Bled','Croatia',0,0,'Živijo, kako si?'],
+['Kazakhstan','Kazakh','kk-KZ','Beshbarmak','Tenge','Astana','The Baiterek Tower','Russia',0,0,'Сәлем, қалайсың?'],
+['Uzbekistan','Uzbek','uz-UZ','Plov','Som','Tashkent','The Registan in Samarkand','Kazakhstan',0,0,'Salom, qalaysiz?'],
+['Azerbaijan','Azerbaijani','az-AZ','Saffron plov','Manat','Baku','The Flame Towers','Georgia',0,0,'Salam, necəsən?'],
+['Bosnia and Herzegovina','Bosnian','bs-BA','Ćevapi','Convertible mark','Sarajevo','The Old Bridge of Mostar','Croatia',0,0,'Zdravo, kako si?'],
+['North Macedonia','Macedonian','mk-MK','Tavče gravče (baked beans)','Denar','Skopje','Lake Ohrid','Greece',0,0,'Здраво, како си?'],
+['Malta','Maltese','mt-MT','Pastizzi','Euro','Valletta','The Blue Grotto','Italy (across the sea)',0,0,'Bonġu, kif inti?'],
+['Ireland','Irish','ga-IE','Coddle (sausage stew)','Euro','Dublin','The Cliffs of Moher','United Kingdom',0,0,'Dia duit, conas atá tú?'],
+['Laos','Lao','lo-LA','Larb (minced meat salad)','Kip','Vientiane','The Plain of Jars','Thailand',0,1,'ສະບາຍດີ, ເຈົ້າສະບາຍດີບໍ?'],
+['Somalia','Somali','so-SO','Canjeero (pancake bread)','Shilling','Mogadishu','Laas Geel cave paintings','Ethiopia',0,0,'Iska warran, sidee tahay?'],
+['Tanzania','Swahili','sw-TZ','Ugali with grilled meat','Shilling','Dodoma','Mount Kilimanjaro','Kenya',0,0,'Mambo, habari yako?'],
+['Algeria','Arabic','ar-DZ','Couscous','Dinar','Algiers','The Casbah','Morocco',0,0,'السلام عليكم، واش راك؟'],
+['Tunisia','Arabic','ar-TN','Brik (fried pastry)','Dinar','Tunis','The ruins of Carthage','Algeria',0,0,'عسلامة، شنوة أحوالك؟'],
+['Iraq','Arabic','ar-IQ','Masgouf (grilled fish)','Dinar','Baghdad','The Ziggurat of Ur','Iran',0,0,'هلو، شلونك؟'],
+['Jordan','Arabic','ar-JO','Mansaf','Dinar','Amman','Petra','Saudi Arabia',0,0,'مرحبا، كيفك؟'],
+['Venezuela','Spanish','es-VE','Arepas','Bolívar','Caracas','Angel Falls','Colombia',0,0,'¡Epa! ¿Cómo estás?'],
+['Uruguay','Spanish','es-UY','Chivito (steak sandwich)','Peso','Montevideo','Punta del Este','Argentina',0,0,'Hola, ¿cómo andás?'],
+['Switzerland','Swiss German','de-CH','Fondue','Franc','Bern','The Matterhorn','Germany',0,0,'Grüezi mitenand!'],
+['Belgium','Dutch (Flemish)','nl-BE','Moules-frites (mussels and chips)','Euro','Brussels','The Atomium','Netherlands',0,0,'Hallo, hoe gaat het met je?'],
+['Samoa','Samoan','sm-WS','Oka (raw fish in coconut)','Tālā','Apia','To Sua Ocean Trench','Fiji (across the sea)',0,0,'Talofa, o ā mai oe?']
 ];
 const WORLD='Afghanistan|Albania|Algeria|Andorra|Angola|Antigua and Barbuda|Argentina|Armenia|Australia|Austria|Azerbaijan|Bahamas|Bahrain|Bangladesh|Barbados|Belarus|Belgium|Belize|Benin|Bhutan|Bolivia|Bosnia and Herzegovina|Botswana|Brazil|Brunei|Bulgaria|Burkina Faso|Burundi|Cambodia|Cameroon|Canada|Cape Verde|Central African Republic|Chad|Chile|China|Colombia|Comoros|Congo|Democratic Republic of the Congo|Costa Rica|Croatia|Cuba|Cyprus|Czech Republic|Denmark|Djibouti|Dominica|Dominican Republic|East Timor|Ecuador|Egypt|El Salvador|England|Equatorial Guinea|Eritrea|Estonia|Eswatini|Ethiopia|Fiji|Finland|France|Gabon|Gambia|Georgia|Germany|Ghana|Greece|Grenada|Guatemala|Guinea|Guinea-Bissau|Guyana|Haiti|Honduras|Hungary|Iceland|India|Indonesia|Iran|Iraq|Ireland|Israel|Italy|Ivory Coast|Jamaica|Japan|Jordan|Kazakhstan|Kenya|Kiribati|Kosovo|Kuwait|Kyrgyzstan|Laos|Latvia|Lebanon|Lesotho|Liberia|Libya|Liechtenstein|Lithuania|Luxembourg|Madagascar|Malawi|Malaysia|Maldives|Mali|Malta|Marshall Islands|Mauritania|Mauritius|Mexico|Micronesia|Moldova|Monaco|Mongolia|Montenegro|Morocco|Mozambique|Myanmar|Namibia|Nauru|Nepal|Netherlands|New Zealand|Nicaragua|Niger|Nigeria|North Korea|North Macedonia|Northern Ireland|Norway|Oman|Pakistan|Palau|Palestine|Panama|Papua New Guinea|Paraguay|Peru|Philippines|Poland|Portugal|Qatar|Romania|Russia|Rwanda|Saint Kitts and Nevis|Saint Lucia|Saint Vincent and the Grenadines|Samoa|San Marino|Sao Tome and Principe|Saudi Arabia|Scotland|Senegal|Serbia|Seychelles|Sierra Leone|Singapore|Slovakia|Slovenia|Solomon Islands|Somalia|South Africa|South Korea|South Sudan|Spain|Sri Lanka|Sudan|Suriname|Sweden|Switzerland|Syria|Taiwan|Tajikistan|Tanzania|Thailand|Togo|Tonga|Trinidad and Tobago|Tunisia|Turkey|Turkmenistan|Tuvalu|Uganda|Ukraine|United Arab Emirates|United Kingdom|United States|Uruguay|Uzbekistan|Vanuatu|Vatican City|Venezuela|Vietnam|Wales|Yemen|Zambia|Zimbabwe'.split('|');
 const ALL=[...new Set([...WORLD,...C.map(c=>c[0])])].sort((a,b)=>a.localeCompare(b));
@@ -377,7 +402,27 @@ const X={
 'Cuba':['Blue, white and red','Celia Cruz','Trogon (a bird)','Baseball','Mojito','N','Right'],
 'Taiwan':['Red, blue and white','Jay Chou','Black bear','Baseball','Bubble tea','N','Right'],
 'Wales':['Green, white and red','Tom Jones','Red dragon','Rugby','Tea','N','Left'],
-'Albania':['Red and black','Mother Teresa','Golden eagle','Football','Raki','N','Right']
+'Albania':['Red and black','Mother Teresa','Golden eagle','Football','Raki','N','Right'],
+'Slovenia':['White, blue and red','Luka Dončić','Lipizzaner horse','Skiing','','N','Right'],
+'Kazakhstan':['Sky blue and gold','Gennady Golovkin','Snow leopard','Wrestling','','N','Right'],
+'Uzbekistan':['Blue, white, green and red','Ulugh Beg (astronomer king)','Tiger','Wrestling','','N','Right'],
+'Azerbaijan':['Blue, red and green','Garry Kasparov','Karabakh horse','Wrestling','','N','Right'],
+'Bosnia and Herzegovina':['Blue and yellow','Edin Džeko','Grey wolf','Football','','N','Right'],
+'North Macedonia':['Red and yellow','Goran Pandev','Lynx','Handball','','N','Right'],
+'Malta':['White and red','Edward de Bono','Pharaoh hound','Football','','N','Right'],
+'Ireland':['Green, white and orange','Cillian Murphy','Hare','Hurling','','N','Left'],
+'Laos':['Red, blue and white','','Elephant','Football','','N','Right'],
+'Somalia':['Light blue and white','Iman (supermodel)','Camel','Football','','N','Right'],
+'Tanzania':['Green, gold, black and blue','Freddie Mercury','Giraffe','Football','','S','Left'],
+'Algeria':['Green, white and red','Riyad Mahrez','Fennec fox','Football','','N','Right'],
+'Tunisia':['Red and white','Ons Jabeur','Camel','Football','','N','Right'],
+'Iraq':['Red, white and black','Zaha Hadid','Chukar partridge','Football','','N','Right'],
+'Jordan':['Black, white, green and red','Queen Rania','Arabian oryx','Football','','N','Right'],
+'Venezuela':['Yellow, blue and red','Gustavo Dudamel','Troupial (a bird)','Baseball','','N','Right'],
+'Uruguay':['White and blue','Luis Suárez','Southern lapwing (a bird)','Football','','S','Right'],
+'Switzerland':['Red and white','Roger Federer','St Bernard dog','Skiing','','N','Right'],
+'Belgium':['Black, yellow and red','Jean-Claude Van Damme','Lion','Cycling','','N','Right'],
+'Samoa':['Red, blue and white','Dwayne Johnson','Tooth-billed pigeon','Rugby','','S','Left']
 };
 // New clue data per country: [continent, common surname (not the most common one), famous invention, famous brand (not the obvious one)]. '' skips that clue for the country.
 const Z={
@@ -405,7 +450,7 @@ const Z={
 'Indonesia':['Asia','Wijaya','Tempeh','Indomie'],
 'Canada':['North America','Bouchard','Insulin treatment','Lululemon'],
 'Austria':['Europe','Huber','The snow globe','Swarovski'],
-'Ukraine':['Europe','Bondarenko','The helicopter (its inventor was born in Kyiv)','Roshen'],
+'Ukraine':['Europe','Bondarenko','The helicopter','Roshen'],
 'Israel':['Asia','Mizrahi','Drip irrigation','SodaStream'],
 'Philippines':['Asia','Bautista','The karaoke sing-along machine','Jollibee'],
 'Finland':['Europe','Nieminen','Linux','Fiskars'],
@@ -445,11 +490,119 @@ const Z={
 'Cuba':['North America','Pérez','','Cohiba'],
 'Taiwan':['Asia','Lin','Bubble tea','Giant bicycles'],
 'Wales':['Europe','Evans','The fuel cell','Penderyn'],
-'Albania':['Europe','Shehu','','']
+'Albania':['Europe','Shehu','',''],
+'Slovenia':['Europe','Krajnc','','Gorenje'],
+'Kazakhstan':['Asia','Ospanov','','Kaspi'],
+'Uzbekistan':['Asia','Rakhimov','',''],
+'Azerbaijan':['Asia','Mammadov','','SOCAR'],
+'Bosnia and Herzegovina':['Europe','Hodžić','',''],
+'North Macedonia':['Europe','Stojanovski','','Vitaminka'],
+'Malta':['Europe','Camilleri','','Kinnie'],
+'Ireland':['Europe','Byrne','The submarine','Kerrygold'],
+'Laos':['Asia','','',''],
+'Somalia':['Africa','Warsame','','Hormuud'],
+'Tanzania':['Africa','Mushi','','Safari Lager'],
+'Algeria':['Africa','Belkacem','','Cevital'],
+'Tunisia':['Africa','Trabelsi','','Boga'],
+'Iraq':['Asia','Al-Jubouri','The wheel (in ancient times)',''],
+'Jordan':['Asia','Nasser','','Aramex'],
+'Venezuela':['South America','Hernández','','Harina P.A.N.'],
+'Uruguay':['South America','Pereira','','Conaprole'],
+'Switzerland':['Europe','Meier','Velcro','Victorinox'],
+'Belgium':['Europe','Peeters','The saxophone','Neuhaus'],
+'Samoa':['Oceania','Tuilagi','','Vailima']
 };
 // Famous people that aren't the obvious pick.
 const PEOPLE={'Italy':'Maria Montessori','France':'Louis Braille','Germany':'Johann Sebastian Bach','Spain':'Salvador Dalí','Mexico':'Guillermo del Toro','Argentina':'Jorge Luis Borges','Portugal':'José Mourinho','Brazil':'Gisele Bündchen','Netherlands':'Rembrandt','Greece':'Giannis Antetokounmpo','Russia':'Leo Tolstoy','Japan':'Hayao Miyazaki','China':'Yao Ming','South Korea':'Son Heung-min','India':'Priyanka Chopra','Turkey':'Orhan Pamuk','Poland':'Robert Lewandowski','Sweden':'Zlatan Ibrahimović','Egypt':'Mohamed Salah','Thailand':'Lisa from BLACKPINK','Vietnam':'Thích Nhất Hạnh','Indonesia':'Rich Brian','Canada':'Ryan Reynolds','Austria':'Arnold Schwarzenegger','Ukraine':'Mila Kunis','Israel':'Natalie Portman','Philippines':'Manny Pacquiao','Finland':'Kimi Räikkönen','Hungary':'Harry Houdini','Czech Republic':'Martina Navratilova','Romania':'Nadia Comăneci','Denmark':'Mads Mikkelsen','Norway':'Erling Haaland','Iceland':'Björk','Croatia':'Luka Modrić','Serbia':'Novak Djokovic','Bulgaria':'Grigor Dimitrov','Slovakia':'Peter Sagan','Lithuania':'Arvydas Sabonis','Latvia':'Kristaps Porziņģis','Estonia':'Arvo Pärt','Georgia':'Khvicha Kvaratskhelia','Armenia':'Henrikh Mkhitaryan','Iran':'Hafez (poet)','Pakistan':'Malala Yousafzai','Bangladesh':'Shakib Al Hasan','Malaysia':'Michelle Yeoh','Cambodia':'','Mongolia':'Hakuhō (sumo champion)','Nepal':'Tenzing Norgay','Sri Lanka':'Muttiah Muralitharan','Myanmar':'','Ethiopia':'Haile Gebrselassie','Kenya':'Eliud Kipchoge','South Africa':'Charlize Theron','Saudi Arabia':'','Morocco':'Achraf Hakimi','Lebanon':'Keanu Reeves (born in its capital)','Chile':'Pedro Pascal','Colombia':'Gabriel García Márquez','Peru':'Mario Vargas Llosa','Cuba':'Camila Cabello','Taiwan':'Ang Lee','Wales':'Catherine Zeta-Jones','Albania':'Mother Teresa'};
 for(const k in PEOPLE)if(X[k])X[k][1]=PEOPLE[k];
+// Extra answers for clues, so the same country doesn't always give the same clue. One is picked at random each round (along with the main answer above). Separate answers with |
+const ALT={
+'Italy':{dish:'Risotto|Lasagne',landmark:'The Leaning Tower of Pisa|The Trevi Fountain',person:'Galileo Galilei|Andrea Bocelli',surname:'Esposito|Ricci',invention:'The radio|The battery',brand:'Barilla|Peroni'},
+'France':{dish:'Croissant|Ratatouille',landmark:'Mont Saint-Michel|The Louvre',person:'Claude Monet|Kylian Mbappé',surname:'Lefebvre|Moreau',invention:'Photography|Braille writing',brand:'Peugeot|Michelin'},
+'Germany':{dish:'Pretzel|Sauerkraut',landmark:'Neuschwanstein Castle|Cologne Cathedral',person:'Ludwig van Beethoven|Michael Schumacher',surname:'Weber|Becker',invention:'The automobile|Aspirin',brand:'Puma|Nivea'},
+'Spain':{dish:'Potato omelette (tortilla)|Churros',landmark:'The Alhambra|Park Güell',person:'Rafael Nadal|Antonio Banderas',surname:'Martínez|López',invention:'The autogyro',brand:'Mango|Desigual'},
+'Mexico':{dish:'Mole|Chiles en nogada',landmark:'Teotihuacan pyramids|Cancún beaches',person:'Salma Hayek|Canelo Álvarez',animal:'Axolotl',surname:'López|Flores',invention:'The Caesar salad',brand:'Jarritos|Modelo'},
+'Argentina':{dish:'Empanadas|Milanesa',landmark:'Perito Moreno Glacier|The coloured houses of La Boca',person:'Manu Ginóbili|Pope Francis',surname:'Romero|Sosa',brand:'Quilmes|Arcor'},
+'Portugal':{dish:'Custard tarts (pastel de nata)|Grilled sardines',landmark:'Jerónimos Monastery|Pena Palace',person:'Fernando Pessoa|Amália Rodrigues',surname:'Santos|Pereira',brand:'Delta Cafés|Vista Alegre'},
+'Brazil':{dish:'Cheese bread (pão de queijo)|Coxinha',landmark:'Sugarloaf Mountain|Copacabana Beach',person:'Ronaldinho|Anitta',animal:'Toucan',surname:'Pereira|Costa',brand:'Natura|Embraer'},
+'Netherlands':{dish:'Stroopwafel|Bitterballen',landmark:'The Anne Frank House|Keukenhof tulip gardens',person:'Max Verstappen|Johan Cruyff',surname:'Visser|Smit',invention:'The microscope|The CD (with partners)',brand:'Gazelle bikes|Douwe Egberts'},
+'Greece':{dish:'Souvlaki|Spanakopita',landmark:'Santorini|The Meteora monasteries',person:'Plato|Maria Callas',animal:'Owl',surname:'Papadakis|Nikolaou',invention:'The Olympic Games|Democracy',brand:'Mythos beer|Fage'},
+'Russia':{dish:'Blini (pancakes)|Beef Stroganoff',landmark:'Saint Basil Cathedral|The Kremlin',person:'Pyotr Tchaikovsky|Maria Sharapova',surname:'Popov|Sokolov',invention:'The periodic table|The first satellite (Sputnik)',brand:'Yandex|Aeroflot'},
+'Japan':{dish:'Ramen|Tempura',landmark:'Fushimi Inari shrine|Shibuya Crossing',person:'Shohei Ohtani|Naomi Osaka',animal:'Snow monkey',surname:'Suzuki|Takahashi',invention:'The bullet train|Karaoke',brand:'Muji|Yakult'},
+'China':{dish:'Dumplings|Kung pao chicken',landmark:'The Forbidden City|The Terracotta Army',person:'Bruce Lee|Lang Lang',surname:'Liu|Huang',invention:'Gunpowder|The compass',brand:'Tsingtao|Xiaomi'},
+'South Korea':{dish:'Bibimbap|Bulgogi',landmark:'Jeju Island|Bukchon Hanok Village',person:'BTS|Bong Joon-ho',animal:'Magpie',surname:'Jung|Kang',invention:'Metal movable type printing|The Hangul alphabet',brand:'Hite|Amorepacific'},
+'India':{dish:'Biryani|Masala dosa',landmark:'The Golden Temple|The Pink City of Jaipur',person:'A. R. Rahman|Virat Kohli',animal:'Peacock',surname:'Patel|Gupta',invention:'Yoga|Shampoo',brand:'Royal Enfield|Parle-G'},
+'Turkey':{dish:'Baklava|Lahmacun',landmark:'Cappadocia|Pamukkale',person:'Arda Güler|Hakan Çalhanoğlu',surname:'Kaya|Şahin',brand:'Ülker|Pegasus Airlines'},
+'Poland':{dish:'Bigos (hunter stew)|Żurek (sour rye soup)',landmark:'Malbork Castle|Wieliczka Salt Mine',person:'Frédéric Chopin|Nicolaus Copernicus',animal:'European bison',surname:'Kowalski|Wójcik',brand:'Żywiec|Wedel'},
+'Sweden':{dish:'Cinnamon buns|Pickled herring',landmark:'The Icehotel|Gamla Stan old town',person:'Avicii|Greta Garbo',surname:'Karlsson|Lindqvist',invention:'Dynamite|The adjustable wrench',brand:'Absolut|Oatly'},
+'Egypt':{dish:'Ful medames (fava beans)|Molokhia',landmark:'The Sphinx|Abu Simbel temples',person:'Omar Sharif|Tutankhamun',animal:'Cat',surname:'Hassan|Ibrahim',invention:'Hieroglyphic writing|The 365-day calendar',brand:'Edita'},
+'Thailand':{dish:'Green curry|Tom yum soup',landmark:'The floating markets|The Phi Phi Islands',person:'Tony Jaa|Buakaw Banchamek',brand:'Chang beer|Mama noodles'},
+'Vietnam':{dish:'Bánh mì|Fresh spring rolls',landmark:'Hoi An old town|The Imperial City of Hue',person:'Ocean Vuong (writer)',surname:'Lê|Phạm',brand:'Trung Nguyên coffee|Vinamilk'},
+'Indonesia':{dish:'Rendang|Satay',landmark:'Bali rice terraces|Mount Bromo',animal:'Orangutan',surname:'Santoso|Hutapea',invention:'Batik',brand:'Kopiko|Gudang Garam'},
+'Canada':{dish:'Butter tarts|Nanaimo bars',landmark:'Banff National Park|The CN Tower',person:'Celine Dion|Drake',animal:'Common loon',surname:'Gagnon|Roy',invention:'The paint roller|Basketball',brand:'Tim Hortons|Roots'},
+'Austria':{dish:'Apple strudel|Sachertorte',landmark:'Hallstatt village|Salzburg old town',person:'Sigmund Freud|Marcel Hirscher',surname:'Wagner|Pichler',brand:'Red Bull|Manner wafers'},
+'Ukraine':{dish:'Varenyky (dumplings)|Salo',landmark:'The Tunnel of Love|Kamianets-Podilskyi Castle',person:'Vasyl Lomachenko|Oleksandr Usyk',surname:'Kovalenko|Tkachenko',brand:'Nemiroff'},
+'Israel':{dish:'Shakshuka|Hummus',landmark:'Masada|The Dead Sea',person:'Gal Gadot|Bar Refaeli',animal:'Gazelle',surname:'Levi|Friedman',invention:'The USB flash drive|Waze',brand:'Bamba (peanut snack)|Ahava'},
+'Philippines':{dish:'Lechon (roast pig)|Sinigang',landmark:'Banaue rice terraces|Boracay',person:'Lea Salonga|José Rizal',animal:'Tarsier',surname:'Reyes|Mendoza',invention:'The yo-yo (made popular there)',brand:'San Miguel beer|Goldilocks bakery'},
+'Finland':{dish:'Salmon soup|Reindeer stew',landmark:'Lapland northern lights',person:'Jean Sibelius|Teemu Pukki',surname:'Virtanen|Mäkinen',invention:'The sauna|SMS text messaging',brand:'Marimekko|Angry Birds'},
+'Hungary':{dish:'Lángos (fried dough)|Chicken paprikash',landmark:'Lake Balaton|The Fisherman Bastion',person:'Ernő Rubik|Ferenc Puskás',surname:'Tóth|Horváth',invention:'The Rubik Cube',brand:'Tokaji wine|Herend porcelain'},
+'Czech Republic':{dish:'Trdelník|Goulash with dumplings',landmark:'Český Krumlov|The Astronomical Clock',person:'Franz Kafka|Petr Čech',surname:'Novotný|Černý',invention:'The sugar cube|The lightning rod',brand:'Budvar|Becherovka'},
+'Romania':{dish:'Mici (grilled sausages)|Papanași (doughnuts)',landmark:'The Palace of the Parliament|The Transfăgărășan road',person:'Gheorghe Hagi|Simona Halep',surname:'Popa|Stan',brand:'Ursus beer|Rom chocolate'},
+'Denmark':{dish:'Frikadeller (meatballs)|Æbleskiver',landmark:'Nyhavn harbour|Tivoli Gardens',person:'Niels Bohr|Caroline Wozniacki',surname:'Hansen|Larsen',invention:'LEGO bricks',brand:'Carlsberg|Bang & Olufsen'},
+'Norway':{dish:'Brunost (brown cheese)|Lutefisk',landmark:'Pulpit Rock|The Lofoten Islands',person:'Edvard Munch|Magnus Carlsen',surname:'Johansen|Berg',invention:'The paperclip|The aerosol can',brand:'Freia chocolate|Tine'},
+'Iceland':{dish:'Skyr|Lamb soup',landmark:'Geysir|Skógafoss waterfall',person:'Hafþór Björnsson (The Mountain)|Laufey',surname:'Jónsson|Magnússon',brand:'Omnom chocolate'},
+'Croatia':{dish:'Peka (slow-cooked meat)|Fritule (doughnuts)',landmark:'The Plitvice Lakes|Diocletian Palace in Split',person:'Goran Ivanišević|Mateo Kovačić',animal:'Dalmatian dog',surname:'Babić|Marić',invention:'An early parachute',brand:'Kraš|Rimac cars'},
+'Serbia':{dish:'Ćevapi|Sarma (cabbage rolls)',landmark:'Studenica Monastery|Devil Town rock towers',person:'Nikola Jokić|Ana Ivanović',surname:'Nikolić|Marković',brand:'Jelen beer|Bambi biscuits'},
+'Bulgaria':{dish:'Shopska salad|Kavarma',landmark:'The Seven Rila Lakes|Plovdiv old town',person:'Christo (the wrapping artist)|Dimitar Berbatov',surname:'Georgiev|Petrov',invention:'An early airbag',brand:'Zagorka beer'},
+'Slovakia':{dish:'Kapustnica (cabbage soup)|Lokše (potato pancakes)',landmark:'The High Tatras|Bojnice Castle',person:'Marek Hamšík|Zdeno Chára',surname:'Baláž|Varga',brand:'Zlatý Bažant beer|Figaro chocolate'},
+'Lithuania':{dish:'Šaltibarščiai (pink soup)|Kibinai (pastries)',landmark:'Trakai Island Castle|The Curonian Spit',person:'Žydrūnas Savickas|Jonas Valančiūnas',surname:'Jankauskas|Stankevičius',brand:'Rūta chocolate'},
+'Latvia':{dish:'Pīrāgi (bacon buns)|Rye bread soup',landmark:'Rundāle Palace|Jūrmala beach',person:'Mikhail Baryshnikov|Jeļena Ostapenko',surname:'Ozoliņš|Liepiņš',brand:'Stenders'},
+'Estonia':{dish:'Kama (grain dessert)|Sprat sandwich',landmark:'Lahemaa National Park|Kadriorg Palace',person:'Ott Tänak|Kerli',surname:'Mägi|Sepp',invention:'Wise money transfers',brand:'Wise'},
+'Georgia':{dish:'Khinkali (dumplings)|Churchkhela',landmark:'The cave town of Uplistsikhe|The Kazbegi mountains',person:'Katie Melua|George Balanchine',surname:'Gelashvili|Lomidze',brand:'Nabeglavi water'},
+'Armenia':{dish:'Dolma|Lavash bread',landmark:'Geghard Monastery|The Tatev cable car',person:'Aram Khachaturian|Serj Tankian',surname:'Hakobyan|Petrosyan'},
+'Iran':{dish:'Ghormeh sabzi (herb stew)|Tahdig (crispy rice)',landmark:'Naqsh-e Jahan Square|The Pink Mosque',person:'Asghar Farhadi|Rumi',surname:'Ahmadi|Karimi',invention:'Polo (the sport)',brand:'Zamzam cola'},
+'Pakistan':{dish:'Biryani|Haleem',landmark:'K2 mountain|Faisal Mosque',person:'Babar Azam|Nusrat Fateh Ali Khan',surname:'Malik|Siddiqui',brand:'Nurpur'},
+'Bangladesh':{dish:'Pitha (rice cakes)|Bhuna khichuri',landmark:'Cox Bazar beach|The Sixty Dome Mosque',person:'Muhammad Yunus|Mashrafe Mortaza',surname:'Rahman|Islam',brand:'Walton|Aarong'},
+'Malaysia':{dish:'Laksa|Roti canai',landmark:'Batu Caves|Mount Kinabalu',person:'Lee Chong Wei|Jimmy Choo',surname:'Lim|Wong',brand:'Old Town White Coffee|Petronas'},
+'Cambodia':{dish:'Lok lak (stir-fried beef)|Num banh chok (noodles)',landmark:'Bayon Temple|Ta Prohm (the jungle temple)',surname:'Chan|Kim'},
+'Mongolia':{dish:'Khuushuur (fried pastries)|Boodog (roasted goat)',landmark:'The Gobi Desert|Lake Khövsgöl',person:'Asashōryū (sumo champion)',brand:'APU'},
+'Nepal':{dish:'Momo (dumplings)|Sel roti',landmark:'The Monkey Temple (Swayambhunath)|Pokhara lakes',person:'Sandeep Lamichhane',animal:'Red panda',surname:'Shrestha|Thapa',brand:'Wai Wai noodles'},
+'Sri Lanka':{dish:'Hoppers (rice pancakes)|Kottu roti',landmark:'The Temple of the Tooth|Nine Arch Bridge',person:'Kumar Sangakkara|Jacqueline Fernandez',animal:'Elephant',surname:'Silva|de Silva',brand:'Lion Lager'},
+'Myanmar':{dish:'Tea leaf salad|Shan noodles',landmark:'The temples of Bagan|Inle Lake'},
+'Ethiopia':{dish:'Doro wat (chicken stew)|Kitfo',landmark:'The Simien Mountains|The obelisks of Axum',person:'Tirunesh Dibaba|Abebe Bikila',animal:'Gelada monkey',surname:'Bekele|Haile',brand:'Habesha beer'},
+'Kenya':{dish:'Nyama choma (grilled meat)|Sukuma wiki (greens)',landmark:'Amboseli National Park|The flamingos of Lake Nakuru',person:'David Rudisha|Wangari Maathai',animal:'Elephant',surname:'Otieno|Mwangi',brand:'Safaricom|Ketepa tea'},
+'South Africa':{dish:'Braai (barbecue)|Bunny chow',landmark:'Kruger National Park|Cape Point',person:'Trevor Noah|Siya Kolisi',surname:'Botha|Nkosi',invention:'The first heart transplant',brand:'Castle Lager|Ouma rusks'},
+'Saudi Arabia':{dish:'Mandi|Jareesh',landmark:'The rock tombs of Hegra|The Edge of the World cliffs',person:'Salem Al-Dawsari',surname:'Al-Ghamdi|Al-Harbi',brand:'SABIC'},
+'Morocco':{dish:'Couscous|Pastilla (sweet pie)',landmark:'Chefchaouen (the blue city)|Jemaa el-Fnaa market square',person:'Hakim Ziyech|Yassine Bounou',animal:'Barbary macaque',surname:'Alaoui|Bennani',brand:'Aïcha jams'},
+'Lebanon':{dish:'Kibbeh|Manakish (flatbread)',landmark:'Jeita Grotto|Byblos old port',person:'Kahlil Gibran|Nancy Ajram',animal:'Striped hyena',surname:'Khoury|Saad',brand:'Patchi chocolates'},
+'Chile':{dish:'Empanadas de pino|Cazuela (stew)',landmark:'Torres del Paine|The Atacama Desert',person:'Alexis Sánchez|Isabel Allende',animal:'Huemul deer',surname:'Rojas|Díaz',brand:'LATAM Airlines'},
+'Colombia':{dish:'Arepas|Ajiaco soup',landmark:'Caño Cristales (the rainbow river)|The Lost City (Ciudad Perdida)',person:'Sofía Vergara|James Rodríguez',surname:'Vargas|Castro',brand:'Postobón'},
+'Peru':{dish:'Lomo saltado|Roast guinea pig (cuy)',landmark:'Lake Titicaca|The Nazca Lines',person:'Paolo Guerrero',animal:'Llama',surname:'Quispe|Flores',brand:'Cusqueña beer'},
+'Cuba':{dish:'Rice and black beans (moros y cristianos)|Tostones',landmark:'Viñales Valley|Varadero beach',person:'Gloria Estefan|Celia Cruz',surname:'Hernández|Díaz',brand:'Montecristo cigars'},
+'Taiwan':{dish:'Pineapple cake|Gua bao',landmark:'Sun Moon Lake|Taroko Gorge',person:'Jay Chou|Jensen Huang',surname:'Chang|Huang',brand:'Asus|HTC'},
+'Wales':{dish:'Bara brith (fruit bread)|Laverbread',landmark:'Conwy Castle|The Pembrokeshire coast',person:'Gareth Bale|Roald Dahl',surname:'Davies|Williams',brand:'Brains beer'},
+'Albania':{dish:'Byrek|Fërgesë',landmark:'The Butrint ruins|Ksamil beaches',person:'Dua Lipa (family from there)',surname:'Hoxha|Leka'},
+'Slovenia':{dish:'Kranjska klobasa (sausage)|Štruklji (dumplings)',landmark:'Postojna Cave|Lake Bohinj',person:'Tadej Pogačar|Jan Oblak',surname:'Horvat|Kovačič',brand:'Pipistrel planes'},
+'Kazakhstan':{dish:'Kazy (horse sausage)|Baursak (fried dough)',landmark:'Charyn Canyon|Big Almaty Lake',person:'Dimash Kudaibergen|Elena Rybakina',animal:'Golden eagle',surname:'Abdrakhmanov|Nurlanov',brand:'Rakhat chocolate'},
+'Uzbekistan':{dish:'Samsa|Lagman noodles',landmark:'The old city of Bukhara|The walls of Khiva',person:'Avicenna (born near Bukhara)',surname:'Usmanov|Yusupov'},
+'Azerbaijan':{dish:'Dushbara (dumplings)|Qutab (stuffed flatbread)',landmark:'Gobustan rock art|The mud volcanoes',person:'Lotfi Zadeh (scientist)',surname:'Aliyev|Huseynov',brand:'Badamli water'},
+'Bosnia and Herzegovina':{dish:'Burek|Begova čorba (soup)',landmark:'Baščaršija bazaar|Kravica waterfall',person:'Emir Kusturica|Miralem Pjanić',surname:'Delić|Begić'},
+'North Macedonia':{dish:'Pastrmajlija (meat pie)|Ajvar (pepper relish)',landmark:'Matka Canyon|The Church of St John at Kaneo',person:'Eljif Elmas',surname:'Nikolovski|Trajkovski'},
+'Malta':{dish:'Rabbit stew|Ftira bread',landmark:'Mdina (the silent city)|The Blue Lagoon of Comino',person:'Joseph Calleja (tenor)',surname:'Vella|Borg',brand:'Cisk beer'},
+'Ireland':{dish:'Soda bread|Boxty (potato pancakes)',landmark:'The Ring of Kerry|Newgrange',person:'Saoirse Ronan|Hozier',animal:'Red deer',surname:'Kelly|Walsh',invention:'The ejection seat',brand:'Tayto crisps|Jameson'},
+'Laos':{dish:'Sticky rice|Khao piak sen (noodle soup)',landmark:'Kuang Si Falls|The temples of Luang Prabang'},
+'Somalia':{dish:'Bariis iskukaris (spiced rice)|Sambusa',landmark:'Lido Beach',person:'Mo Farah',surname:'Farah|Abdi'},
+'Tanzania':{dish:'Zanzibar pizza|Chipsi mayai (chip omelette)',landmark:'The Serengeti|Stone Town on Zanzibar',person:'Mbwana Samatta',surname:'Juma|Mwakyusa',brand:'Azam'},
+'Algeria':{dish:'Chakhchoukha|Mhajeb (stuffed flatbread)',landmark:'The Roman ruins of Timgad|Tassili rock art',person:'Albert Camus (born there)|Khaled (raï singer)',surname:'Benali|Bouzid',brand:'Hamoud Boualem soda'},
+'Tunisia':{dish:'Lablabi (chickpea soup)|Harissa',landmark:'Sidi Bou Said (the blue village)|Star Wars sets in the desert',person:'Hend Sabry',surname:'Jebali|Gharbi',brand:'Celtia beer'},
+'Iraq':{dish:'Kubba|Dolma',landmark:'The ruins of Babylon|The Citadel of Erbil',person:'Kadim Al Sahir',surname:'Al-Tamimi|Hassan',invention:'Cuneiform writing'},
+'Jordan':{dish:'Maqluba (upside-down rice)|Knafeh',landmark:'Wadi Rum desert|The Dead Sea',surname:'Khalil|Al-Masri'},
+'Venezuela':{dish:'Pabellón criollo|Tequeños',landmark:'Los Roques islands|Mount Roraima',person:'Ronald Acuña Jr.|Edgar Ramírez',surname:'Rodríguez|González',brand:'Savoy chocolate'},
+'Uruguay':{dish:'Asado|Dulce de leche',landmark:'Colonia del Sacramento|Casapueblo',person:'Federico Valverde|Edinson Cavani',surname:'Silva|Sosa'},
+'Switzerland':{dish:'Raclette|Rösti',landmark:'Lake Geneva|Chapel Bridge in Lucerne',person:'Le Corbusier|Ursula Andress',surname:'Keller|Brunner',invention:'The potato peeler|Cellophane',brand:'Ricola|Rivella'},
+'Belgium':{dish:'Waffles|Stoofvlees (beef stew)',landmark:'The canals of Bruges|The Manneken Pis statue',person:'Kevin De Bruyne|Hergé (creator of Tintin)',surname:'Janssens|Maes',invention:'Bakelite plastic',brand:'Duvel'},
+'Samoa':{dish:'Palusami (taro leaves in coconut)|Panipopo (coconut buns)',landmark:'Papaseea sliding rocks',person:'Roman Reigns (wrestler)',surname:'Faleolo|Leota'}
+};
 const CARDS={reveal:['Reveal Text','See the sentence written down'],dish:['National Dish','The country’s famous dish'],money:['Currency','The money they use'],capital:['Capital Letter','First letter of the capital city'],landmark:['Famous Landmark','Something you’d visit there'],count:['Count to Five','Hear the visitor count 1 to 5'],thanks:['Thank You','Hear the visitor say thank you'],hello:['Say Hello','Hear a quick hello'],oneflag:['One Flag Colour','One colour from their flag'],continent:['Continent','Which continent they\u2019re from'],surname:['Common Surname','A surname you\u2019d often hear there'],invention:['Famous Invention','Something invented there'],brand:['Famous Brand','A brand from there'],person:['Famous Person','Someone famous from there'],animal:['National Animal','Their national animal'],sport:['Favourite Sport','What they love to play and watch']};
 const XI={oneflag:0,person:1,animal:2,sport:3};const ZI={continent:0,surname:1,invention:2,brand:3};
 const flagColours=str=>String(str||'').split(/,\s*|\s+and\s+/).map(x=>x.trim()).filter(Boolean);
@@ -531,11 +684,11 @@ async function enter(asHost){
  err='';busy='Connecting…';render();
  try{R=await roomApi.join('wyf-'+code.toLowerCase())}catch(e){busy='';err='Couldn’t reach the server. If nobody has played for a while it takes about a minute to wake up, so try again shortly.';render();return}
  host=asHost;busy='';myV={};used=[];
- if(host)G={ph:'lobby',rid:0,round:0,pl:[],sc:{},st:stSum(),imp:[]};
+ if(host)G=duelCreate?{mode:'duel',ph:'lobby',rid:0,round:0,pl:[],sc:{},st:duelSt(),imp:[]}:{ph:'lobby',rid:0,round:0,pl:[],sc:{},st:stSum(),imp:[]};
  R.onPeers(()=>{if(host)hostTick();render()});
  pres();render();
 }
-async function leave(){try{if(R)await R.leave()}catch(e){}R=null;solo=null;local=false;LP=[];LV={};host=false;G=null;code='';myV={};leaveArm=false;try{speechSynthesis.cancel()}catch(e){}render()}
+async function leave(){try{if(R)await R.leave()}catch(e){}R=null;solo=null;duelMenu=false;duelCreate=false;local=false;LP=[];LV={};host=false;G=null;code='';myV={};leaveArm=false;try{speechSynthesis.cancel()}catch(e){}render()}
 
 /* ---------- host logic ---------- */
 function active(){const m=conn();return{m,act:G.pl.filter(p=>m[p.p])}}
@@ -544,7 +697,7 @@ function score(){
  G.pts=pts;G.over=S.mode==='rounds'?G.round>=S.rounds:Object.values(G.sc).some(x=>x>=S.target);
 }
 function hostTick(){
- if(!host||!G)return;const {m,act}=active();if(!act.length)return;let ch=false;
+ if(!host||!G)return;if(G.mode==='duel')return duelTick();const {m,act}=active();if(!act.length)return;let ch=false;
  const vs=act.map(p=>[p,vOf(m[p.p],G)]);
  if(G.ph==='role'&&vs.every(([,v])=>v.ready)){G.ph='play';G.end=S.timer?Date.now()+S.timer*60000:0;ch=true}
  else if(G.ph==='play'&&vs.every(([,v])=>v.card&&G.opts.includes(v.card))){
@@ -563,12 +716,34 @@ function hostTick(){
  if(ch){pres();render()}
 }
 // A country has a voice if it has recordings (every one but Armenia) or this phone can speak it.
-const hasVoice=c=>c[0]!=='Armenia'||canSpeak(c[2]);
+let REC=null;
+try{fetch('/audio-list',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(a=>{if(Array.isArray(a))REC=new Set(a)}).catch(()=>{})}catch(e){}
+const hasVoice=c=>(REC?REC.has(slug(c[0])):c[0]!=='Armenia')||canSpeak(c[2]);
 function phrase(c,line=S.line){
  const ph=(window.PHRASES||{})[phraseKey(c)];
  const i=line==='random'?rnd(6):Math.min(5,Math.max(0,+line||0));
  if(!ph)return{tx:c[10],en:'Hello, how are you?',cnt:'',thx:'',i:-1};
  return{tx:ph[i],en:(window.SENTENCES||[])[i]||'',cnt:ph[6]||'',thx:ph[7]||'',i};
+}
+// Countries come from a shuffled deck that's remembered on this phone, so every country in the pool comes up once before any repeats.
+function nextCountry(pool){
+ const key='deck.'+pool.length+'.'+pool.reduce((a,b)=>(a*31+b)%1000003,7);
+ let deck=store.get(key,[]).filter(i=>pool.includes(i));
+ if(!deck.length){deck=shuffle(pool);const last=store.get('lastc',-1);if(deck.length>1&&deck[deck.length-1]===last)[deck[0],deck[deck.length-1]]=[deck[deck.length-1],deck[0]]}
+ const ci=deck.pop();store.set(key,deck);store.set('lastc',ci);return ci;
+}
+const pickOne=a=>a[rnd(a.length)];
+const alts=(base,extra)=>[base,...String(extra||'').split('|')].map(x=>String(x||'').trim()).filter(Boolean);
+function cluePools(c){const x=X[c[0]]||[],z=Z[c[0]]||[],a=ALT[c[0]]||{};
+ return{dish:alts(c[3],a.dish),money:alts(c[4]),capital:alts(c[5]),landmark:alts(c[6],a.landmark),oneflag:flagColours(x[0]),person:alts(x[1],a.person),animal:alts(x[2],a.animal),sport:alts(x[3]),continent:alts(z[0]),surname:alts(z[1],a.surname),invention:alts(z[2],a.invention),brand:alts(z[3],a.brand)}}
+// Everything a round needs: the country, what the visitor says, one answer per clue, and 3 clue cards.
+function makeRound(read,line,needVoice){
+ let pool=C.map((c,i)=>i).filter(i=>S.diff==='all'||C[i][8]);
+ if(needVoice){const sp=pool.filter(i=>hasVoice(C[i]));if(sp.length)pool=sp}
+ const ci=nextCountry(pool),c=C[ci],t=phrase(c,line),P=cluePools(c),cv={};
+ for(const k in P)if(P[k].length)cv[k]=pickOne(P[k]);
+ const avail=Object.keys(CARDS).filter(k=>k==='reveal'?!(read||c[9]):k==='count'?!!t.cnt:k==='thanks'?!!t.thx:k==='hello'?true:!!cv[k]);
+ return{ci,tx:t.tx,en:t.en,cnt:t.cnt,thx:t.thx,li:t.i,cv,fc:cv.oneflag||'',opts:shuffle(avail).slice(0,3)};
 }
 async function startRound(){
  if(busy)return;const m=conn();
@@ -577,15 +752,11 @@ async function startRound(){
  pl=pl.slice(0,12).map((p,i)=>({...p,c:i}));
  if(pl.length<3){err='You need at least 3 players to start.';render();return}
  err='';busy='prep';
- let pool=C.map((c,i)=>i).filter(i=>S.diff==='all'||C[i][8]);const sp=pool.filter(i=>hasVoice(C[i]));if(sp.length)pool=sp;let fresh=pool.filter(i=>!used.includes(i));if(!fresh.length){used=[];fresh=pool}
- const ci=fresh[rnd(fresh.length)];used.push(ci);
+ const rd=makeRound(false,S.line,true),ci=rd.ci;
  const ni=Math.max(1,Math.min(S.imp,pl.length-2));const imp=shuffle(pl.map(p=>p.p)).slice(0,ni);
- const t=phrase(C[ci]);
- const avail=Object.keys(CARDS).filter(k=>!(k==='reveal'&&C[ci][9])&&!(k==='count'&&!t.cnt)&&!(k==='thanks'&&!t.thx)&&!(k in XI&&!(X[C[ci][0]]||[])[XI[k]])&&!(k in ZI&&!(Z[C[ci][0]]||[])[ZI[k]]));
- const fc=flagColours((X[C[ci][0]]||[])[0]);
  for(const p of pl)if(!(p.p in G.sc))G.sc[p.p]=0;
- prefetchClips(C[ci],t.i);
- G={...G,ph:'role',rid:G.rid+1,li:t.i,fc:fc.length?fc[rnd(fc.length)]:'',round:G.round+1,ci,imp,tx:t.tx,en:t.en,cnt:t.cnt,thx:t.thx,opts:shuffle(avail).slice(0,3),card:null,guess:null,ok:null,out:null,caught:null,pts:{},end:0,over:false,st:stSum(),pl};
+ prefetchClips(C[ci],rd.li);
+ G={...G,...rd,ph:'role',rid:G.rid+1,round:G.round+1,imp,card:null,guess:null,ok:null,out:null,caught:null,pts:{},end:0,over:false,st:stSum(),pl};
  busy='';pres();render();
 }
 // Pick the most natural-sounding voice this phone has for the language.
@@ -619,7 +790,7 @@ async function say(text,lang,key){
 }
 
 /* ---------- views ---------- */
-const top=()=>`<div class="top"><span style="display:flex;gap:8px;align-items:center">${R||local||solo?`<button class="ico ${leaveArm?'arm':''}" data-a="leave">${leaveArm?(R?'Tap Again to Leave':'Tap Again to Quit'):(R?'Leave':'Quit')}</button>`:''}${R||local||solo?'<span class="brand"><small>LOST IN</small><b>TRANSLATION</b></span>':''}</span>${R?`<span class="codechip">${esc(code)}</span>`:local?'<span class="codechip">ONE PHONE</span>':solo?'<span class="codechip">SOLO</span>':''}</div>`;
+const top=()=>`<div class="top"><span style="display:flex;gap:8px;align-items:center">${!R&&duelMenu?'<button class="ico" data-a="leave">Back</button>':''}${R||local||solo?`<button class="ico ${leaveArm?'arm':''}" data-a="leave">${leaveArm?(R?'Tap Again to Leave':'Tap Again to Quit'):(R?'Leave':'Quit')}</button>`:''}${R||local||solo?'<span class="brand"><small>LOST IN</small><b>TRANSLATION</b></span>':''}</span>${R?`<span class="codechip">${esc(code)}</span>`:local?'<span class="codechip">ONE PHONE</span>':solo?'<span class="codechip">SOLO</span>':''}</div>`;
 const MSG='Multiplayer needs the game server. Open the game from its web address, or use Pass and Play.';
 const BOARD=[['Ciao!','LANDED'],['Hola, ¿qué tal?','BOARDING'],['こんにちは','LYING'],['Привет!','LANDED'],['Bonjour !','DELAYED'],['Merhaba!','LANDED'],['안녕하세요','BOARDING'],['Γεια σου!','LYING'],['Olá, tudo bem?','LANDED'],['नमस्ते','DELAYED'],['Hallo!','LANDED'],['Sawasdee','LYING']];
 function home(){
@@ -638,7 +809,7 @@ function home(){
  <div><label class="lab" for="code">Got a Room Code?</label><div class="joinrow"><input type="text" id="code" value="${esc(joinCode)}" maxlength="4" placeholder="CODE" autocapitalize="characters" autocomplete="off" aria-label="Room code"><button class="btn alt" data-a="join" ${roomState!=='ok'||busy?'disabled':''}>Join</button></div></div>
  ${err?`<p class="err">${esc(err)}</p>`:''}</section>
  <button class="pp" data-a="local"><span class="ic">${ICON.phone}</span><span><b>Pass and Play</b><small>One phone, passed around the room</small></span><span class="ar">${ICON.arrow}</span></button>
- <button class="solob" data-a="solo">Play Solo</button></div>`;
+ <div class="minirow"><button class="solob" data-a="solo">Play Solo</button><button class="solob" data-a="duelmenu">Vs a Friend</button></div></div>`;
 }
 let boardI=3;
 setInterval(()=>{const rows=document.querySelectorAll('.br');if(!rows.length||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
@@ -711,7 +882,7 @@ function clue(g){const c=C[g.ci],k=g.card;let body;
  if(k==='reveal')body=`<p class="v">${esc(g.tx)}</p>`;
  else if((k==='count'||k==='thanks'||k==='hello')&&g.read)body=`<p class="v">${esc(k==='count'?g.cnt:k==='hello'?C[g.ci][10]:g.thx)}</p>`;
  else if(k==='count'||k==='thanks'||k==='hello')body=canPlay(g)?`<button class="btn" data-a="sayclue">${ICON.play}${speaking?'Playing…':'Play Clue'}</button>`:`<p class="v" style="font-size:20px">Listen to ${esc(g.hn)}’s phone</p>`;
- else{const x=X[c[0]]||[],z=Z[c[0]]||[];const cap1=v=>{v=String(v||'');return v.charAt(0).toUpperCase()+v.slice(1)};const val={dish:c[3],money:c[4],capital:Array.from(c[5])[0]+'…',landmark:c[6],oneflag:cap1(g.fc),person:x[1],animal:x[2],sport:x[3],continent:z[0],surname:z[1],invention:z[2],brand:z[3]}[k];body=`<p class="v">${esc(val)}</p>`}
+ else{const x=X[c[0]]||[],z=Z[c[0]]||[];const cap1=v=>{v=String(v||'');return v.charAt(0).toUpperCase()+v.slice(1)};const cv=g.cv||{},base={dish:c[3],money:c[4],capital:c[5],landmark:c[6],oneflag:g.fc,person:x[1],animal:x[2],sport:x[3],continent:z[0],surname:z[1],invention:z[2],brand:z[3]};let val=cv[k]||base[k];if(k==='capital')val=Array.from(String(val))[0]+'…';if(k==='oneflag')val=cap1(val);body=`<p class="v">${esc(val)}</p>`}
  return `<div class="clue"><p class="k">Clue: ${CARDS[k][0]}</p>${body}</div>`}
 function sugHtml(){const n=norm(q.trim());if(!n)return'';
  const hits=ALL.filter(x=>{const a=norm(x);return a.startsWith(n)||a.split(/[\s-]+/).some(w=>w.startsWith(n))}).slice(0,6);
@@ -754,7 +925,8 @@ function over(g){const rows=g.pl.slice().sort((a,b)=>(g.sc[b.p]||0)-(g.sc[a.p]||
 function room(){
  const g=hostG();
  if(!g)return top()+`<div class="wait"><div class="dots"><i></i><i></i><i></i></div><h2>Looking for <span class="y">${esc(code)}</span></h2><p class="mute">Waiting for the host. If nothing shows up, check the code.</p></div>`;
- if(g.rid!==lastRid){lastRid=g.rid;lastVoter=null;if(!host&&g.st&&g.st.allplay&&g.ci!=null&&g.ph!=='lobby')prefetchClips(C[g.ci],g.li??-1);flipped=false;seen=false;peek=false;q='';if(myV.r!==g.rid)myV={r:g.rid}}
+ if(g.rid!==lastRid){lastRid=g.rid;lastVoter=null;if(!host&&g.st&&g.st.allplay&&!g.read&&g.ci!=null&&g.ph!=='lobby')prefetchClips(C[g.ci],g.li??-1);flipped=false;seen=false;peek=false;q='';if(myV.r!==g.rid)myV={r:g.rid}}
+ if(g.mode==='duel')return duelView(g);
  if(local){const t=g.ph+':'+turnId(g);if(t!==lastTurn){lastTurn=t;flipped=false;seen=false;q=''}}
  switch(g.ph){
   case 'lobby':return local?setup():lobby(g);
@@ -769,19 +941,68 @@ function room(){
  return top();
 }
 /* ---------- solo: no imposter, just you guessing ---------- */
-let solo=null;
+let solo=null,duelMenu=false,duelCreate=false;
+/* ---------- vs a friend: two phones, same visitor, most points wins ---------- */
+const duelSt=()=>({mode:S.smode,diff:S.diff,rounds:S.srounds,allplay:true});
+function duelMenuView(){
+ return top()+`<div class="stack"><h2>Vs a <span class="y">Friend</span></h2><p class="note">A one-on-one. You both hear the same visitor, pick your own clue and guess on your own phone. Most points wins. No imposter.</p>
+ <section class="ticket"><div class="tk-top"><span>Boarding pass</span><b>1 V 1</b></div>
+ <div><label class="lab" for="nm">Passenger Name</label><input type="text" id="nm" value="${esc(name)}" maxlength="18" autocapitalize="words" autocomplete="off"></div>
+ <button class="btn" data-a="duelcreate" ${roomState!=='ok'||busy?'disabled':''}>${busy||'Create a Duel'}</button>
+ <div class="tk-cut"></div>
+ <div><label class="lab" for="code">Got a Room Code?</label><div class="joinrow"><input type="text" id="code" value="${esc(joinCode)}" maxlength="4" placeholder="CODE" autocapitalize="characters" autocomplete="off" aria-label="Room code"><button class="btn alt" data-a="join" ${roomState!=='ok'||busy?'disabled':''}>Join</button></div></div>
+ ${err?`<p class="err">${esc(err)}</p>`:''}</section></div>`;
+}
+function duelRound(){
+ const m=conn();let pl=G.pl.filter(p=>m[p.p]).map(p=>({p:p.p,n:String(m[p.p].nm).slice(0,18)}));
+ for(const id in m)if(pl.length<2&&!pl.some(p=>p.p===id))pl.push({p:id,n:String(m[id].nm).slice(0,18)});
+ pl=pl.slice(0,2).map((p,i)=>({...p,c:i}));
+ if(pl.length<2){err='You need a friend in the room to start.';render();return}
+ err='';const read=S.smode==='read',rd=makeRound(read,'random',!read);
+ for(const p of pl)if(!(p.p in G.sc))G.sc[p.p]=0;
+ if(!read)prefetchClips(C[rd.ci],rd.li);
+ G={...G,...rd,ph:'play',rid:G.rid+1,round:G.round+1,pl,read,res:null,over:false,st:duelSt()};
+ pres();render();scrollTo(0,0);
+}
+function duelTick(){
+ if(G.ph!=='play')return;const m=conn();const act=G.pl.filter(p=>m[p.p]);if(!act.length)return;
+ const vs=act.map(p=>[p,vOf(m[p.p],G)]);if(!vs.every(([,v])=>v.guess))return;
+ G.res={};for(const [p,v] of vs){const ok=v.guess===C[G.ci][0];G.res[p.p]={g:String(v.guess).slice(0,60),ok,k:v.card||''};if(ok)G.sc[p.p]=(G.sc[p.p]||0)+1}
+ G.over=G.round>=((G.st&&G.st.rounds)||10);G.ph='result';pres();render();
+}
+function duelView(g){
+ const m=conn(),me=g.pl.find(p=>p.p===pid),opp=g.pl.find(p=>p.p!==pid),st=g.st||{};
+ if(g.ph==='lobby'){const ids=Object.keys(m),names=ids.map(id=>esc(String(m[id].nm).slice(0,18))+(id===pid?' (you)':''));
+  return top()+`<div class="stack"><div class="bigcode"><small>Room Code</small><b>${esc(code)}</b><small>Your friend taps Vs a Friend and joins with this code</small></div>
+ <div class="sec"><div class="row"><b>Players</b><span class="note">${ids.length<2?'Waiting for your friend…':ids.length>2?'Only the first 2 will play':'Ready to go'}</span></div><div class="plist">${names.map((n,i)=>`<span class="pc"><i style="background:${COLS[i%COLS.length]}"></i>${n}</span>`).join('')}</div></div>
+ ${host?`<div class="sec"><div><span class="lab">How Does the Visitor Talk?</span>${seg('smode',[['listen','Listen (Audio)'],['read','Read (Written)']])}</div><div><span class="lab">Countries</span>${seg('diff',[['easy','Easy'],['all','All (Harder)']])}</div><div class="row"><b>Rounds</b>${stepper('srounds',S.srounds,3,30)}</div></div>`
+  :`<div class="chips"><span class="chip">${st.mode==='read'?'Read (Written)':'Listen (Audio)'}</span><span class="chip">${st.diff==='easy'?'Easy Countries':'All Countries'}</span><span class="chip">${st.rounds} Rounds</span></div>`}${err?`<p class="err">${esc(err)}</p>`:''}</div>
+ <div class="foot">${host?`<button class="btn" data-a="duelstart" ${ids.length<2?'disabled':''}>Start Duel</button>`:`<p class="note" style="text-align:center">Waiting for ${esc(g.hn)} to start…</p>`}</div>`}
+ if(!me)return spectator(g);
+ const score=`<div class="sec vs"><span class="pl"><b>${g.sc[me.p]||0}</b><small>${esc(me.n)} (you)</small></span><span class="x">vs</span><span class="pl"><b>${opp?g.sc[opp.p]||0:0}</b><small>${opp?esc(opp.n):'—'}</small></span></div>`;
+ if(g.ph==='over'){const a=g.sc[me.p]||0,b=opp?g.sc[opp.p]||0:0;
+  return top()+`<div class="stack"><div class="crown"><p class="mute" style="font-weight:800">${a===b?'It’s a Draw!':a>b?'You Win!':'Winner'}</p><b>${a===b?`${a} – ${b}`:esc(a>b?me.n:opp.n)}</b><p class="mute">${a===b?'Nobody gets bragging rights':`${Math.max(a,b)} to ${Math.min(a,b)}`}</p></div>${score}</div>
+ <div class="foot">${host?'<button class="btn" data-a="duelagain">Rematch</button>':`<p class="note" style="text-align:center">Waiting for ${esc(g.hn)}…</p>`}</div>`}
+ const head=`<div class="chips"><span class="chip">Round ${g.round} of ${st.rounds}</span></div>${score}`;
+ const c=C[g.ci];
+ if(g.ph==='result'){const row=p=>{const r=(g.res||{})[p.p];return r?`<div class="tr"><span><b>${esc(p.n)}${p.p===pid?' (you)':''}</b><small>${esc(r.g)}${r.k?` · clue: ${esc(CARDS[r.k]?CARDS[r.k][0]:'')}`:' · no clue'}</small></span><span class="n ${r.ok?'ok':'no'}">${r.ok?'+1':'✗'}</span></div>`:''};
+  return top()+`<div class="stack">${head}<div class="ans"><div class="t"><small>The Visitor Was From</small><b>${esc(c[0])}</b></div><div class="m"><div><small>Language</small><b>${esc(c[1])}</b></div></div><p class="said">“${esc(g.tx)}”${g.en?`<small>${esc(g.en)}</small>`:''}</p></div>
+ <div class="dres">${g.pl.map(row).join('')}</div></div>
+ <div class="foot">${host?`<button class="btn" data-a="duelnext">${g.over?'See Who Won':'Next Visitor'}</button>`:`<p class="note" style="text-align:center">Waiting for ${esc(g.hn)} to continue…</p>`}</div>`}
+ const my=vOf(m[pid],g),visitor=g.read?`<div class="clue"><p class="k">The Visitor Says</p><p class="v">${esc(g.tx)}</p></div>`:listen(g);
+ if(my.guess)return top()+`<div class="stack">${head}${visitor}<div class="wait" style="padding:14px 0"><div class="dots"><i></i><i></i><i></i></div><p>You guessed <b>${esc(my.guess)}</b></p><p class="mute">Waiting for ${opp?esc(opp.n):'your friend'} to guess…</p><button class="btn alt" style="width:auto" data-a="unvote">Change My Guess</button></div></div>`;
+ const search=`<div class="srch"><input type="text" id="srch" value="${esc(q)}" placeholder="Search a country…" autocomplete="off" aria-label="Search a country"><div id="sug">${sugHtml()}</div></div>`;
+ const oppDone=opp&&vOf(m[opp.p],g).guess?`<p class="note" style="text-align:center">${esc(opp.n)} has already guessed.</p>`:'';
+ if(!my.card)return top()+`<div class="stack">${head}${visitor}${oppDone}<h2>Know It <span class="y">Already?</span></h2><p class="note" style="margin-top:-6px">Guess straight away, or pick a clue below first.</p>${search}
+ <h2>Or Pick a <span class="y">Clue</span></h2><div class="cards3">${g.opts.map(k=>`<button class="cv" data-a="dcard" data-k="${k}"><span><b>${CARDS[k][0]}</b><small>${g.read&&READ_DESC[k]||CARDS[k][1]}</small></span></button>`).join('')}</div></div>`;
+ return top()+`<div class="stack">${head}${visitor}${oppDone}${clue({...g,card:my.card})}<h2>Where Are They <span class="y">From?</span></h2>${search}</div>`;
+}
 if(!S.smode)S.smode='listen';if(!S.srounds)S.srounds=10;
 function soloStart(){solo={ph:'play',round:0,score:0,used:[],st:{allplay:true}};soloNext()}
 function soloNext(){
- const read=S.smode==='read';
- let pool=C.map((c,i)=>i).filter(i=>S.diff==='all'||C[i][8]);
- if(!read){const sp=pool.filter(i=>hasVoice(C[i]));if(sp.length)pool=sp}
- let fresh=pool.filter(i=>!solo.used.includes(i));if(!fresh.length){solo.used=[];fresh=pool}
- const ci=fresh[rnd(fresh.length)];solo.used.push(ci);
- const c=C[ci],t=phrase(c,'random'),fc=flagColours((X[c[0]]||[])[0]);
- const avail=Object.keys(CARDS).filter(k=>!(k==='reveal'&&(read||c[9]))&&!(k==='count'&&!t.cnt)&&!(k==='thanks'&&!t.thx)&&!(k in XI&&!(X[c[0]]||[])[XI[k]])&&!(k in ZI&&!(Z[c[0]]||[])[ZI[k]]));
- Object.assign(solo,{ph:'play',round:solo.round+1,ci,tx:t.tx,en:t.en,cnt:t.cnt,thx:t.thx,li:t.i,fc:fc.length?fc[rnd(fc.length)]:'',opts:shuffle(avail).slice(0,3),card:null,guess:null,ok:null,read});
- q='';if(!read)prefetchClips(c,t.i);render();scrollTo(0,0);
+ const read=S.smode==='read',rd=makeRound(read,'random',!read);
+ Object.assign(solo,rd,{ph:'play',round:solo.round+1,card:null,guess:null,ok:null,read});
+ q='';if(!read)prefetchClips(C[rd.ci],rd.li);render();scrollTo(0,0);
 }
 const READ_DESC={count:'See them count 1 to 5',thanks:'See how they say thank you',hello:'See a quick hello'};
 function soloView(){
@@ -807,7 +1028,7 @@ function soloView(){
 }
 function render(){
  const a=document.activeElement,id=a&&a.id,ss=a&&typeof a.selectionStart==='number'?a.selectionStart:null,sy=scrollY;
- app.innerHTML=solo?soloView():R||local?room():home();
+ app.innerHTML=solo?soloView():R||local?room():duelMenu?duelMenuView():home();
  if(id){const el=document.getElementById(id);if(el&&el!==document.body){el.focus({preventScroll:true});if(ss!==null)try{el.setSelectionRange(ss,ss)}catch(e){}}}
  scrollTo(0,sy);
 }
@@ -818,11 +1039,17 @@ app.addEventListener('click',e=>{
  if(a!=='leave'&&leaveArm){leaveArm=false}
  const g=solo&&solo.ci!=null?solo:hostG();
  switch(a){
-  case 'create':enter(true);break;
+  case 'create':duelCreate=false;enter(true);break;
+  case 'duelmenu':duelMenu=true;err='';render();scrollTo(0,0);break;
+  case 'duelcreate':duelCreate=true;enter(true);break;
+  case 'duelstart':G.sc={};G.round=0;duelRound();break;
+  case 'duelnext':if(G.over){G.ph='over';pres();render()}else duelRound();break;
+  case 'duelagain':G={...G,ph:'lobby',rid:G.rid+1,round:0,sc:{},res:null,st:duelSt()};pres();render();break;
+  case 'dcard':setV({card:k});break;
   case 'join':enter(false);break;
   case 'leave':if(!leaveArm){leaveArm=true;render();setTimeout(()=>{if(leaveArm){leaveArm=false;render()}},3500)}else leave();break;
-  case 'inc':case 'dec':{const lim={imp:[1,4],timer:[0,10],rounds:[1,20],target:[1,20],srounds:[3,30]}[k];S[k]=Math.min(lim[1],Math.max(lim[0],S[k]+(a==='inc'?1:-1)));saveS();if(G){G.st=stSum();pres()}render();break}
-  case 'seg':S[k]=t.dataset.v;saveS();if(G){G.st=stSum();pres()}render();break;
+  case 'inc':case 'dec':{const lim={imp:[1,4],timer:[0,10],rounds:[1,20],target:[1,20],srounds:[3,30]}[k];S[k]=Math.min(lim[1],Math.max(lim[0],S[k]+(a==='inc'?1:-1)));saveS();if(G){G.st=G.mode==='duel'?duelSt():stSum();pres()}render();break}
+  case 'seg':S[k]=t.dataset.v;saveS();if(G){G.st=G.mode==='duel'?duelSt():stSum();pres()}render();break;
   case 'solo':solo={ph:'setup'};err='';render();scrollTo(0,0);break;
   case 'sstart':soloStart();break;
   case 'scard':solo.card=k;render();break;
@@ -837,7 +1064,7 @@ app.addEventListener('click',e=>{
   case 'revote':{if(!G)break;for(const id in LV)if(LV[id].r===G.rid)delete LV[id][k];render();break}
   case 'peek':peek=!peek;render();break;
   case 'say':if(g)say(g.tx,C[g.ci][2],'say');break;
-  case 'sayclue':if(g)say(g.card==='count'?g.cnt:g.card==='hello'?C[g.ci][10]:g.thx,C[g.ci][2],g.card);break;
+  case 'sayclue':if(g){const cd=g.mode==='duel'?vOf(conn()[pid],g).card:g.card;say(cd==='count'?g.cnt:cd==='hello'?C[g.ci][10]:g.thx,C[g.ci][2],cd)}break;
   case 'card':setV({card:k});break;
   case 'vote':if(solo){q='';solo.guess=t.dataset.c;solo.ok=solo.guess===C[solo.ci][0];if(solo.ok)solo.score++;solo.ph='result';render();scrollTo(0,0);break}q='';if(local)lastVoter=turnId(g);setV({guess:t.dataset.c});break;
   case 'unvote':if(local){if(lastVoter&&LV[lastVoter]){delete LV[lastVoter].guess;lastVoter=null;render()}}else setV({guess:null});break;
