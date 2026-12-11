@@ -103,6 +103,23 @@ h2{font-size:32px}h2 .r{color:var(--red)}h2 .y{color:var(--y)}
 .pp .ar{color:var(--mute)}
 .solob{display:block;margin:2px auto 0;min-height:44px;padding:0 18px;border-radius:22px;font-weight:800;font-size:15px;color:var(--mute);border:2px solid var(--line)}
 .solob:active{transform:translateY(1px)}
+.pass{gap:14px}
+.pscore{text-align:center;display:grid;gap:4px}
+.pscore b{font-family:"Archivo Black";font-weight:400;font-size:clamp(56px,18vw,80px);line-height:1;color:var(--y)}
+.pscore b small{font-size:.45em;color:var(--mute)}
+.pscore p{font-weight:800}
+.legs{list-style:none;margin:0;padding:0;display:grid}
+.legs li{display:grid;grid-template-columns:30px minmax(0,1fr) 66px;gap:10px;align-items:center;padding:10px 0;border-bottom:2px dashed var(--line)}
+.legs li:last-child{border-bottom:0}
+.legs .no{font-family:"Archivo Black";color:var(--mute);font-size:14px}
+.legs .lg b{display:block;font-size:17px}.legs .lg small{color:var(--mute);font-size:13px}
+.stamp{position:relative;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;border:3px solid currentColor;box-shadow:inset 0 0 0 3px #202024,inset 0 0 0 5px currentColor;transform:rotate(-13deg);opacity:.9;
+ -webkit-mask:radial-gradient(circle at 30% 20%,#000 60%,#000a 61%,#000 70%) ;mask:radial-gradient(circle at 30% 20%,#000 60%,#000a 61%,#000 70%)}
+.legs li:nth-child(even) .stamp{transform:rotate(9deg)}
+.legs li:nth-child(3n) .stamp{transform:rotate(-4deg)}
+.stamp svg{width:26px;height:26px;margin-top:-8px}
+.stamp em{position:absolute;bottom:11px;font-style:normal;font-size:8px;font-weight:800;letter-spacing:.6px;text-transform:uppercase}
+.stamp.ok{color:#3ecf7a}.stamp.bad{color:#ff4d55}
 .minirow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.minirow .solob{margin:2px 0 0}
 .vs{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center;text-align:center}
 .vs .pl b{display:block;font-family:"Archivo Black";font-weight:400;font-size:30px;line-height:1}.vs .pl small{color:var(--mute);font-weight:700;overflow-wrap:anywhere}
@@ -186,6 +203,7 @@ details.how ol{margin:0 0 14px;padding-left:20px;display:grid;gap:6px;font-size:
 .vd i{width:20px;height:20px;border-radius:50%;border:2px solid #000}
 .clue{padding:16px;border-radius:20px;background:var(--panel);border:2.5px solid #FFE55680;display:grid;gap:6px;text-align:center}
 .clue .k{font-weight:800;font-size:14px;color:var(--y)}
+.clue .rom{font-size:17px;font-weight:700;color:var(--mute);font-style:italic;margin-top:-2px}
 .clue .v{font-family:"Archivo Black";font-size:clamp(24px,7vw,32px);line-height:1.15;overflow-wrap:anywhere}
 .srch{position:relative}
 #sug{display:grid;gap:6px;margin-top:6px}
@@ -332,7 +350,72 @@ const C=[
 ['Uruguay','Spanish','es-UY','Chivito (steak sandwich)','Peso','Montevideo','Punta del Este','Argentina',0,0,'Hola, ¿cómo andás?'],
 ['Switzerland','Swiss German','de-CH','Fondue','Franc','Bern','The Matterhorn','Germany',0,0,'Grüezi mitenand!'],
 ['Belgium','Dutch (Flemish)','nl-BE','Moules-frites (mussels and chips)','Euro','Brussels','The Atomium','Netherlands',0,0,'Hallo, hoe gaat het met je?'],
-['Samoa','Samoan','sm-WS','Oka (raw fish in coconut)','Tālā','Apia','To Sua Ocean Trench','Fiji (across the sea)',0,0,'Talofa, o ā mai oe?']
+['Samoa','Samoan','sm-WS','Oka (raw fish in coconut)','Tālā','Apia','To Sua Ocean Trench','Fiji (across the sea)',0,0,'Talofa, o ā mai oe?'],
+['Bolivia','Spanish','es-BO','Salteñas (baked pastries)','Boliviano','Sucre','The Uyuni salt flats','',0,0,'¡Hola! ¿Cómo estás?'],
+['Costa Rica','Spanish','es-CR','Gallo pinto (rice and beans)','Colón','San José','Arenal Volcano','',0,0,'¡Pura vida! ¿Cómo estás?'],
+['Dominican Republic','Spanish','es-DO','Mangú (mashed plantains)','Peso','Santo Domingo','Punta Cana beaches','',0,0,'¡Klk! ¿Cómo tú tá?'],
+['Ecuador','Spanish','es-EC','Encebollado (fish soup)','Dollar','Quito','The Galápagos Islands','',0,0,'¡Hola! ¿Qué más?'],
+['Equatorial Guinea','Spanish','es-GQ','Pepper soup','CFA franc','Malabo','Malabo Cathedral','',0,0,'¡Hola! ¿Cómo estás?'],
+['Guatemala','Spanish','es-GT','Pepián (spiced stew)','Quetzal','Guatemala City','The Maya ruins of Tikal','',0,0,'¡Hola! ¿Qué onda?'],
+['Honduras','Spanish','es-HN','Baleadas (stuffed tortillas)','Lempira','Tegucigalpa','The Maya ruins of Copán','',0,0,'¡Hola! ¿Qué onda, maje?'],
+['Nicaragua','Spanish','es-NI','Vigorón (pork crackling with yuca)','Córdoba','Managua','The colonial town of Granada','',0,0,'¡Hola! ¿Qué onda?'],
+['Panama','Spanish','es-PA','Sancocho (chicken soup)','Balboa','Panama City','The Miraflores canal locks','',0,0,'¡Hola! ¿Qué xopá?'],
+['Paraguay','Spanish','es-PY','Chipa (cheese bread)','Guaraní','Asunción','The Itaipú Dam','',0,0,'¡Hola! ¿Qué tal?'],
+['El Salvador','Spanish','es-SV','Pupusas','Dollar (and Bitcoin)','San Salvador','Santa Ana Volcano','',0,0,'¡Hola! ¿Qué onda, vos?'],
+['United Arab Emirates','Arabic','ar-AE','Machboos (spiced rice)','Dirham','Abu Dhabi','The Burj Khalifa','',0,0,'مرحبا، شخبارك؟'],
+['Bahrain','Arabic','ar-BH','Muhammar (sweet rice)','Dinar','Manama','The Tree of Life','',0,0,'هلا، شلونك؟'],
+['Kuwait','Arabic','ar-KW','Mutabbaq samak (fish and rice)','Dinar','Kuwait City','The Liberation Tower','',0,0,'هلا والله، شلونك؟'],
+['Libya','Arabic','ar-LY','Bazeen (barley dough)','Dinar','Tripoli','The Roman ruins of Leptis Magna','',0,0,'السلام عليكم، شن حالك؟'],
+['Oman','Arabic','ar-OM','Shuwa (slow-roasted lamb)','Rial','Muscat','The Sultan Qaboos Grand Mosque','',0,0,'السلام عليكم، شحالك؟'],
+['Qatar','Arabic','ar-QA','Harees (wheat and meat porridge)','Riyal','Doha','The Museum of Islamic Art','',0,0,'هلا، شلونك؟'],
+['Syria','Arabic','ar-SY','Fattoush (bread salad)','Pound','Damascus','The Krak des Chevaliers castle','',0,0,'مرحبا، كيفك؟'],
+['Yemen','Arabic','ar-YE','Saltah (bubbling stew)','Rial','Sanaa','The mud skyscrapers of Shibam','',0,0,'السلام عليكم، كيف حالك؟'],
+['Monaco','French','fr-FR','Barbagiuan (fried pastries)','Euro','Monaco','The Monte Carlo Casino','',0,0,'Bonjour, ça va ?'],
+['Luxembourg','French','fr-FR','Judd mat Gaardebounen (pork and beans)','Euro','Luxembourg City','The Bock Casemates','',0,0,'Bonjour, comment allez-vous ?'],
+['Senegal','French','fr-FR','Thieboudienne (fish and rice)','CFA franc','Dakar','The African Renaissance Monument','',0,0,'Bonjour, ça va ?'],
+['Ivory Coast','French','fr-FR','Attiéké (cassava couscous)','CFA franc','Yamoussoukro','The Basilica of Our Lady of Peace','',0,0,'Bonjour, on dit quoi ?'],
+['Cameroon','French','fr-FR','Ndolé (bitterleaf stew)','CFA franc','Yaoundé','Waza National Park','',0,0,'Bonjour, comment ça va ?'],
+['Haiti','French','fr-FR','Griot (fried pork)','Gourde','Port-au-Prince','The Citadelle Laferrière','',0,0,'Bonjour, comment ça va ?'],
+['Democratic Republic of the Congo','French','fr-FR','Moambe chicken','Franc','Kinshasa','Virunga National Park','',0,0,'Bonjour, ça va ?'],
+['Madagascar','French','fr-FR','Romazava (beef and greens stew)','Ariary','Antananarivo','The Avenue of the Baobabs','',0,0,'Bonjour, ça va ?'],
+['Mali','French','fr-FR','Tiguadège (peanut stew)','CFA franc','Bamako','The Great Mosque of Djenné','',0,0,'Bonjour, ça va ?'],
+['Gabon','French','fr-FR','Poulet nyembwe (chicken in palm butter)','CFA franc','Libreville','Loango National Park','',0,0,'Bonjour, ça va ?'],
+['San Marino','Italian','it-IT','Torta Tre Monti (layered wafer cake)','Euro','City of San Marino','The Three Towers on Mount Titano','',0,0,'Ciao, come va?'],
+['Vatican City','Italian','it-IT','','Euro','Vatican City','The Sistine Chapel','',0,0,'Buongiorno, come sta?'],
+['Liechtenstein','Swiss German','de-CH','Käsknöpfle (cheese dumplings)','Franc','Vaduz','Gutenberg Castle','',0,0,'Hoi, wie gohts?'],
+['Angola','Portuguese','pt-PT','Muamba chicken','Kwanza','Luanda','Kalandula Falls','',0,0,'Olá, tudo bem?'],
+['Mozambique','Portuguese','pt-PT','Matapa (cassava leaf stew)','Metical','Maputo','The Bazaruto islands','',0,0,'Olá, como estás?'],
+['Cape Verde','Portuguese','pt-PT','Cachupa (corn and bean stew)','Escudo','Praia','Pico do Fogo volcano','',0,0,'Olá, tudo bem?'],
+['Suriname','Dutch','nl-NL','Pom (chicken and root bake)','Dollar','Paramaribo','Brownsberg Nature Park','',0,0,'Hallo, alles goed?'],
+['Belarus','Russian','ru-RU','Draniki (potato pancakes)','Ruble','Minsk','Mir Castle','',0,0,'Привет, как дела?'],
+['Montenegro','Montenegrin','bs-BA','Njeguši smoked ham','Euro','Podgorica','The Bay of Kotor','',0,0,'Zdravo, kako si?'],
+['Cyprus','Greek','el-GR','Halloumi','Euro','Nicosia','Aphrodite’s Rock','',0,0,'Γεια σου, τι κάνεις;'],
+['Moldova','Romanian','ro-RO','Mămăligă (corn polenta)','Leu','Chișinău','The underground wine city of Mileștii Mici','',0,0,'Salut, ce faci?'],
+['Kosovo','Albanian','sq-AL','Flija (layered pancake pie)','Euro','Pristina','The Newborn monument','',0,0,'Përshëndetje, si je?'],
+['Brunei','Malay','ms-MY','Ambuyat (sago starch)','Dollar','Bandar Seri Begawan','The Omar Ali Saifuddien Mosque','',0,0,'Hai, apa khabar?'],
+['Namibia','Afrikaans','af-ZA','Kapana (street-grilled beef)','Dollar','Windhoek','The red dunes of Sossusvlei','',0,0,'Hallo, hoe gaan dit?'],
+['North Korea','Korean','ko-KR','Naengmyeon (cold noodles)','Won','Pyongyang','The Ryugyong Hotel','',0,1,'안녕하십니까?'],
+['Andorra','Catalan','ca-ES','Trinxat (cabbage and potato cake)','Euro','Andorra la Vella','Caldea spa in the Pyrenees','',0,0,'Hola, com estàs?'],
+['Afghanistan','Pashto','ps-AF','Kabuli pulao (rice with carrots and raisins)','','Kabul','The Band-e Amir lakes','',0,0,'سلام، څنګه یې؟'],
+['Singapore','Tamil','ta-SG','Chilli crab','Dollar','Singapore','Marina Bay Sands','',0,0,'வணக்கம், எப்படி இருக்கீங்க?'],
+['India','Tamil','ta-IN','Butter chicken','Rupee','New Delhi','The Taj Mahal','Pakistan',1,0,'வணக்கம், எப்படி இருக்கீங்க?'],
+['India','Telugu','te-IN','Butter chicken','Rupee','New Delhi','The Taj Mahal','Pakistan',1,1,'నమస్కారం, ఎలా ఉన్నారు?'],
+['India','Bengali','bn-IN','Butter chicken','Rupee','New Delhi','The Taj Mahal','Pakistan',1,0,'নমস্কার, কেমন আছেন?'],
+['India','Gujarati','gu-IN','Butter chicken','Rupee','New Delhi','The Taj Mahal','Pakistan',1,1,'નમસ્તે, કેમ છો?'],
+['India','Kannada','kn-IN','Butter chicken','Rupee','New Delhi','The Taj Mahal','Pakistan',1,1,'ನಮಸ್ಕಾರ, ಹೇಗಿದ್ದೀರಾ?'],
+['India','Malayalam','ml-IN','Butter chicken','Rupee','New Delhi','The Taj Mahal','Pakistan',1,1,'നമസ്കാരം, സുഖമാണോ?'],
+['India','Marathi','mr-IN','Butter chicken','Rupee','New Delhi','The Taj Mahal','Pakistan',1,0,'नमस्कार, कसे आहात?'],
+['India','Urdu','ur-IN','Butter chicken','Rupee','New Delhi','The Taj Mahal','Pakistan',1,0,'آداب، آپ کیسے ہیں؟'],
+['Spain','Catalan','ca-ES','Paella','Euro','Madrid','La Sagrada Família','Portugal',1,0,'Hola, com estàs?'],
+['Spain','Galician','gl-ES','Paella','Euro','Madrid','La Sagrada Família','Portugal',1,0,'Ola, que tal?'],
+['Spain','Basque','eu-ES','Paella','Euro','Madrid','La Sagrada Família','Portugal',1,0,'Kaixo, zer moduz?'],
+['Indonesia','Javanese','jv-ID','Nasi goreng','Rupiah','Jakarta','Borobudur temple','Malaysia',1,0,'Sugeng enjing, piye kabare?'],
+['Indonesia','Sundanese','su-ID','Nasi goreng','Rupiah','Jakarta','Borobudur temple','Malaysia',1,0,'Sampurasun, kumaha damang?'],
+['South Africa','Zulu','zu-ZA','Bobotie','Rand','Pretoria','Table Mountain','Namibia',0,0,'Sawubona, unjani?'],
+['Sri Lanka','Tamil','ta-LK','Rice and curry','Rupee','Sri Jayawardenepura Kotte','Sigiriya rock fortress','India (across the sea)',0,0,'வணக்கம், எப்படி இருக்கிறீர்கள்?'],
+['Malaysia','Tamil','ta-MY','Nasi lemak','Ringgit','Kuala Lumpur','The Petronas Towers','Thailand',0,0,'வணக்கம், எப்படி இருக்கீங்க?'],
+['Belgium','French','fr-BE','Moules-frites (mussels and chips)','Euro','Brussels','The Atomium','Netherlands',0,0,'Bonjour, comment ça va ?'],
+['Switzerland','French','fr-CH','Fondue','Franc','Bern','The Matterhorn','Germany',0,0,'Salut, ça joue ?']
 ];
 const WORLD='Afghanistan|Albania|Algeria|Andorra|Angola|Antigua and Barbuda|Argentina|Armenia|Australia|Austria|Azerbaijan|Bahamas|Bahrain|Bangladesh|Barbados|Belarus|Belgium|Belize|Benin|Bhutan|Bolivia|Bosnia and Herzegovina|Botswana|Brazil|Brunei|Bulgaria|Burkina Faso|Burundi|Cambodia|Cameroon|Canada|Cape Verde|Central African Republic|Chad|Chile|China|Colombia|Comoros|Congo|Democratic Republic of the Congo|Costa Rica|Croatia|Cuba|Cyprus|Czech Republic|Denmark|Djibouti|Dominica|Dominican Republic|East Timor|Ecuador|Egypt|El Salvador|England|Equatorial Guinea|Eritrea|Estonia|Eswatini|Ethiopia|Fiji|Finland|France|Gabon|Gambia|Georgia|Germany|Ghana|Greece|Grenada|Guatemala|Guinea|Guinea-Bissau|Guyana|Haiti|Honduras|Hungary|Iceland|India|Indonesia|Iran|Iraq|Ireland|Israel|Italy|Ivory Coast|Jamaica|Japan|Jordan|Kazakhstan|Kenya|Kiribati|Kosovo|Kuwait|Kyrgyzstan|Laos|Latvia|Lebanon|Lesotho|Liberia|Libya|Liechtenstein|Lithuania|Luxembourg|Madagascar|Malawi|Malaysia|Maldives|Mali|Malta|Marshall Islands|Mauritania|Mauritius|Mexico|Micronesia|Moldova|Monaco|Mongolia|Montenegro|Morocco|Mozambique|Myanmar|Namibia|Nauru|Nepal|Netherlands|New Zealand|Nicaragua|Niger|Nigeria|North Korea|North Macedonia|Northern Ireland|Norway|Oman|Pakistan|Palau|Palestine|Panama|Papua New Guinea|Paraguay|Peru|Philippines|Poland|Portugal|Qatar|Romania|Russia|Rwanda|Saint Kitts and Nevis|Saint Lucia|Saint Vincent and the Grenadines|Samoa|San Marino|Sao Tome and Principe|Saudi Arabia|Scotland|Senegal|Serbia|Seychelles|Sierra Leone|Singapore|Slovakia|Slovenia|Solomon Islands|Somalia|South Africa|South Korea|South Sudan|Spain|Sri Lanka|Sudan|Suriname|Sweden|Switzerland|Syria|Taiwan|Tajikistan|Tanzania|Thailand|Togo|Tonga|Trinidad and Tobago|Tunisia|Turkey|Turkmenistan|Tuvalu|Uganda|Ukraine|United Arab Emirates|United Kingdom|United States|Uruguay|Uzbekistan|Vanuatu|Vatican City|Venezuela|Vietnam|Wales|Yemen|Zambia|Zimbabwe'.split('|');
 const ALL=[...new Set([...WORLD,...C.map(c=>c[0])])].sort((a,b)=>a.localeCompare(b));
@@ -422,7 +505,54 @@ const X={
 'Uruguay':['White and blue','Luis Suárez','Southern lapwing (a bird)','Football','','S','Right'],
 'Switzerland':['Red and white','Roger Federer','St Bernard dog','Skiing','','N','Right'],
 'Belgium':['Black, yellow and red','Jean-Claude Van Damme','Lion','Cycling','','N','Right'],
-'Samoa':['Red, blue and white','Dwayne Johnson','Tooth-billed pigeon','Rugby','','S','Left']
+'Samoa':['Red, blue and white','Dwayne Johnson','Tooth-billed pigeon','Rugby','','S','Left'],
+'Bolivia':['Red, yellow and green','','Andean condor','Football','','',''],
+'Costa Rica':['Blue, white and red','Keylor Navas','White-tailed deer','Football','','',''],
+'Dominican Republic':['Blue, red and white','David Ortiz','Palmchat (a bird)','Baseball','','',''],
+'Ecuador':['Yellow, blue and red','Enner Valencia','Andean condor','Football','','',''],
+'Equatorial Guinea':['Green, white, red and blue','Emilio Nsue','Gorilla','Football','','',''],
+'Guatemala':['Sky blue and white','Rigoberta Menchú','Quetzal (a bird)','Football','','',''],
+'Honduras':['Blue and white','David Suazo','White-tailed deer','Football','','',''],
+'Nicaragua':['Blue and white','Rubén Darío (poet)','Turquoise-browed motmot','Baseball','','',''],
+'Panama':['Red, white and blue','Rubén Blades','Harpy eagle','Baseball','','',''],
+'Paraguay':['Red, white and blue','José Luis Chilavert','Pampas fox','Football','','',''],
+'El Salvador':['Blue and white','Mágico González','Turquoise-browed motmot','Football','','',''],
+'United Arab Emirates':['Red, green, white and black','Omar Abdulrahman','Arabian oryx','Football','','',''],
+'Bahrain':['Red and white','','Arabian oryx','Football','','',''],
+'Kuwait':['Green, white, red and black','','Camel','Football','','',''],
+'Libya':['Red, black and green','','Barbary sheep','Football','','',''],
+'Oman':['White, red and green','','Arabian oryx','Football','','',''],
+'Qatar':['Maroon and white','Nasser Al-Khelaifi','Arabian oryx','Football','','',''],
+'Syria':['Red, white and black','','','Football','','',''],
+'Yemen':['Red, white and black','','Arabian leopard','Football','','',''],
+'Monaco':['Red and white','Charles Leclerc','','Motor racing','','',''],
+'Luxembourg':['Red, white and light blue','','Red lion','Cycling','','',''],
+'Senegal':['Green, yellow and red','Sadio Mané','Lion','Football','','',''],
+'Ivory Coast':['Orange, white and green','Didier Drogba','Elephant','Football','','',''],
+'Cameroon':['Green, red and yellow','Samuel Eto’o','Lion','Football','','',''],
+'Haiti':['Blue and red','Wyclef Jean','Hispaniolan trogon','Football','','',''],
+'Democratic Republic of the Congo':['Sky blue, red and yellow','Dikembe Mutombo','Okapi','Football','','',''],
+'Madagascar':['White, red and green','','Lemur','Rugby','','',''],
+'Mali':['Green, yellow and red','Salif Keita','','Football','','',''],
+'Gabon':['Green, yellow and blue','Pierre-Emerick Aubameyang','Black panther','Football','','',''],
+'San Marino':['White and light blue','','','Football','','',''],
+'Vatican City':['Yellow and white','Michelangelo (painted its most famous ceiling)','','','','',''],
+'Liechtenstein':['Blue and red','Tina Weirather (skier)','','Skiing','','',''],
+'Angola':['Red and black','Bonga (singer)','Giant sable antelope','Basketball','','',''],
+'Mozambique':['Green, black, yellow, white and red','Eusébio (football legend)','','Football','','',''],
+'Cape Verde':['Blue, white and red','Cesária Évora','','Football','','',''],
+'Suriname':['Green, white, red and yellow','Clarence Seedorf (born there)','Great kiskadee (a bird)','Football','','',''],
+'Belarus':['Red, green and white','Victoria Azarenka','European bison','Ice hockey','','',''],
+'Montenegro':['Red and gold','Nikola Vučević','','Water polo','','',''],
+'Cyprus':['White, copper-orange and green','Marcos Baghdatis','Mouflon (wild sheep)','Football','','',''],
+'Moldova':['Blue, yellow and red','Dan Bălan (singer of Dragostea Din Tei)','Aurochs','Football','','',''],
+'Kosovo':['Blue and gold','Rita Ora (born there)','','Football','','',''],
+'Brunei':['Yellow, white, black and red','','Proboscis monkey','Football','','',''],
+'Namibia':['Blue, red, green, white and yellow','Frank Fredericks (sprinter)','Oryx','Rugby','','',''],
+'North Korea':['Red, white and blue','','Chollima (a mythical winged horse)','Football','','',''],
+'Andorra':['Blue, yellow and red','','','Skiing','','',''],
+'Afghanistan':['Black, red and green','Rashid Khan (cricketer)','Snow leopard','Cricket','','',''],
+'Singapore':['Red and white','Joseph Schooling (swimmer)','Lion','Football','','','']
 };
 // New clue data per country: [continent, common surname (not the most common one), famous invention, famous brand (not the obvious one)]. '' skips that clue for the country.
 const Z={
@@ -510,7 +640,54 @@ const Z={
 'Uruguay':['South America','Pereira','','Conaprole'],
 'Switzerland':['Europe','Meier','Velcro','Victorinox'],
 'Belgium':['Europe','Peeters','The saxophone','Neuhaus'],
-'Samoa':['Oceania','Tuilagi','','Vailima']
+'Samoa':['Oceania','Tuilagi','','Vailima'],
+'Bolivia':['South America','Mamani','','Paceña beer'],
+'Costa Rica':['North America','Jiménez','','Café Britt'],
+'Dominican Republic':['North America','Peña','','Presidente beer'],
+'Ecuador':['South America','Zambrano','','Pacari chocolate'],
+'Equatorial Guinea':['Africa','','',''],
+'Guatemala':['North America','Morales','','Pollo Campero'],
+'Honduras':['North America','Zelaya','','Salva Vida beer'],
+'Nicaragua':['North America','Gutiérrez','','Flor de Caña rum'],
+'Panama':['North America','Batista','','Geisha coffee'],
+'Paraguay':['South America','Benítez','','Pulp soda'],
+'El Salvador':['North America','Rivas','',''],
+'United Arab Emirates':['Asia','Al-Mansouri','',''],
+'Bahrain':['Asia','Al-Mahmood','',''],
+'Kuwait':['Asia','Al-Mutairi','',''],
+'Libya':['Africa','Al-Warfalli','',''],
+'Oman':['Asia','Al-Balushi','','Amouage perfume'],
+'Qatar':['Asia','Al-Kuwari','','Al Jazeera'],
+'Syria':['Asia','Al-Halabi','','Aleppo soap'],
+'Yemen':['Asia','Al-Hashimi','Mocha coffee (named after its port)',''],
+'Monaco':['Europe','Boisson','',''],
+'Luxembourg':['Europe','Schmit','','RTL'],
+'Senegal':['Africa','Diop','',''],
+'Ivory Coast':['Africa','Koné','',''],
+'Cameroon':['Africa','Fotso','',''],
+'Haiti':['North America','Joseph','','Barbancourt rum'],
+'Democratic Republic of the Congo':['Africa','Mbuyi','',''],
+'Madagascar':['Africa','Rakoto','',''],
+'Mali':['Africa','Traoré','',''],
+'Gabon':['Africa','Ndong','',''],
+'San Marino':['Europe','Gasperoni','',''],
+'Vatican City':['Europe','','',''],
+'Liechtenstein':['Europe','Büchel','','Hilti'],
+'Angola':['Africa','Lopes','','Cuca beer'],
+'Mozambique':['Africa','Cossa','','2M beer'],
+'Cape Verde':['Africa','Tavares','','Grogue (sugarcane rum)'],
+'Suriname':['South America','Pinas','','Parbo beer'],
+'Belarus':['Europe','Kovalchuk','','Milavitsa'],
+'Montenegro':['Europe','Vujović','','Nikšićko beer'],
+'Cyprus':['Europe','Ioannou','','KEO beer'],
+'Moldova':['Europe','Rusu','','Cricova wine'],
+'Kosovo':['Europe','Berisha','',''],
+'Brunei':['Asia','','',''],
+'Namibia':['Africa','Shikongo','','Tafel Lager'],
+'North Korea':['Asia','Ri','',''],
+'Andorra':['Europe','Pujol','',''],
+'Afghanistan':['Asia','Ahmadzai','',''],
+'Singapore':['Asia','Ng','The ThumbDrive (USB stick)','Tiger Beer']
 };
 // Famous people that aren't the obvious pick.
 const PEOPLE={'Italy':'Maria Montessori','France':'Louis Braille','Germany':'Johann Sebastian Bach','Spain':'Salvador Dalí','Mexico':'Guillermo del Toro','Argentina':'Jorge Luis Borges','Portugal':'José Mourinho','Brazil':'Gisele Bündchen','Netherlands':'Rembrandt','Greece':'Giannis Antetokounmpo','Russia':'Leo Tolstoy','Japan':'Hayao Miyazaki','China':'Yao Ming','South Korea':'Son Heung-min','India':'Priyanka Chopra','Turkey':'Orhan Pamuk','Poland':'Robert Lewandowski','Sweden':'Zlatan Ibrahimović','Egypt':'Mohamed Salah','Thailand':'Lisa from BLACKPINK','Vietnam':'Thích Nhất Hạnh','Indonesia':'Rich Brian','Canada':'Ryan Reynolds','Austria':'Arnold Schwarzenegger','Ukraine':'Mila Kunis','Israel':'Natalie Portman','Philippines':'Manny Pacquiao','Finland':'Kimi Räikkönen','Hungary':'Harry Houdini','Czech Republic':'Martina Navratilova','Romania':'Nadia Comăneci','Denmark':'Mads Mikkelsen','Norway':'Erling Haaland','Iceland':'Björk','Croatia':'Luka Modrić','Serbia':'Novak Djokovic','Bulgaria':'Grigor Dimitrov','Slovakia':'Peter Sagan','Lithuania':'Arvydas Sabonis','Latvia':'Kristaps Porziņģis','Estonia':'Arvo Pärt','Georgia':'Khvicha Kvaratskhelia','Armenia':'Henrikh Mkhitaryan','Iran':'Hafez (poet)','Pakistan':'Malala Yousafzai','Bangladesh':'Shakib Al Hasan','Malaysia':'Michelle Yeoh','Cambodia':'','Mongolia':'Hakuhō (sumo champion)','Nepal':'Tenzing Norgay','Sri Lanka':'Muttiah Muralitharan','Myanmar':'','Ethiopia':'Haile Gebrselassie','Kenya':'Eliud Kipchoge','South Africa':'Charlize Theron','Saudi Arabia':'','Morocco':'Achraf Hakimi','Lebanon':'Keanu Reeves (born in its capital)','Chile':'Pedro Pascal','Colombia':'Gabriel García Márquez','Peru':'Mario Vargas Llosa','Cuba':'Camila Cabello','Taiwan':'Ang Lee','Wales':'Catherine Zeta-Jones','Albania':'Mother Teresa'};
@@ -603,6 +780,8 @@ const ALT={
 'Belgium':{dish:'Waffles|Stoofvlees (beef stew)',landmark:'The canals of Bruges|The Manneken Pis statue',person:'Kevin De Bruyne|Hergé (creator of Tintin)',surname:'Janssens|Maes',invention:'Bakelite plastic',brand:'Duvel'},
 'Samoa':{dish:'Palusami (taro leaves in coconut)|Panipopo (coconut buns)',landmark:'Papaseea sliding rocks',person:'Roman Reigns (wrestler)',surname:'Faleolo|Leota'}
 };
+// Latin-alphabet versions of clue text, shown under it in Read mode.
+const ROMAN={"ένα, δύο, τρία, τέσσερα, πέντε": "ena, dio, tria, tessera, pende", "Ευχαριστώ": "efcharistó", "один, два, три, четыре, пять": "odin, dva, tri, chetyre, pyat", "Спасибо": "spasibo", "один, два, три, чотири, п'ять": "odyn, dva, try, chotyry, pyat", "Дякую": "dyakuyu", "едно, две, три, четири, пет": "edno, dve, tri, chetiri, pet", "Благодаря": "blagodarya", "један, два, три, четири, пет": "jedan, dva, tri, četiri, pet", "Хвала": "hvala", "еден, два, три, четири, пет": "eden, dva, tri, četiri, pet", "Благодарам": "blagodaram", "бір, екі, үш, төрт, бес": "bir, eki, üsh, tört, bes", "Рақмет": "rakhmet", "нэг, хоёр, гурав, дөрөв, тав": "neg, khoyor, gurav, döröv, tav", "Баярлалаа": "bayarlalaa", "いち、に、さん、し、ご": "ichi, ni, san, shi, go", "ありがとう": "arigatō", "一，二，三，四，五": "yī, èr, sān, sì, wǔ", "谢谢": "xièxie", "謝謝": "xièxie", "하나, 둘, 셋, 넷, 다섯": "hana, dul, set, net, daseot", "감사합니다": "gamsahamnida", "एक, दो, तीन, चार, पाँच": "ek, do, teen, chaar, paanch", "धन्यवाद": "dhanyavaad", "एक, दुई, तीन, चार, पाँच": "ek, dui, teen, chaar, paanch", "एक, दोन, तीन, चार, पाच": "ek, don, teen, chaar, paach", "এক, দুই, তিন, চার, পাঁচ": "ek, dui, tin, char, panch", "ধন্যবাদ": "dhonnobad", "ایک، دو، تین، چار، پانچ": "aik, do, teen, chaar, paanch", "شکریہ": "shukriya", "واحد، اثنان، ثلاثة، أربعة، خمسة": "wahid, ithnan, thalatha, arbaa, khamsa", "شكراً": "shukran", "یک، دو، سه، چهار، پنج": "yek, do, se, chahar, panj", "ممنون": "mamnoon", "یو، دوه، درې، څلور، پنځه": "yaw, dwa, dre, tsalor, pinza", "مننه": "manana", "אחת, שתיים, שלוש, ארבע, חמש": "achat, shtayim, shalosh, arba, chamesh", "תודה": "toda", "หนึ่ง, สอง, สาม, สี่, ห้า": "nueng, song, sam, si, ha", "ขอบคุณ": "khop khun", "ໜຶ່ງ, ສອງ, ສາມ, ສີ່, ຫ້າ": "nueng, song, sam, si, ha", "ຂອບໃຈ": "khop jai", "មួយ, ពីរ, បី, បួន, ប្រាំ": "muoy, pii, bei, buon, pram", "អរគុណ": "arkun", "တစ်, နှစ်, သုံး, လေး, ငါး": "tit, hnit, thoun, lay, nga", "ကျေးဇူးတင်ပါတယ်": "kyay zu tin ba deh", "එක, දෙක, තුන, හතර, පහ": "eka, deka, thuna, hathara, paha", "ස්තූතියි": "sthuthiyi", "ஒன்று, இரண்டு, மூன்று, நான்கு, ஐந்து": "onru, irandu, moondru, naangu, aindhu", "நன்றி": "nandri", "ఒకటి, రెండు, మూడు, నాలుగు, ఐదు": "okati, rendu, moodu, naalugu, aidu", "ధన్యవాదాలు": "dhanyavaadaalu", "ಒಂದು, ಎರಡು, ಮೂರು, ನಾಲ್ಕು, ಐದು": "ondu, eradu, mooru, naalku, aidu", "ಧನ್ಯವಾದಗಳು": "dhanyavaadagalu", "ഒന്ന്, രണ്ട്, മൂന്ന്, നാല്, അഞ്ച്": "onnu, randu, moonnu, naalu, anchu", "നന്ദി": "nanni", "એક, બે, ત્રણ, ચાર, પાંચ": "ek, be, tran, chaar, paanch", "આભાર": "aabhaar", "ერთი, ორი, სამი, ოთხი, ხუთი": "erti, ori, sami, otkhi, khuti", "მადლობა": "madloba", "մեկ, երկու, երեք, չորս, հինգ": "mek, yerku, yerek, chors, hing", "Շնորհակալություն": "shnorhakalutyun", "አንድ, ሁለት, ሶስት, አራት, አምስት": "and, hulet, sost, arat, amist", "አመሰግናለሁ": "ameseginalehu", "Γεια σου, τι κάνεις;": "Ya sou, ti kaneis?", "Привет, как дела?": "Privet, kak dela?", "こんにちは、お元気ですか？": "Konnichiwa, o-genki desu ka?", "你好，你好吗？": "Nǐ hǎo, nǐ hǎo ma?", "你好，你好嗎？": "Nǐ hǎo, nǐ hǎo ma?", "안녕하세요, 잘 지내세요?": "Annyeonghaseyo, jal jinaeseyo?", "안녕하십니까?": "Annyeonghasimnikka?", "नमस्ते, आप कैसे हैं?": "Namaste, aap kaise hain?", "أهلاً، إزيك؟": "Ahlan, izzayyak?", "สวัสดีครับ สบายดีไหมครับ": "Sawasdee khrap, sabai dee mai khrap?", "Привіт, як справи?": "Pryvit, yak spravy?", "שלום, מה שלומך?": "Shalom, ma shlomcha?", "Здраво, како си?": "Zdravo, kako si?", "Здравей, как си?": "Zdravey, kak si?", "გამარჯობა, როგორ ხარ?": "Gamarjoba, rogor khar?", "Բարև, ինչպե՞ս ես։": "Barev, inchpes es?", "سلام، حالت چطوره؟": "Salam, halet chetore?", "السلام علیکم، آپ کیسے ہیں؟": "Assalamu alaikum, aap kaise hain?", "হ্যালো, আপনি কেমন আছেন?": "Hello, apni kemon achhen?", "সুপ্রভাত": "Suprobhat", "សួស្តី សុខសប្បាយទេ?": "Suosdei, sok sabay te?", "Сайн байна уу?": "Sain baina uu?", "नमस्ते, तपाईंलाई कस्तो छ?": "Namaste, tapailai kasto chha?", "ආයුබෝවන්, ඔබට කොහොමද?": "Ayubowan, obata kohomada?", "မင်္ဂလာပါ၊ နေကောင်းလား။": "Mingalaba, nay kaung la?", "ሰላም፣ እንዴት ነህ?": "Selam, endet neh?", "مرحبا، كيف حالك؟": "Marhaba, kayf halak?", "السلام، لاباس عليك؟": "Salam, labas alik?", "مرحبا، كيفك؟": "Marhaba, kifak?", "Сәлем, қалайсың?": "Sälem, qalaysyñ?", "ສະບາຍດີ, ເຈົ້າສະບາຍດີບໍ?": "Sabaidee, jao sabaidee bor?", "السلام عليكم، واش راك؟": "Assalamu alaikum, wash rak?", "عسلامة، شنوة أحوالك؟": "Aslema, shniya ahwalek?", "هلو، شلونك؟": "Hallo, shlonak?", "مرحبا، شخبارك؟": "Marhaba, shakhbarak?", "هلا، شلونك؟": "Hala, shlonak?", "هلا والله، شلونك؟": "Hala wallah, shlonak?", "السلام عليكم، شن حالك؟": "Assalamu alaikum, shin halak?", "السلام عليكم، شحالك؟": "Assalamu alaikum, sh-halak?", "السلام عليكم، كيف حالك؟": "Assalamu alaikum, kayf halak?", "سلام، څنګه یې؟": "Salaam, tsanga ye?", "வணக்கம், எப்படி இருக்கீங்க?": "Vanakkam, eppadi irukkeenga?", "வணக்கம், எப்படி இருக்கிறீர்கள்?": "Vanakkam, eppadi irukkireergal?", "నమస్కారం, ఎలా ఉన్నారు?": "Namaskaram, ela unnaru?", "নমস্কার, কেমন আছেন?": "Nomoshkar, kemon achhen?", "નમસ્તે, કેમ છો?": "Namaste, kem chho?", "ನಮಸ್ಕಾರ, ಹೇಗಿದ್ದೀರಾ?": "Namaskara, hegiddira?", "നമസ്കാരം, സുഖമാണോ?": "Namaskaram, sukhamano?", "नमस्कार, कसे आहात?": "Namaskar, kase aahat?", "آداب، آپ کیسے ہیں؟": "Aadaab, aap kaise hain?"};
 const CARDS={reveal:['Reveal Text','See the sentence written down'],dish:['National Dish','The country’s famous dish'],money:['Currency','The money they use'],capital:['Capital Letter','First letter of the capital city'],landmark:['Famous Landmark','Something you’d visit there'],count:['Count to Five','Hear the visitor count 1 to 5'],thanks:['Thank You','Hear the visitor say thank you'],hello:['Say Hello','Hear a quick hello'],oneflag:['One Flag Colour','One colour from their flag'],continent:['Continent','Which continent they\u2019re from'],surname:['Common Surname','A surname you\u2019d often hear there'],invention:['Famous Invention','Something invented there'],brand:['Famous Brand','A brand from there'],person:['Famous Person','Someone famous from there'],animal:['National Animal','Their national animal'],sport:['Favourite Sport','What they love to play and watch']};
 const XI={oneflag:0,person:1,animal:2,sport:3};const ZI={continent:0,surname:1,invention:2,brand:3};
 const flagColours=str=>String(str||'').split(/,\s*|\s+and\s+/).map(x=>x.trim()).filter(Boolean);
@@ -718,19 +897,14 @@ function hostTick(){
 // A country has a voice if it has recordings (every one but Armenia) or this phone can speak it.
 let REC=null;
 try{fetch('/audio-list',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(a=>{if(Array.isArray(a))REC=new Set(a)}).catch(()=>{})}catch(e){}
-const hasVoice=c=>(REC?REC.has(slug(c[0])):c[0]!=='Armenia')||canSpeak(c[2]);
+const FIRSTROW={};C.forEach((c,i)=>{if(!(c[0] in FIRSTROW))FIRSTROW[c[0]]=i});
+const rowSlug=c=>slug(FIRSTROW[c[0]]===C.indexOf(c)?c[0]:c[0]+' '+c[2]);
+const hasVoice=c=>(REC?REC.has(rowSlug(c)):FIRSTROW[c[0]]===C.indexOf(c)&&c[0]!=='Armenia')||canSpeak(c[2]);
 function phrase(c,line=S.line){
  const ph=(window.PHRASES||{})[phraseKey(c)];
  const i=line==='random'?rnd(6):Math.min(5,Math.max(0,+line||0));
  if(!ph)return{tx:c[10],en:'Hello, how are you?',cnt:'',thx:'',i:-1};
  return{tx:ph[i],en:(window.SENTENCES||[])[i]||'',cnt:ph[6]||'',thx:ph[7]||'',i};
-}
-// Countries come from a shuffled deck that's remembered on this phone, so every country in the pool comes up once before any repeats.
-function nextCountry(pool){
- const key='deck.'+pool.length+'.'+pool.reduce((a,b)=>(a*31+b)%1000003,7);
- let deck=store.get(key,[]).filter(i=>pool.includes(i));
- if(!deck.length){deck=shuffle(pool);const last=store.get('lastc',-1);if(deck.length>1&&deck[deck.length-1]===last)[deck[0],deck[deck.length-1]]=[deck[deck.length-1],deck[0]]}
- const ci=deck.pop();store.set(key,deck);store.set('lastc',ci);return ci;
 }
 const pickOne=a=>a[rnd(a.length)];
 const alts=(base,extra)=>[base,...String(extra||'').split('|')].map(x=>String(x||'').trim()).filter(Boolean);
@@ -740,7 +914,9 @@ function cluePools(c){const x=X[c[0]]||[],z=Z[c[0]]||[],a=ALT[c[0]]||{};
 function makeRound(read,line,needVoice){
  let pool=C.map((c,i)=>i).filter(i=>S.diff==='all'||C[i][8]);
  if(needVoice){const sp=pool.filter(i=>hasVoice(C[i]));if(sp.length)pool=sp}
- const ci=nextCountry(pool),c=C[ci],t=phrase(c,line),P=cluePools(c),cv={};
+ // Every country is equally likely every round (repeats can happen), then one of the languages spoken there.
+ const byCountry={};for(const i of pool)(byCountry[C[i][0]]=byCountry[C[i][0]]||[]).push(i);
+ const ci=pickOne(byCountry[pickOne(Object.keys(byCountry))]),c=C[ci],t=phrase(c,line),P=cluePools(c),cv={};
  for(const k in P)if(P[k].length)cv[k]=pickOne(P[k]);
  const avail=Object.keys(CARDS).filter(k=>k==='reveal'?!(read||c[9]):k==='count'?!!t.cnt:k==='thanks'?!!t.thx:k==='hello'?true:!!cv[k]);
  return{ci,tx:t.tx,en:t.en,cnt:t.cnt,thx:t.thx,li:t.i,cv,fc:cv.oneflag||'',opts:shuffle(avail).slice(0,3)};
@@ -776,7 +952,7 @@ let clips={};
 const slug=n=>n.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 async function prefetchClips(c,i){
  for(const u of Object.values(clips))try{URL.revokeObjectURL(u)}catch(e){}
- clips={};const base='audio/'+slug(c[0])+'/',want={say:i>=0?'s'+i:'',count:'count',thanks:'thanks',hello:'hello'};
+ clips={};const base='audio/'+rowSlug(c)+'/',want={say:i>=0?'s'+i:'',count:'count',thanks:'thanks',hello:'hello'};
  await Promise.all(Object.entries(want).map(async([k,f])=>{if(!f)return;try{const r=await fetch(base+f+'.mp3');if(r.ok&&/audio|mpeg/.test(r.headers.get('content-type')||''))clips[k]=URL.createObjectURL(await r.blob())}catch(e){}}));
 }
 async function say(text,lang,key){
@@ -880,7 +1056,7 @@ function play(g){
 }
 function clue(g){const c=C[g.ci],k=g.card;let body;
  if(k==='reveal')body=`<p class="v">${esc(g.tx)}</p>`;
- else if((k==='count'||k==='thanks'||k==='hello')&&g.read)body=`<p class="v">${esc(k==='count'?g.cnt:k==='hello'?C[g.ci][10]:g.thx)}</p>`;
+ else if((k==='count'||k==='thanks'||k==='hello')&&g.read){const tx=k==='count'?g.cnt:k==='hello'?C[g.ci][10]:g.thx,rom=ROMAN[tx];body=`<p class="v">${esc(tx)}</p>${rom?`<p class="rom">${esc(rom)}</p>`:''}`}
  else if(k==='count'||k==='thanks'||k==='hello')body=canPlay(g)?`<button class="btn" data-a="sayclue">${ICON.play}${speaking?'Playing…':'Play Clue'}</button>`:`<p class="v" style="font-size:20px">Listen to ${esc(g.hn)}’s phone</p>`;
  else{const x=X[c[0]]||[],z=Z[c[0]]||[];const cap1=v=>{v=String(v||'');return v.charAt(0).toUpperCase()+v.slice(1)};const cv=g.cv||{},base={dish:c[3],money:c[4],capital:c[5],landmark:c[6],oneflag:g.fc,person:x[1],animal:x[2],sport:x[3],continent:z[0],surname:z[1],invention:z[2],brand:z[3]};let val=cv[k]||base[k];if(k==='capital')val=Array.from(String(val))[0]+'…';if(k==='oneflag')val=cap1(val);body=`<p class="v">${esc(val)}</p>`}
  return `<div class="clue"><p class="k">Clue: ${CARDS[k][0]}</p>${body}</div>`}
@@ -998,7 +1174,7 @@ function duelView(g){
  return top()+`<div class="stack">${head}${visitor}${oppDone}${clue({...g,card:my.card})}<h2>Where Are They <span class="y">From?</span></h2>${search}</div>`;
 }
 if(!S.smode)S.smode='listen';if(!S.srounds)S.srounds=10;
-function soloStart(){solo={ph:'play',round:0,score:0,used:[],st:{allplay:true}};soloNext()}
+function soloStart(){solo={ph:'play',round:0,score:0,hist:[],st:{allplay:true}};soloNext()}
 function soloNext(){
  const read=S.smode==='read',rd=makeRound(read,'random',!read);
  Object.assign(solo,rd,{ph:'play',round:solo.round+1,card:null,guess:null,ok:null,read});
@@ -1012,8 +1188,12 @@ function soloView(){
  <div><span class="lab">Countries</span>${seg('diff',[['easy','Easy'],['all','All (Harder)']])}</div>
  <div class="row"><b>Rounds</b>${stepper('srounds',S.srounds,3,30)}</div></div></div>
  <div class="foot"><button class="btn" data-a="sstart">Start</button></div>`;
- if(s.ph==='over'){const pc=s.score/S.srounds;const msg=pc>=.9?'World traveller!':pc>=.6?'Seasoned tourist.':pc>=.3?'Getting your passport stamps.':'Time to book a holiday.';
-  return top()+`<div class="stack"><div class="crown"><p class="mute" style="font-weight:800">Final Score</p><b>${s.score} / ${S.srounds}</b><p class="mute">${msg}</p></div></div>
+ if(s.ph==='over'){const pc=s.score/S.srounds;const msg=pc>=.9?'World traveller!':pc>=.6?'Seasoned tourist.':pc>=.3?'Collecting passport stamps.':'Time to book a holiday.';
+  const tick='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',cross='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  return top()+`<div class="stack"><section class="ticket pass"><div class="tk-top"><span>Boarding pass · Solo</span><b>${S.smode==='read'?'READ':'LISTEN'}</b></div>
+ <div class="pscore"><b>${s.score}<small>/${S.srounds}</small></b><p>${msg}</p></div>
+ <div class="tk-cut"></div>
+ <ol class="legs">${(s.hist||[]).map((h,i)=>`<li><span class="no">${String(i+1).padStart(2,'0')}</span><span class="lg"><b>${esc(h.c)}</b><small>${esc(h.l)} · you said ${esc(h.g)}${h.k&&CARDS[h.k]?` · ${esc(CARDS[h.k][0])}`:' · no clue'}</small></span><span class="stamp ${h.ok?'ok':'bad'}" role="img" aria-label="${h.ok?'Correct':'Wrong'}">${h.ok?tick:cross}<em>${h.ok?'Arrived':'Lost'}</em></span></li>`).join('')}</ol></section></div>
  <div class="foot"><button class="btn" data-a="sstart">Play Again</button><button class="btn alt" data-a="solo">Change Settings</button></div>`}
  const c=C[s.ci];
  const head=`<div class="row"><span class="chip">Round ${s.round} of ${S.srounds}</span><span class="chip">Score ${s.score}</span></div>`;
@@ -1066,7 +1246,7 @@ app.addEventListener('click',e=>{
   case 'say':if(g)say(g.tx,C[g.ci][2],'say');break;
   case 'sayclue':if(g){const cd=g.mode==='duel'?vOf(conn()[pid],g).card:g.card;say(cd==='count'?g.cnt:cd==='hello'?C[g.ci][10]:g.thx,C[g.ci][2],cd)}break;
   case 'card':setV({card:k});break;
-  case 'vote':if(solo){q='';solo.guess=t.dataset.c;solo.ok=solo.guess===C[solo.ci][0];if(solo.ok)solo.score++;solo.ph='result';render();scrollTo(0,0);break}q='';if(local)lastVoter=turnId(g);setV({guess:t.dataset.c});break;
+  case 'vote':if(solo){q='';solo.guess=t.dataset.c;solo.ok=solo.guess===C[solo.ci][0];if(solo.ok)solo.score++;solo.hist.push({c:C[solo.ci][0],l:C[solo.ci][1],g:solo.guess,ok:solo.ok,k:solo.card});solo.ph='result';render();scrollTo(0,0);break}q='';if(local)lastVoter=turnId(g);setV({guess:t.dataset.c});break;
   case 'unvote':if(local){if(lastVoter&&LV[lastVoter]){delete LV[lastVoter].guess;lastVoter=null;render()}}else setV({guess:null});break;
   case 'imp':setV({imp:t.dataset.p});break;
   case 'next':if(G.over){G.ph='over';pres();render()}else startRound();break;

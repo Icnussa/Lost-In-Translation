@@ -95,7 +95,7 @@ def same_accent(voice, code, voices):
 def pick_voice(country, code, voices):
     names = {v["ShortName"] for v in voices}
     pref = PREFERRED.get(country)
-    if pref in names:
+    if pref in names and pref.lower().startswith(code.lower() + "-"):
         return pref
     same_locale = [v["ShortName"] for v in voices if v["Locale"].lower() == code.lower()]
     if same_locale:
@@ -112,20 +112,24 @@ async def main():
     voices = await edge_tts.list_voices()
     made = skipped = 0
     missing, failed = [], []
+    seen = set()
     for c in countries:
         name, code, greeting = c[0], c[2], c[10]
+        # A country's first language uses the country's folder; other languages add their code, e.g. india-ta-in
+        folder_name = name if name not in seen else f"{name} {code}"
+        seen.add(name)
         key = code if code in phrases else code.split("-")[0]
         ph = phrases.get(key)
         voice = pick_voice(name, code, voices)
         if not voice or not ph:
-            missing.append(name)
-            print(f"  {name}: no voice available, the game will use the phone's voice")
+            missing.append(f"{name} ({c[1]})")
+            print(f"  {name} ({c[1]}): no voice available, the game will use the phone's voice")
             continue
-        folder = os.path.join(OUT, slug(name))
+        folder = os.path.join(OUT, slug(folder_name))
         os.makedirs(folder, exist_ok=True)
         jobs = {f"s{i}": ph[i] for i in range(6)}
         jobs.update({"count": ph[6], "thanks": ph[7], "hello": greeting})
-        print(f"  {name} ({voice})")
+        print(f"  {name}, {c[1]} ({voice})")
         for fname, text in jobs.items():
             path = os.path.join(folder, fname + ".mp3")
             if os.path.exists(path) and os.path.getsize(path) > 0:
