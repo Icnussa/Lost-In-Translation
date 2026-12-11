@@ -415,7 +415,20 @@ const C=[
 ['Sri Lanka','Tamil','ta-LK','Rice and curry','Rupee','Sri Jayawardenepura Kotte','Sigiriya rock fortress','India (across the sea)',0,0,'வணக்கம், எப்படி இருக்கிறீர்கள்?'],
 ['Malaysia','Tamil','ta-MY','Nasi lemak','Ringgit','Kuala Lumpur','The Petronas Towers','Thailand',0,0,'வணக்கம், எப்படி இருக்கீங்க?'],
 ['Belgium','French','fr-BE','Moules-frites (mussels and chips)','Euro','Brussels','The Atomium','Netherlands',0,0,'Bonjour, comment ça va ?'],
-['Switzerland','French','fr-CH','Fondue','Franc','Bern','The Matterhorn','Germany',0,0,'Salut, ça joue ?']
+['Switzerland','French','fr-CH','Fondue','Franc','Bern','The Matterhorn','Germany',0,0,'Salut, ça joue ?'],
+['Australia','English (Australian)','en-AU','Meat pie','Dollar','Canberra','The Sydney Opera House','',1,1,'G’day mate, how ya going?'],
+['England','English (British)','en-GB','Fish and chips','Pound','London','Big Ben','',1,1,'Hiya, you alright?'],
+['United States','English (American)','en-US','Hamburger','Dollar','Washington, D.C.','The Statue of Liberty','',1,1,'Hey, how’s it going?'],
+['New Zealand','English (New Zealand)','en-NZ','Hāngi (earth-oven feast)','Dollar','Wellington','Milford Sound','',0,1,'Kia ora, how are you?'],
+['Nigeria','English (Nigerian)','en-NG','Jollof rice','Naira','Abuja','Zuma Rock','',0,1,'How far? How you dey?'],
+['Canada','English (Canadian)','en-CA','Poutine','Dollar','Ottawa','Niagara Falls','United States',0,1,'Hey, how’s it going, eh?'],
+['Ireland','English (Irish)','en-IE','Coddle (sausage stew)','Euro','Dublin','The Cliffs of Moher','United Kingdom',0,1,'Howya, what’s the craic?'],
+['India','English (Indian)','en-IN','Butter chicken','Rupee','New Delhi','The Taj Mahal','Pakistan',1,1,'Hello ji, how are you?'],
+['Kenya','English (Kenyan)','en-KE','Ugali','Shilling','Nairobi','The Maasai Mara','Tanzania',0,1,'Sasa! How are you?'],
+['Philippines','English (Filipino)','en-PH','Adobo','Peso','Manila','The Chocolate Hills','Malaysia (across the sea)',0,1,'Hi po, how are you?'],
+['Singapore','English (Singaporean)','en-SG','Chilli crab','Dollar','Singapore','Marina Bay Sands','',0,1,'Hello lah, how are you?'],
+['Tanzania','English (Tanzanian)','en-TZ','Ugali with grilled meat','Shilling','Dodoma','Mount Kilimanjaro','Kenya',0,1,'Hello my friend, how are you?'],
+['South Africa','English (South African)','en-ZA','Bobotie','Rand','Pretoria','Table Mountain','Namibia',0,1,'Howzit, how are you?']
 ];
 const WORLD='Afghanistan|Albania|Algeria|Andorra|Angola|Antigua and Barbuda|Argentina|Armenia|Australia|Austria|Azerbaijan|Bahamas|Bahrain|Bangladesh|Barbados|Belarus|Belgium|Belize|Benin|Bhutan|Bolivia|Bosnia and Herzegovina|Botswana|Brazil|Brunei|Bulgaria|Burkina Faso|Burundi|Cambodia|Cameroon|Canada|Cape Verde|Central African Republic|Chad|Chile|China|Colombia|Comoros|Congo|Democratic Republic of the Congo|Costa Rica|Croatia|Cuba|Cyprus|Czech Republic|Denmark|Djibouti|Dominica|Dominican Republic|East Timor|Ecuador|Egypt|El Salvador|England|Equatorial Guinea|Eritrea|Estonia|Eswatini|Ethiopia|Fiji|Finland|France|Gabon|Gambia|Georgia|Germany|Ghana|Greece|Grenada|Guatemala|Guinea|Guinea-Bissau|Guyana|Haiti|Honduras|Hungary|Iceland|India|Indonesia|Iran|Iraq|Ireland|Israel|Italy|Ivory Coast|Jamaica|Japan|Jordan|Kazakhstan|Kenya|Kiribati|Kosovo|Kuwait|Kyrgyzstan|Laos|Latvia|Lebanon|Lesotho|Liberia|Libya|Liechtenstein|Lithuania|Luxembourg|Madagascar|Malawi|Malaysia|Maldives|Mali|Malta|Marshall Islands|Mauritania|Mauritius|Mexico|Micronesia|Moldova|Monaco|Mongolia|Montenegro|Morocco|Mozambique|Myanmar|Namibia|Nauru|Nepal|Netherlands|New Zealand|Nicaragua|Niger|Nigeria|North Korea|North Macedonia|Northern Ireland|Norway|Oman|Pakistan|Palau|Palestine|Panama|Papua New Guinea|Paraguay|Peru|Philippines|Poland|Portugal|Qatar|Romania|Russia|Rwanda|Saint Kitts and Nevis|Saint Lucia|Saint Vincent and the Grenadines|Samoa|San Marino|Sao Tome and Principe|Saudi Arabia|Scotland|Senegal|Serbia|Seychelles|Sierra Leone|Singapore|Slovakia|Slovenia|Solomon Islands|Somalia|South Africa|South Korea|South Sudan|Spain|Sri Lanka|Sudan|Suriname|Sweden|Switzerland|Syria|Taiwan|Tajikistan|Tanzania|Thailand|Togo|Tonga|Trinidad and Tobago|Tunisia|Turkey|Turkmenistan|Tuvalu|Uganda|Ukraine|United Arab Emirates|United Kingdom|United States|Uruguay|Uzbekistan|Vanuatu|Vatican City|Venezuela|Vietnam|Wales|Yemen|Zambia|Zimbabwe'.split('|');
 const ALL=[...new Set([...WORLD,...C.map(c=>c[0])])].sort((a,b)=>a.localeCompare(b));
@@ -552,7 +565,12 @@ const X={
 'North Korea':['Red, white and blue','','Chollima (a mythical winged horse)','Football','','',''],
 'Andorra':['Blue, yellow and red','','','Skiing','','',''],
 'Afghanistan':['Black, red and green','Rashid Khan (cricketer)','Snow leopard','Cricket','','',''],
-'Singapore':['Red and white','Joseph Schooling (swimmer)','Lion','Football','','','']
+'Singapore':['Red and white','Joseph Schooling (swimmer)','Lion','Football','','',''],
+'Australia':['Blue, white and red','Steve Irwin','Kangaroo','Cricket','','',''],
+'England':['White and red','William Shakespeare','Lion','Football','','',''],
+'United States':['Red, white and blue','Neil Armstrong','Bald eagle','American football','','',''],
+'New Zealand':['Blue, red and white','Lorde','Kiwi','Rugby','','',''],
+'Nigeria':['Green and white','Burna Boy','Eagle','Football','','','']
 };
 // New clue data per country: [continent, common surname (not the most common one), famous invention, famous brand (not the obvious one)]. '' skips that clue for the country.
 const Z={
@@ -687,7 +705,12 @@ const Z={
 'North Korea':['Asia','Ri','',''],
 'Andorra':['Europe','Pujol','',''],
 'Afghanistan':['Asia','Ahmadzai','',''],
-'Singapore':['Asia','Ng','The ThumbDrive (USB stick)','Tiger Beer']
+'Singapore':['Asia','Ng','The ThumbDrive (USB stick)','Tiger Beer'],
+'Australia':['Oceania','Wilson','Wi-Fi (an early version)','Bonds'],
+'England':['Europe','Wright','The World Wide Web','Cadbury'],
+'United States':['North America','Johnson','The light bulb','Harley-Davidson'],
+'New Zealand':['Oceania','Thomson','The bungee jump','Whittaker’s'],
+'Nigeria':['Africa','Okafor','','Dangote']
 };
 // Famous people that aren't the obvious pick.
 const PEOPLE={'Italy':'Maria Montessori','France':'Louis Braille','Germany':'Johann Sebastian Bach','Spain':'Salvador Dalí','Mexico':'Guillermo del Toro','Argentina':'Jorge Luis Borges','Portugal':'José Mourinho','Brazil':'Gisele Bündchen','Netherlands':'Rembrandt','Greece':'Giannis Antetokounmpo','Russia':'Leo Tolstoy','Japan':'Hayao Miyazaki','China':'Yao Ming','South Korea':'Son Heung-min','India':'Priyanka Chopra','Turkey':'Orhan Pamuk','Poland':'Robert Lewandowski','Sweden':'Zlatan Ibrahimović','Egypt':'Mohamed Salah','Thailand':'Lisa from BLACKPINK','Vietnam':'Thích Nhất Hạnh','Indonesia':'Rich Brian','Canada':'Ryan Reynolds','Austria':'Arnold Schwarzenegger','Ukraine':'Mila Kunis','Israel':'Natalie Portman','Philippines':'Manny Pacquiao','Finland':'Kimi Räikkönen','Hungary':'Harry Houdini','Czech Republic':'Martina Navratilova','Romania':'Nadia Comăneci','Denmark':'Mads Mikkelsen','Norway':'Erling Haaland','Iceland':'Björk','Croatia':'Luka Modrić','Serbia':'Novak Djokovic','Bulgaria':'Grigor Dimitrov','Slovakia':'Peter Sagan','Lithuania':'Arvydas Sabonis','Latvia':'Kristaps Porziņģis','Estonia':'Arvo Pärt','Georgia':'Khvicha Kvaratskhelia','Armenia':'Henrikh Mkhitaryan','Iran':'Hafez (poet)','Pakistan':'Malala Yousafzai','Bangladesh':'Shakib Al Hasan','Malaysia':'Michelle Yeoh','Cambodia':'','Mongolia':'Hakuhō (sumo champion)','Nepal':'Tenzing Norgay','Sri Lanka':'Muttiah Muralitharan','Myanmar':'','Ethiopia':'Haile Gebrselassie','Kenya':'Eliud Kipchoge','South Africa':'Charlize Theron','Saudi Arabia':'','Morocco':'Achraf Hakimi','Lebanon':'Keanu Reeves (born in its capital)','Chile':'Pedro Pascal','Colombia':'Gabriel García Márquez','Peru':'Mario Vargas Llosa','Cuba':'Camila Cabello','Taiwan':'Ang Lee','Wales':'Catherine Zeta-Jones','Albania':'Mother Teresa'};
@@ -778,7 +801,59 @@ const ALT={
 'Uruguay':{dish:'Asado|Dulce de leche',landmark:'Colonia del Sacramento|Casapueblo',person:'Federico Valverde|Edinson Cavani',surname:'Silva|Sosa'},
 'Switzerland':{dish:'Raclette|Rösti',landmark:'Lake Geneva|Chapel Bridge in Lucerne',person:'Le Corbusier|Ursula Andress',surname:'Keller|Brunner',invention:'The potato peeler|Cellophane',brand:'Ricola|Rivella'},
 'Belgium':{dish:'Waffles|Stoofvlees (beef stew)',landmark:'The canals of Bruges|The Manneken Pis statue',person:'Kevin De Bruyne|Hergé (creator of Tintin)',surname:'Janssens|Maes',invention:'Bakelite plastic',brand:'Duvel'},
-'Samoa':{dish:'Palusami (taro leaves in coconut)|Panipopo (coconut buns)',landmark:'Papaseea sliding rocks',person:'Roman Reigns (wrestler)',surname:'Faleolo|Leota'}
+'Samoa':{dish:'Palusami (taro leaves in coconut)|Panipopo (coconut buns)',landmark:'Papaseea sliding rocks',person:'Roman Reigns (wrestler)',surname:'Faleolo|Leota'},
+'Australia':{dish:'Vegemite toast|Pavlova',landmark:'Uluru|The Great Barrier Reef',person:'Hugh Jackman|Kylie Minogue',animal:'Emu',surname:'Smith|Taylor',invention:'The black box flight recorder|The bionic ear',brand:'Arnott’s|Billabong'},
+'England':{dish:'Sunday roast|Full breakfast',landmark:'Stonehenge|Tower Bridge',person:'Adele|David Beckham',animal:'Robin',surname:'Brown|Walker',invention:'The steam engine|The jet engine',brand:'Burberry|Rolls-Royce'},
+'United States':{dish:'Hot dog|Apple pie',landmark:'The Grand Canyon|Mount Rushmore',person:'Beyoncé|Michael Jordan',animal:'Bison',surname:'Williams|Miller',invention:'The airplane|The internet',brand:'Levi’s|Hershey’s'},
+'New Zealand':{dish:'Pavlova|Hokey pokey ice cream',landmark:'Hobbiton|Mount Cook',person:'Taika Waititi|Sir Edmund Hillary',animal:'Kea',surname:'Tane|Ngata',invention:'The jet boat',brand:'Icebreaker|L&P'},
+'Nigeria':{dish:'Suya (spicy skewers)|Egusi soup',landmark:'Olumo Rock|Yankari Game Reserve',person:'Chimamanda Ngozi Adichie|Wizkid',surname:'Adeyemi|Okonkwo',brand:'Chivita'},
+'Bolivia':{dish:'Silpancho|Api with fried pastry',landmark:'Lake Titicaca|The Potosí silver mine',person:'Marcelo Moreno (footballer)',surname:'Quispe|Choque',brand:'Huari beer'},
+'Costa Rica':{dish:'Casado|Arroz con pollo',landmark:'Monteverde cloud forest|Manuel Antonio beaches',person:'Bryan Ruiz|Franklin Chang-Díaz (astronaut)',surname:'Mora|Rojas',brand:'Imperial beer'},
+'Dominican Republic':{dish:'Sancocho|La bandera (rice, beans and meat)',landmark:'The Samaná peninsula|Saona Island',person:'Juan Luis Guerra|Vladimir Guerrero Jr.',surname:'Rodríguez|Santana',brand:'Brugal rum'},
+'Ecuador':{dish:'Llapingachos (potato patties)|Shrimp ceviche',landmark:'Cotopaxi volcano|The Middle of the World monument',person:'Jefferson Pérez (race walker)|Moisés Caicedo',surname:'Cedeño|Vera',brand:'Pilsener beer'},
+'Equatorial Guinea':{dish:'Plantains with fish|Succotash',landmark:'Bioko Island|Monte Alén National Park',surname:'Mba|Ondo'},
+'Guatemala':{dish:'Kak’ik (turkey soup)|Tamales',landmark:'Lake Atitlán|The colonial city of Antigua',person:'Ricardo Arjona',surname:'Castillo|Orellana',brand:'Gallo beer'},
+'Honduras':{dish:'Plato típico|Conch soup',landmark:'Roatán island|Pico Bonito',person:'Carlos Pavón|Maynor Figueroa',surname:'Mejía|Reyes'},
+'Nicaragua':{dish:'Nacatamal|Indio viejo',landmark:'Ometepe island|Masaya Volcano',person:'Chocolatito González (boxer)|Bianca Jagger',surname:'López|Martínez',brand:'Toña beer'},
+'Panama':{dish:'Arroz con pollo|Ropa vieja',landmark:'The San Blas islands|Casco Viejo old town',person:'Mariano Rivera|Roberto Durán',surname:'Rodríguez|Castillo',brand:'Balboa beer'},
+'Paraguay':{dish:'Mbejú (cassava cake)|Vori vori (dumpling soup)',landmark:'The Jesuit ruins of Trinidad|Saltos del Monday falls',person:'Roque Santa Cruz|Miguel Almirón',surname:'González|Martínez',brand:'Pilsen beer'},
+'El Salvador':{dish:'Fried yuca|Sopa de pata',landmark:'Ruta de las Flores|El Tunco surf beach',person:'Saint Óscar Romero',surname:'Hernández|Martínez',brand:'Pilsener beer'},
+'United Arab Emirates':{dish:'Luqaimat (sweet dumplings)|Harees',landmark:'Sheikh Zayed Grand Mosque|The Palm Jumeirah',person:'Ahmed Khalil (footballer)',surname:'Al-Mazrouei|Al-Shamsi',brand:'Al Ain Water'},
+'Bahrain':{dish:'Machboos|Halwa',landmark:'The Formula 1 circuit at Sakhir',surname:'Al-Dosari|Al-Sayed'},
+'Kuwait':{dish:'Machboos|Gers ogaily (saffron cake)',landmark:'The Grand Mosque|Failaka Island',surname:'Al-Ajmi|Al-Shammari'},
+'Libya':{dish:'Asida|Couscous with lamb',landmark:'Ghadames old town|The Acacus rock art',surname:'Al-Obeidi|Ben Ali'},
+'Oman':{dish:'Majboos|Halwa',landmark:'Wahiba Sands|Nizwa Fort',surname:'Al-Hinai|Al-Habsi'},
+'Qatar':{dish:'Machboos|Luqaimat',landmark:'The Pearl island|Souq Waqif market',person:'Akram Afif',surname:'Al-Marri|Al-Sulaiti',brand:'Ooredoo'},
+'Syria':{dish:'Kibbeh|Shawarma',landmark:'The Umayyad Mosque|The ruins of Palmyra',person:'Omar Souleyman',surname:'Al-Ahmad|Haddad'},
+'Yemen':{dish:'Mandi|Fahsa (meat stew)',landmark:'Socotra island|Dar al-Hajar rock palace',surname:'Al-Ahmar|Al-Sanani'},
+'Monaco':{dish:'Socca|Stocafi (stockfish stew)',landmark:'The Prince’s Palace|The F1 street circuit',person:'Princess Grace (Grace Kelly)',surname:'Pastor|Médecin'},
+'Luxembourg':{dish:'Gromperekichelcher (potato fritters)|Bouneschlupp (bean soup)',landmark:'Vianden Castle|The Mullerthal trails',person:'Andy Schleck (cyclist)',surname:'Muller|Weber',brand:'ArcelorMittal'},
+'Senegal':{dish:'Yassa chicken|Mafé (peanut stew)',landmark:'Gorée Island|Lake Retba (the pink lake)',person:'Youssou N’Dour|Kalidou Koulibaly',surname:'Ndiaye|Fall'},
+'Ivory Coast':{dish:'Kedjenou (chicken stew)|Alloco (fried plantains)',landmark:'Taï National Park|Grand-Bassam old town',person:'Yaya Touré|Sébastien Haller',surname:'Kouassi|Ouattara'},
+'Cameroon':{dish:'Eru (leaf stew)|Achu soup',landmark:'Limbe beaches|Lobé Falls',person:'Joel Embiid|Roger Milla',surname:'Tchoupo|Nkoulou',brand:'33 Export beer'},
+'Haiti':{dish:'Black mushroom rice (diri djon djon)|Pumpkin soup (soup joumou)',landmark:'Labadee beach|Bassin Bleu waterfalls',person:'Jean-Michel Basquiat (family from there)',surname:'Pierre|Jean-Baptiste',brand:'Prestige beer'},
+'Democratic Republic of the Congo':{dish:'Fufu with pondu (cassava leaves)|Liboke (fish cooked in leaves)',landmark:'Nyiragongo volcano|Lake Kivu',person:'Fally Ipupa',surname:'Ilunga|Kabongo',brand:'Primus beer'},
+'Madagascar':{dish:'Ravitoto (cassava leaves with pork)|Mofo gasy (rice cakes)',landmark:'Tsingy de Bemaraha|Nosy Be island',surname:'Randria|Razafy',brand:'THB beer'},
+'Mali':{dish:'Tô (millet porridge)|Fakoye (lamb stew)',landmark:'Timbuktu|The Bandiagara cliffs',person:'Seydou Keita (footballer)|Oumou Sangaré',surname:'Keita|Diarra'},
+'Gabon':{dish:'Atanga (bush butter)|Nyembwe fish',landmark:'Lopé National Park|Pongara beaches',person:'Mario Lemina',surname:'Obame|Mba',brand:'Régab beer'},
+'San Marino':{dish:'Piadina flatbread|Nidi di rondine (baked pasta)',landmark:'Guaita Tower|The Public Palace',person:'Massimo Bonini (footballer)',surname:'Giardi|Berti'},
+'Vatican City':{landmark:'Saint Peter’s Basilica|The Swiss Guard',person:'Raphael (painted its rooms)|Bernini (designed its square)'},
+'Liechtenstein':{dish:'Ribel (corn semolina)|Hafaläb (dumpling soup)',landmark:'Malbun ski resort|The Rhine valley vineyards',person:'Hanni Wenzel (skier)',surname:'Frick|Marxer',brand:'Ivoclar'},
+'Angola':{dish:'Calulu (fish stew)|Funge (cassava porridge)',landmark:'The Tundavala Gap|Kissama National Park',person:'Yola Semedo (singer)',surname:'Domingos|Neto',brand:'Nocal beer'},
+'Mozambique':{dish:'Piri-piri prawns|Xima (maize porridge)',landmark:'Tofo Beach|Gorongosa National Park',person:'Maria Mutola (runner)',surname:'Mabunda|Nhantumbo',brand:'Laurentina beer'},
+'Cape Verde':{dish:'Spicy fish pastries|Buzio (conch stew)',landmark:'The salt flats of Sal island|Tarrafal beach',person:'Mayra Andrade (singer)',surname:'Fernandes|Lopes',brand:'Strela beer'},
+'Suriname':{dish:'Roti|Moksi alesi (mixed rice)',landmark:'Galibi turtle beaches|The wooden cathedral',person:'Edgar Davids (born there)',surname:'Sedney|Jie'},
+'Belarus':{dish:'Machanka (pork stew)|Kalduny (dumplings)',landmark:'Nesvizh Castle|Białowieża Forest',person:'Marc Chagall (born there)|Aryna Sabalenka',surname:'Novik|Kozlov',brand:'Alivaria beer'},
+'Montenegro':{dish:'Kačamak (cornmeal and cheese)|Black risotto',landmark:'Sveti Stefan island|Ostrog Monastery',person:'Stevan Jovetić|Predrag Mijatović',surname:'Radović|Popović',brand:'Plantaže wine'},
+'Cyprus':{dish:'Kleftiko (slow-roasted lamb)|Souvlaki',landmark:'The Kourion ruins|The Troodos mountains',person:'Anna Vissi (singer)',surname:'Christodoulou|Constantinou',brand:'Commandaria wine'},
+'Moldova':{dish:'Plăcinte (stuffed pies)|Zeamă (chicken soup)',landmark:'Orheiul Vechi cave monastery|Soroca fortress',person:'Maria Bieșu (opera singer)',surname:'Ceban|Ciobanu',brand:'Purcari wine'},
+'Kosovo':{dish:'Tavë kosi|Pite (savoury pie)',landmark:'Prizren old town|Rugova Canyon',person:'Majlinda Kelmendi (judo champion)|Dua Lipa (family from there)',surname:'Krasniqi|Gashi',brand:'Peja beer'},
+'Brunei':{dish:'Nasi katok|Kelupis (sticky rice parcels)',landmark:'Kampong Ayer water village|Ulu Temburong National Park'},
+'Namibia':{dish:'Potjiekos (pot stew)|Biltong',landmark:'Etosha National Park|The Skeleton Coast',person:'Collin Benjamin (footballer)',surname:'Amutenya|Van Wyk'},
+'North Korea':{dish:'Kimchi|Rice cakes (tteok)',landmark:'Mount Paektu|The Arch of Triumph',surname:'Pak|Choe'},
+'Andorra':{dish:'Escudella (meat stew)|Grilled snails',landmark:'Grandvalira ski area|Casa de la Vall',surname:'Riba|Cornella'},
+'Afghanistan':{dish:'Mantu (dumplings)|Bolani (stuffed flatbread)',landmark:'The Blue Mosque of Mazar-i-Sharif|The Bamiyan cliffs',person:'Mohammad Nabi (cricketer)',surname:'Popal|Wardak'},
+'Singapore':{dish:'Hainanese chicken rice|Laksa',landmark:'Gardens by the Bay|The Merlion',person:'JJ Lin (singer)',surname:'Lim|Goh',brand:'Tiger Balm'}
 };
 // Latin-alphabet versions of clue text, shown under it in Read mode.
 const ROMAN={"ένα, δύο, τρία, τέσσερα, πέντε": "ena, dio, tria, tessera, pende", "Ευχαριστώ": "efcharistó", "один, два, три, четыре, пять": "odin, dva, tri, chetyre, pyat", "Спасибо": "spasibo", "один, два, три, чотири, п'ять": "odyn, dva, try, chotyry, pyat", "Дякую": "dyakuyu", "едно, две, три, четири, пет": "edno, dve, tri, chetiri, pet", "Благодаря": "blagodarya", "један, два, три, четири, пет": "jedan, dva, tri, četiri, pet", "Хвала": "hvala", "еден, два, три, четири, пет": "eden, dva, tri, četiri, pet", "Благодарам": "blagodaram", "бір, екі, үш, төрт, бес": "bir, eki, üsh, tört, bes", "Рақмет": "rakhmet", "нэг, хоёр, гурав, дөрөв, тав": "neg, khoyor, gurav, döröv, tav", "Баярлалаа": "bayarlalaa", "いち、に、さん、し、ご": "ichi, ni, san, shi, go", "ありがとう": "arigatō", "一，二，三，四，五": "yī, èr, sān, sì, wǔ", "谢谢": "xièxie", "謝謝": "xièxie", "하나, 둘, 셋, 넷, 다섯": "hana, dul, set, net, daseot", "감사합니다": "gamsahamnida", "एक, दो, तीन, चार, पाँच": "ek, do, teen, chaar, paanch", "धन्यवाद": "dhanyavaad", "एक, दुई, तीन, चार, पाँच": "ek, dui, teen, chaar, paanch", "एक, दोन, तीन, चार, पाच": "ek, don, teen, chaar, paach", "এক, দুই, তিন, চার, পাঁচ": "ek, dui, tin, char, panch", "ধন্যবাদ": "dhonnobad", "ایک، دو، تین، چار، پانچ": "aik, do, teen, chaar, paanch", "شکریہ": "shukriya", "واحد، اثنان، ثلاثة، أربعة، خمسة": "wahid, ithnan, thalatha, arbaa, khamsa", "شكراً": "shukran", "یک، دو، سه، چهار، پنج": "yek, do, se, chahar, panj", "ممنون": "mamnoon", "یو، دوه، درې، څلور، پنځه": "yaw, dwa, dre, tsalor, pinza", "مننه": "manana", "אחת, שתיים, שלוש, ארבע, חמש": "achat, shtayim, shalosh, arba, chamesh", "תודה": "toda", "หนึ่ง, สอง, สาม, สี่, ห้า": "nueng, song, sam, si, ha", "ขอบคุณ": "khop khun", "ໜຶ່ງ, ສອງ, ສາມ, ສີ່, ຫ້າ": "nueng, song, sam, si, ha", "ຂອບໃຈ": "khop jai", "មួយ, ពីរ, បី, បួន, ប្រាំ": "muoy, pii, bei, buon, pram", "អរគុណ": "arkun", "တစ်, နှစ်, သုံး, လေး, ငါး": "tit, hnit, thoun, lay, nga", "ကျေးဇူးတင်ပါတယ်": "kyay zu tin ba deh", "එක, දෙක, තුන, හතර, පහ": "eka, deka, thuna, hathara, paha", "ස්තූතියි": "sthuthiyi", "ஒன்று, இரண்டு, மூன்று, நான்கு, ஐந்து": "onru, irandu, moondru, naangu, aindhu", "நன்றி": "nandri", "ఒకటి, రెండు, మూడు, నాలుగు, ఐదు": "okati, rendu, moodu, naalugu, aidu", "ధన్యవాదాలు": "dhanyavaadaalu", "ಒಂದು, ಎರಡು, ಮೂರು, ನಾಲ್ಕು, ಐದು": "ondu, eradu, mooru, naalku, aidu", "ಧನ್ಯವಾದಗಳು": "dhanyavaadagalu", "ഒന്ന്, രണ്ട്, മൂന്ന്, നാല്, അഞ്ച്": "onnu, randu, moonnu, naalu, anchu", "നന്ദി": "nanni", "એક, બે, ત્રણ, ચાર, પાંચ": "ek, be, tran, chaar, paanch", "આભાર": "aabhaar", "ერთი, ორი, სამი, ოთხი, ხუთი": "erti, ori, sami, otkhi, khuti", "მადლობა": "madloba", "մեկ, երկու, երեք, չորս, հինգ": "mek, yerku, yerek, chors, hing", "Շնորհակալություն": "shnorhakalutyun", "አንድ, ሁለት, ሶስት, አራት, አምስት": "and, hulet, sost, arat, amist", "አመሰግናለሁ": "ameseginalehu", "Γεια σου, τι κάνεις;": "Ya sou, ti kaneis?", "Привет, как дела?": "Privet, kak dela?", "こんにちは、お元気ですか？": "Konnichiwa, o-genki desu ka?", "你好，你好吗？": "Nǐ hǎo, nǐ hǎo ma?", "你好，你好嗎？": "Nǐ hǎo, nǐ hǎo ma?", "안녕하세요, 잘 지내세요?": "Annyeonghaseyo, jal jinaeseyo?", "안녕하십니까?": "Annyeonghasimnikka?", "नमस्ते, आप कैसे हैं?": "Namaste, aap kaise hain?", "أهلاً، إزيك؟": "Ahlan, izzayyak?", "สวัสดีครับ สบายดีไหมครับ": "Sawasdee khrap, sabai dee mai khrap?", "Привіт, як справи?": "Pryvit, yak spravy?", "שלום, מה שלומך?": "Shalom, ma shlomcha?", "Здраво, како си?": "Zdravo, kako si?", "Здравей, как си?": "Zdravey, kak si?", "გამარჯობა, როგორ ხარ?": "Gamarjoba, rogor khar?", "Բարև, ինչպե՞ս ես։": "Barev, inchpes es?", "سلام، حالت چطوره؟": "Salam, halet chetore?", "السلام علیکم، آپ کیسے ہیں؟": "Assalamu alaikum, aap kaise hain?", "হ্যালো, আপনি কেমন আছেন?": "Hello, apni kemon achhen?", "সুপ্রভাত": "Suprobhat", "សួស្តី សុខសប្បាយទេ?": "Suosdei, sok sabay te?", "Сайн байна уу?": "Sain baina uu?", "नमस्ते, तपाईंलाई कस्तो छ?": "Namaste, tapailai kasto chha?", "ආයුබෝවන්, ඔබට කොහොමද?": "Ayubowan, obata kohomada?", "မင်္ဂလာပါ၊ နေကောင်းလား။": "Mingalaba, nay kaung la?", "ሰላም፣ እንዴት ነህ?": "Selam, endet neh?", "مرحبا، كيف حالك؟": "Marhaba, kayf halak?", "السلام، لاباس عليك؟": "Salam, labas alik?", "مرحبا، كيفك؟": "Marhaba, kifak?", "Сәлем, қалайсың?": "Sälem, qalaysyñ?", "ສະບາຍດີ, ເຈົ້າສະບາຍດີບໍ?": "Sabaidee, jao sabaidee bor?", "السلام عليكم، واش راك؟": "Assalamu alaikum, wash rak?", "عسلامة، شنوة أحوالك؟": "Aslema, shniya ahwalek?", "هلو، شلونك؟": "Hallo, shlonak?", "مرحبا، شخبارك؟": "Marhaba, shakhbarak?", "هلا، شلونك؟": "Hala, shlonak?", "هلا والله، شلونك؟": "Hala wallah, shlonak?", "السلام عليكم، شن حالك؟": "Assalamu alaikum, shin halak?", "السلام عليكم، شحالك؟": "Assalamu alaikum, sh-halak?", "السلام عليكم، كيف حالك؟": "Assalamu alaikum, kayf halak?", "سلام، څنګه یې؟": "Salaam, tsanga ye?", "வணக்கம், எப்படி இருக்கீங்க?": "Vanakkam, eppadi irukkeenga?", "வணக்கம், எப்படி இருக்கிறீர்கள்?": "Vanakkam, eppadi irukkireergal?", "నమస్కారం, ఎలా ఉన్నారు?": "Namaskaram, ela unnaru?", "নমস্কার, কেমন আছেন?": "Nomoshkar, kemon achhen?", "નમસ્તે, કેમ છો?": "Namaste, kem chho?", "ನಮಸ್ಕಾರ, ಹೇಗಿದ್ದೀರಾ?": "Namaskara, hegiddira?", "നമസ്കാരം, സുഖമാണോ?": "Namaskaram, sukhamano?", "नमस्कार, कसे आहात?": "Namaskar, kase aahat?", "آداب، آپ کیسے ہیں؟": "Aadaab, aap kaise hain?"};
@@ -828,7 +903,7 @@ const phraseKey=c=>window.PHRASES&&PHRASES[c[2]]?c[2]:c[2].split('-')[0];
 
 let pid=null;try{pid=sessionStorage.getItem('wyf.pid')}catch(e){}
 if(!pid){pid=Math.random().toString(36).slice(2,10);try{sessionStorage.setItem('wyf.pid',pid)}catch(e){}}
-const S=Object.assign({imp:1,diff:'easy',timer:0,mode:'rounds',rounds:5,target:5,line:'random',allplay:'0'},store.get('set',{}));
+const S=Object.assign({imp:1,diff:'easy',timer:0,mode:'rounds',rounds:5,target:5,line:'random',allplay:'0',english:'0'},store.get('set',{}));
 const saveS=()=>store.set('set',S);
 let lastVoter=null,local=false,LP=[],LV={},lastTurn='',setupNames=store.get('lnames',['','','']),name=store.get('name',''),joinCode='',roomApi,roomState='loading',R=null,code='',host=false,G=null,myV={},flipped=false,seen=false,peek=false,q='',err='',busy='',used=[],tts=null,sample=null,lastRid=-1,leaveArm=false,speaking=false,hostNote='';
 const tcache={};
@@ -839,7 +914,7 @@ try{fetch('/health',{cache:'no-store'}).catch(()=>{})}catch(e){}
 loadVoices();try{speechSynthesis.onvoiceschanged=()=>{loadVoices();if(!R||hostG()?.ph==='lobby')render()}}catch(e){}
 
 /* ---------- room plumbing ---------- */
-const stSum=()=>({imp:S.imp,diff:S.diff,timer:S.timer,mode:S.mode,rounds:S.rounds,target:S.target,allplay:S.allplay==='1'});
+const stSum=()=>({english:S.english==='1',imp:S.imp,diff:S.diff,timer:S.timer,mode:S.mode,rounds:S.rounds,target:S.target,allplay:S.allplay==='1'});
 const canPlay=g=>host||!!(g.st&&g.st.allplay);
 function pres(){if(!R||local)return;const p={pid,nm:name,v:myV};if(host)Object.assign(p,{host:1,g:G});R.presence(p).catch(()=>{})}
 function conn(){const m={};if(local){for(const p of LP)m[p.p]={pid:p.p,nm:p.n,v:LV[p.p]||{}};return m}if(R)for(const p of R.peers()){const pr=p.presence||{};if(typeof pr.pid==='string'&&typeof pr.nm==='string')m[pr.pid]=pr}m[pid]={pid,nm:name,v:myV};return m}
@@ -913,6 +988,8 @@ function cluePools(c){const x=X[c[0]]||[],z=Z[c[0]]||[],a=ALT[c[0]]||{};
 // Everything a round needs: the country, what the visitor says, one answer per clue, and 3 clue cards.
 function makeRound(read,line,needVoice){
  let pool=C.map((c,i)=>i).filter(i=>S.diff==='all'||C[i][8]);
+ // English accents only when switched on
+ if(S.english!=='1'){const ne=pool.filter(i=>!C[i][2].startsWith('en-'));if(ne.length)pool=ne}
  if(needVoice){const sp=pool.filter(i=>hasVoice(C[i]));if(sp.length)pool=sp}
  // Every country is equally likely every round (repeats can happen), then one of the languages spoken there.
  const byCountry={};for(const i of pool)(byCountry[C[i][0]]=byCountry[C[i][0]]||[]).push(i);
@@ -991,7 +1068,7 @@ let boardI=3;
 setInterval(()=>{const rows=document.querySelectorAll('.br');if(!rows.length||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  const row=rows[boardI%3],[w,st]=BOARD[boardI%BOARD.length];row.classList.remove('flip');void row.offsetWidth;row.classList.add('flip');
  setTimeout(()=>{const a=row.querySelector('.say'),b=row.querySelector('.st');if(!a||!b)return;a.textContent=w;b.textContent=st;b.classList.toggle('r',st==='LYING')},190);boardI++},1700);
-function stChips(st){return `<div class="chips"><span class="chip r">${st.imp} Imposter${st.imp>1?'s':''}</span><span class="chip">${st.diff==='easy'?'Easy Countries':'All Countries'}</span><span class="chip">${st.timer?st.timer+' Min Timer':'No Timer'}</span><span class="chip">${st.mode==='rounds'?st.rounds+' Rounds':'First to '+st.target}</span></div>`}
+function stChips(st){return `<div class="chips"><span class="chip r">${st.imp} Imposter${st.imp>1?'s':''}</span><span class="chip">${st.diff==='easy'?'Easy Countries':'All Countries'}</span>${st.english?'<span class="chip">English Accents</span>':''}<span class="chip">${st.timer?st.timer+' Min Timer':'No Timer'}</span><span class="chip">${st.mode==='rounds'?st.rounds+' Rounds':'First to '+st.target}</span></div>`}
 const howTo=`<details class="how"><summary>How to Play</summary><ol><li>Everyone flips their card. Detectives get no answer. The Imposter sees the country.</li><li>The host’s phone plays the visitor. Replay as much as you like.</li><li>Vote on one clue card. A tie means someone has to switch.</li><li>Search and vote for a country. More than half the players locks it in.</li><li>Right: Detectives get 1 point each. Wrong: vote out the Imposter. Still hidden: Imposter gets 2. Caught: Imposter gets 1.</li></ol></details>`;
 function lobby(g){
  const m=conn(),ids=Object.keys(m);
@@ -1005,7 +1082,7 @@ function lobby(g){
 const stepper=(k,v,lo,hi,label)=>`<div class="step"><button data-a="dec" data-k="${k}" ${v<=lo?'disabled':''} aria-label="Less">−</button><output>${label??v}</output><button data-a="inc" data-k="${k}" ${v>=hi?'disabled':''} aria-label="More">+</button></div>`;
 const seg=(k,opts)=>`<div class="seg">${opts.map(([v,l])=>`<button data-a="seg" data-k="${k}" data-v="${v}" aria-pressed="${S[k]===v}">${l}</button>`).join('')}</div>`;
 function settingsHtml(){return `<div class="sec">${local?'':`<div><span class="lab">Who Can Play the Visitor?</span>${seg('allplay',[['0','Only the Host'],['1','Every Player']])}<p class="note" style="margin-top:6px">With every player, each phone gets its own play button, so people can listen up close.</p></div>`}<div class="row"><b>Imposters</b>${stepper('imp',S.imp,1,4)}</div>${S.imp>1?'<p class="note">Imposters will know who each other are. They get capped so at least 2 Detectives play.</p>':''}
- <div><span class="lab">Countries</span>${seg('diff',[['easy','Easy'],['all','All (Harder)']])}</div>
+ <div><span class="lab">Countries</span>${seg('diff',[['easy','Easy'],['all','All (Harder)']])}</div><div><span class="lab">English Accents</span>${seg('english',[['0','Off'],['1','On']])}<p class="note" style="margin-top:6px">Adds English speakers from places like Australia, Nigeria and Ireland. Use the accent and the clue.</p></div>
  <div class="row"><b>Timer</b>${stepper('timer',S.timer,0,10,S.timer?S.timer+' min':'Off')}</div>
  <div><span class="lab">Game Ends After</span>${seg('mode',[['rounds','Set Rounds'],['target','First to Points']])}</div>
  <div class="row"><b>${S.mode==='rounds'?'Rounds':'Points to Win'}</b>${S.mode==='rounds'?stepper('rounds',S.rounds,1,20):stepper('target',S.target,1,20)}</div>
@@ -1119,7 +1196,7 @@ function room(){
 /* ---------- solo: no imposter, just you guessing ---------- */
 let solo=null,duelMenu=false,duelCreate=false;
 /* ---------- vs a friend: two phones, same visitor, most points wins ---------- */
-const duelSt=()=>({mode:S.smode,diff:S.diff,rounds:S.srounds,allplay:true});
+const duelSt=()=>({english:S.english==='1',mode:S.smode,diff:S.diff,rounds:S.srounds,allplay:true});
 function duelMenuView(){
  return top()+`<div class="stack"><h2>Vs a <span class="y">Friend</span></h2><p class="note">A one-on-one. You both hear the same visitor, pick your own clue and guess on your own phone. Most points wins. No imposter.</p>
  <section class="ticket"><div class="tk-top"><span>Boarding pass</span><b>1 V 1</b></div>
@@ -1151,8 +1228,8 @@ function duelView(g){
  if(g.ph==='lobby'){const ids=Object.keys(m),names=ids.map(id=>esc(String(m[id].nm).slice(0,18))+(id===pid?' (you)':''));
   return top()+`<div class="stack"><div class="bigcode"><small>Room Code</small><b>${esc(code)}</b><small>Your friend taps Vs a Friend and joins with this code</small></div>
  <div class="sec"><div class="row"><b>Players</b><span class="note">${ids.length<2?'Waiting for your friend…':ids.length>2?'Only the first 2 will play':'Ready to go'}</span></div><div class="plist">${names.map((n,i)=>`<span class="pc"><i style="background:${COLS[i%COLS.length]}"></i>${n}</span>`).join('')}</div></div>
- ${host?`<div class="sec"><div><span class="lab">How Does the Visitor Talk?</span>${seg('smode',[['listen','Listen (Audio)'],['read','Read (Written)']])}</div><div><span class="lab">Countries</span>${seg('diff',[['easy','Easy'],['all','All (Harder)']])}</div><div class="row"><b>Rounds</b>${stepper('srounds',S.srounds,3,30)}</div></div>`
-  :`<div class="chips"><span class="chip">${st.mode==='read'?'Read (Written)':'Listen (Audio)'}</span><span class="chip">${st.diff==='easy'?'Easy Countries':'All Countries'}</span><span class="chip">${st.rounds} Rounds</span></div>`}${err?`<p class="err">${esc(err)}</p>`:''}</div>
+ ${host?`<div class="sec"><div><span class="lab">How Does the Visitor Talk?</span>${seg('smode',[['listen','Listen (Audio)'],['read','Read (Written)']])}</div><div><span class="lab">Countries</span>${seg('diff',[['easy','Easy'],['all','All (Harder)']])}</div><div><span class="lab">English Accents</span>${seg('english',[['0','Off'],['1','On']])}<p class="note" style="margin-top:6px">Adds English speakers from places like Australia, Nigeria and Ireland. Use the accent and the clue.</p></div><div class="row"><b>Rounds</b>${stepper('srounds',S.srounds,3,30)}</div></div>`
+  :`<div class="chips"><span class="chip">${st.mode==='read'?'Read (Written)':'Listen (Audio)'}</span><span class="chip">${st.diff==='easy'?'Easy Countries':'All Countries'}</span>${st.english?'<span class="chip">English Accents</span>':''}<span class="chip">${st.rounds} Rounds</span></div>`}${err?`<p class="err">${esc(err)}</p>`:''}</div>
  <div class="foot">${host?`<button class="btn" data-a="duelstart" ${ids.length<2?'disabled':''}>Start Duel</button>`:`<p class="note" style="text-align:center">Waiting for ${esc(g.hn)} to start…</p>`}</div>`}
  if(!me)return spectator(g);
  const score=`<div class="sec vs"><span class="pl"><b>${g.sc[me.p]||0}</b><small>${esc(me.n)} (you)</small></span><span class="x">vs</span><span class="pl"><b>${opp?g.sc[opp.p]||0:0}</b><small>${opp?esc(opp.n):'—'}</small></span></div>`;
@@ -1185,7 +1262,7 @@ function soloView(){
  const s=solo;
  if(s.ph==='setup')return top()+`<div class="stack"><h2>Play <span class="y">Solo</span></h2><p class="note">Just you and the visitors. No imposter. Pick a clue, then guess the country.</p>
  <div class="sec"><div><span class="lab">How Does the Visitor Talk?</span>${seg('smode',[['listen','Listen (Audio)'],['read','Read (Written)']])}</div>
- <div><span class="lab">Countries</span>${seg('diff',[['easy','Easy'],['all','All (Harder)']])}</div>
+ <div><span class="lab">Countries</span>${seg('diff',[['easy','Easy'],['all','All (Harder)']])}</div><div><span class="lab">English Accents</span>${seg('english',[['0','Off'],['1','On']])}<p class="note" style="margin-top:6px">Adds English speakers from places like Australia, Nigeria and Ireland. Use the accent and the clue.</p></div>
  <div class="row"><b>Rounds</b>${stepper('srounds',S.srounds,3,30)}</div></div></div>
  <div class="foot"><button class="btn" data-a="sstart">Start</button></div>`;
  if(s.ph==='over'){const pc=s.score/S.srounds;const msg=pc>=.9?'World traveller!':pc>=.6?'Seasoned tourist.':pc>=.3?'Collecting passport stamps.':'Time to book a holiday.';
