@@ -163,6 +163,28 @@ async def main():
     else:
         print("All recordings are done.")
     print(f"The recordings are in: {OUT}")
+    pack_new()
+
+
+def pack_new():
+    """Zip just the recordings made on this computer (newer than this script) into new_recordings.zip."""
+    import zipfile
+    since = os.path.getmtime(os.path.abspath(__file__))
+    files = []
+    for root, _, names in os.walk(OUT):
+        for n in names:
+            path = os.path.join(root, n)
+            if n.endswith(".mp3") and os.path.getmtime(path) > since:
+                files.append(path)
+    if not files:
+        print("No new recordings to pack.")
+        return
+    dest = os.path.join(HERE, "new_recordings.zip")
+    with zipfile.ZipFile(dest, "w", zipfile.ZIP_DEFLATED) as z:
+        for path in files:
+            z.write(path, os.path.relpath(path, PUBLIC))
+    print(f"\nPacked {len(files)} new recordings into: {dest}")
+    print("Send new_recordings.zip in the chat.")
 
 
 if __name__ == "__main__":
