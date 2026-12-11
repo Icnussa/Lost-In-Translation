@@ -982,13 +982,16 @@ function phrase(c,line=S.line){
  if(!ph)return{tx:c[10],en:'Hello, how are you?',cnt:'',thx:'',i:-1};
  return{tx:ph[i],en:(window.SENTENCES||[])[i]||'',cnt:ph[6]||'',thx:ph[7]||'',i};
 }
+// Difficulty: Easy = well-known countries, Hard = everything except the niche ones below, Expert = every country.
+const NICHE=new Set(['Bolivia','Costa Rica','Dominican Republic','Ecuador','Equatorial Guinea','Guatemala','Honduras','Nicaragua','Panama','Paraguay','El Salvador','Oman','Kuwait','Bahrain','Haiti','Madagascar','Mali','Gabon','Mozambique','Brunei','Namibia','Tanzania']);
+const inLevel=c=>S.diff==='easy'?!!c[8]:S.diff==='expert'?true:!NICHE.has(c[0]);
 const pickOne=a=>a[rnd(a.length)];
 const alts=(base,extra)=>[base,...String(extra||'').split('|')].map(x=>String(x||'').trim()).filter(Boolean);
 function cluePools(c){const x=X[c[0]]||[],z=Z[c[0]]||[],a=ALT[c[0]]||{};
  return{dish:alts(c[3],a.dish),money:alts(c[4]),capital:alts(c[5]),landmark:alts(c[6],a.landmark),oneflag:flagColours(x[0]),person:alts(x[1],a.person),animal:alts(x[2],a.animal),sport:alts(x[3]),continent:alts(z[0]),surname:alts(z[1],a.surname),invention:alts(z[2],a.invention),brand:alts(z[3],a.brand)}}
 // Everything a round needs: the country, what the visitor says, one answer per clue, and 3 clue cards.
 function makeRound(read,line,needVoice){
- let pool=C.map((c,i)=>i).filter(i=>S.diff==='all'||C[i][8]);
+ let pool=C.map((c,i)=>i).filter(i=>inLevel(C[i]));
  // English accents only when switched on
  if(S.english!=='1'){const ne=pool.filter(i=>!C[i][2].startsWith('en-'));if(ne.length)pool=ne}
  if(needVoice){const sp=pool.filter(i=>hasVoice(C[i]));if(sp.length)pool=sp}
@@ -1069,7 +1072,7 @@ let boardI=3;
 setInterval(()=>{const rows=document.querySelectorAll('.br');if(!rows.length||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  const row=rows[boardI%3],[w,st]=BOARD[boardI%BOARD.length];row.classList.remove('flip');void row.offsetWidth;row.classList.add('flip');
  setTimeout(()=>{const a=row.querySelector('.say'),b=row.querySelector('.st');if(!a||!b)return;a.textContent=w;b.textContent=st;b.classList.toggle('r',st==='LYING')},190);boardI++},1700);
-function stChips(st){return `<div class="chips"><span class="chip r">${st.imp} Imposter${st.imp>1?'s':''}</span><span class="chip">${st.diff==='easy'?'Easy Countries':'All Countries'}</span>${st.english?'<span class="chip">English Accents</span>':''}<span class="chip">${st.timer?st.timer+' Min Timer':'No Timer'}</span><span class="chip">${st.mode==='rounds'?st.rounds+' Rounds':'First to '+st.target}</span></div>`}
+function stChips(st){return `<div class="chips"><span class="chip r">${st.imp} Imposter${st.imp>1?'s':''}</span><span class="chip">${st.diff==='easy'?'Easy Countries':st.diff==='expert'?'Expert Countries':'Hard Countries'}</span>${st.english?'<span class="chip">English Accents</span>':''}<span class="chip">${st.timer?st.timer+' Min Timer':'No Timer'}</span><span class="chip">${st.mode==='rounds'?st.rounds+' Rounds':'First to '+st.target}</span></div>`}
 const howTo=`<details class="how"><summary>How to Play</summary><ol><li>Everyone flips their card. Detectives get no answer. The Imposter sees the country.</li><li>The host’s phone plays the visitor. Replay as much as you like.</li><li>Vote on one clue card. A tie means someone has to switch.</li><li>Search and vote for a country. More than half the players locks it in.</li><li>Right: Detectives get 1 point each. Wrong: vote out the Imposter. Still hidden: Imposter gets 2. Caught: Imposter gets 1.</li></ol></details>`;
 function lobby(g){
  const m=conn(),ids=Object.keys(m);
@@ -1083,7 +1086,7 @@ function lobby(g){
 const stepper=(k,v,lo,hi,label)=>`<div class="step"><button data-a="dec" data-k="${k}" ${v<=lo?'disabled':''} aria-label="Less">−</button><output>${label??v}</output><button data-a="inc" data-k="${k}" ${v>=hi?'disabled':''} aria-label="More">+</button></div>`;
 const seg=(k,opts)=>`<div class="seg">${opts.map(([v,l])=>`<button data-a="seg" data-k="${k}" data-v="${v}" aria-pressed="${S[k]===v}">${l}</button>`).join('')}</div>`;
 function settingsHtml(){return `<div class="sec">${local?'':`<div><span class="lab">Who Can Play the Visitor?</span>${seg('allplay',[['0','Only the Host'],['1','Every Player']])}<p class="note" style="margin-top:6px">With every player, each phone gets its own play button, so people can listen up close.</p></div>`}<div class="row"><b>Imposters</b>${stepper('imp',S.imp,1,4)}</div>${S.imp>1?'<p class="note">Imposters will know who each other are. They get capped so at least 2 Detectives play.</p>':''}
- <div><span class="lab">Countries</span>${seg('diff',[['easy','Easy'],['all','All (Harder)']])}</div><div><span class="lab">English Accents</span>${seg('english',[['0','Off'],['1','On']])}<p class="note" style="margin-top:6px">Adds English speakers from places like Australia, Nigeria and Ireland. Use the accent and the clue.</p></div>
+ <div><span class="lab">Countries</span>${seg('diff',[['easy','Easy'],['all','Hard'],['expert','Expert']])}</div><div><span class="lab">English Accents</span>${seg('english',[['0','Off'],['1','On']])}<p class="note" style="margin-top:6px">Adds English speakers from places like Australia, Nigeria and Ireland. Use the accent and the clue.</p></div>
  <div class="row"><b>Timer</b>${stepper('timer',S.timer,0,10,S.timer?S.timer+' min':'Off')}</div>
  <div><span class="lab">Game Ends After</span>${seg('mode',[['rounds','Set Rounds'],['target','First to Points']])}</div>
  <div class="row"><b>${S.mode==='rounds'?'Rounds':'Points to Win'}</b>${S.mode==='rounds'?stepper('rounds',S.rounds,1,20):stepper('target',S.target,1,20)}</div>
@@ -1229,8 +1232,8 @@ function duelView(g){
  if(g.ph==='lobby'){const ids=Object.keys(m),names=ids.map(id=>esc(String(m[id].nm).slice(0,18))+(id===pid?' (you)':''));
   return top()+`<div class="stack"><div class="bigcode"><small>Room Code</small><b>${esc(code)}</b><small>Your friend taps Vs a Friend and joins with this code</small></div>
  <div class="sec"><div class="row"><b>Players</b><span class="note">${ids.length<2?'Waiting for your friend…':ids.length>2?'Only the first 2 will play':'Ready to go'}</span></div><div class="plist">${names.map((n,i)=>`<span class="pc"><i style="background:${COLS[i%COLS.length]}"></i>${n}</span>`).join('')}</div></div>
- ${host?`<div class="sec"><div><span class="lab">How Does the Visitor Talk?</span>${seg('smode',[['listen','Listen (Audio)'],['read','Read (Written)']])}</div><div><span class="lab">Countries</span>${seg('diff',[['easy','Easy'],['all','All (Harder)']])}</div><div><span class="lab">English Accents</span>${seg('english',[['0','Off'],['1','On']])}<p class="note" style="margin-top:6px">Adds English speakers from places like Australia, Nigeria and Ireland. Use the accent and the clue.</p></div><div class="row"><b>Rounds</b>${stepper('srounds',S.srounds,3,30)}</div></div>`
-  :`<div class="chips"><span class="chip">${st.mode==='read'?'Read (Written)':'Listen (Audio)'}</span><span class="chip">${st.diff==='easy'?'Easy Countries':'All Countries'}</span>${st.english?'<span class="chip">English Accents</span>':''}<span class="chip">${st.rounds} Rounds</span></div>`}${err?`<p class="err">${esc(err)}</p>`:''}</div>
+ ${host?`<div class="sec"><div><span class="lab">How Does the Visitor Talk?</span>${seg('smode',[['listen','Listen (Audio)'],['read','Read (Written)']])}</div><div><span class="lab">Countries</span>${seg('diff',[['easy','Easy'],['all','Hard'],['expert','Expert']])}</div><div><span class="lab">English Accents</span>${seg('english',[['0','Off'],['1','On']])}<p class="note" style="margin-top:6px">Adds English speakers from places like Australia, Nigeria and Ireland. Use the accent and the clue.</p></div><div class="row"><b>Rounds</b>${stepper('srounds',S.srounds,3,30)}</div></div>`
+  :`<div class="chips"><span class="chip">${st.mode==='read'?'Read (Written)':'Listen (Audio)'}</span><span class="chip">${st.diff==='easy'?'Easy Countries':st.diff==='expert'?'Expert Countries':'Hard Countries'}</span>${st.english?'<span class="chip">English Accents</span>':''}<span class="chip">${st.rounds} Rounds</span></div>`}${err?`<p class="err">${esc(err)}</p>`:''}</div>
  <div class="foot">${host?`<button class="btn" data-a="duelstart" ${ids.length<2?'disabled':''}>Start Duel</button>`:`<p class="note" style="text-align:center">Waiting for ${esc(g.hn)} to start…</p>`}</div>`}
  if(!me)return spectator(g);
  const score=`<div class="sec vs"><span class="pl"><b>${g.sc[me.p]||0}</b><small>${esc(me.n)} (you)</small></span><span class="x">vs</span><span class="pl"><b>${opp?g.sc[opp.p]||0:0}</b><small>${opp?esc(opp.n):'—'}</small></span></div>`;
@@ -1263,7 +1266,7 @@ function soloView(){
  const s=solo;
  if(s.ph==='setup')return top()+`<div class="stack"><h2>Play <span class="y">Solo</span></h2><p class="note">Just you and the visitors. No imposter. Pick a clue, then guess the country.</p>
  <div class="sec"><div><span class="lab">How Does the Visitor Talk?</span>${seg('smode',[['listen','Listen (Audio)'],['read','Read (Written)']])}</div>
- <div><span class="lab">Countries</span>${seg('diff',[['easy','Easy'],['all','All (Harder)']])}</div><div><span class="lab">English Accents</span>${seg('english',[['0','Off'],['1','On']])}<p class="note" style="margin-top:6px">Adds English speakers from places like Australia, Nigeria and Ireland. Use the accent and the clue.</p></div>
+ <div><span class="lab">Countries</span>${seg('diff',[['easy','Easy'],['all','Hard'],['expert','Expert']])}</div><div><span class="lab">English Accents</span>${seg('english',[['0','Off'],['1','On']])}<p class="note" style="margin-top:6px">Adds English speakers from places like Australia, Nigeria and Ireland. Use the accent and the clue.</p></div>
  <div class="row"><b>Rounds</b>${stepper('srounds',S.srounds,3,30)}</div></div></div>
  <div class="foot"><button class="btn" data-a="sstart">Start</button></div>`;
  if(s.ph==='over'){const pc=s.score/S.srounds;const msg=pc>=.9?'World traveller!':pc>=.6?'Seasoned tourist.':pc>=.3?'Collecting passport stamps.':'Time to book a holiday.';
