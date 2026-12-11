@@ -372,8 +372,80 @@ const X={
 'Wales':['Green, white and red','Tom Jones','Red dragon','Rugby','Tea','N','Left'],
 'Albania':['Red and black','Mother Teresa','Golden eagle','Football','Raki','N','Right']
 };
-const CARDS={reveal:['Reveal Text','See the sentence written down'],dish:['National Dish','The country’s famous dish'],money:['Currency','The money they use'],capital:['Capital Letter','First letter of the capital city'],landmark:['Famous Landmark','Something you’d visit there'],neighbour:['A Neighbour','A country next door'],count:['Count to Five','Hear the visitor count 1 to 5'],thanks:['Thank You','Hear the visitor say thank you'],hello:['Say Hello','Hear a quick hello'],flag:['Flag Colours','The colours on their flag'],person:['Famous Person','Someone famous from there'],animal:['National Animal','Their national animal'],sport:['Favourite Sport','What they love to play and watch']};
-const XI={flag:0,person:1,animal:2,sport:3,drink:4,hemi:5,drive:6};
+// New clue data per country: [continent, common surname (not the most common one), famous invention, famous brand (not the obvious one)]. '' skips that clue for the country.
+const Z={
+'Italy':['Europe','Bianchi','The piano','Bialetti'],
+'France':['Europe','Dubois','The hot air balloon','Bic'],
+'Germany':['Europe','Fischer','The printing press','Haribo'],
+'Spain':['Europe','Sánchez','The modern mop','Chupa Chups'],
+'Mexico':['North America','Ramírez','An early colour TV system','Bimbo'],
+'Argentina':['South America','Fernández','Fingerprint identification','Havanna'],
+'Portugal':['Europe','Ferreira','The caravel ship','Sagres'],
+'Brazil':['South America','Souza','Caller ID','Havaianas'],
+'Netherlands':['Europe','Bakker','Bluetooth','Bugaboo'],
+'Greece':['Europe','Georgiou','The Antikythera mechanism (an ancient computer)','Korres'],
+'Russia':['Europe and Asia','Kuznetsov','Tetris','Kaspersky'],
+'Japan':['Asia','Watanabe','Instant noodles','Pocari Sweat'],
+'China':['Asia','Zhou','Paper','Haier'],
+'South Korea':['Asia','Choi','The kimchi fridge','Nongshim'],
+'India':['Asia','Sharma','The game of chess','Amul'],
+'Turkey':['Europe and Asia','Demir','','Beko'],
+'Poland':['Europe','Wiśniewski','The kerosene lamp','Inglot'],
+'Sweden':['Europe','Nilsson','The three-point seatbelt','Hasselblad'],
+'Egypt':['Africa','El-Sayed','Papyrus paper','Juhayna'],
+'Thailand':['Asia','Saetang','The original Red Bull energy drink','Singha'],
+'Vietnam':['Asia','Trần','','VinFast'],
+'Indonesia':['Asia','Wijaya','Tempeh','Indomie'],
+'Canada':['North America','Bouchard','Insulin treatment','Lululemon'],
+'Austria':['Europe','Huber','The snow globe','Swarovski'],
+'Ukraine':['Europe','Bondarenko','The helicopter (its inventor was born in Kyiv)','Roshen'],
+'Israel':['Asia','Mizrahi','Drip irrigation','SodaStream'],
+'Philippines':['Asia','Bautista','The karaoke sing-along machine','Jollibee'],
+'Finland':['Europe','Nieminen','Linux','Fiskars'],
+'Hungary':['Europe','Szabó','The ballpoint pen','Zwack Unicum'],
+'Czech Republic':['Europe','Svoboda','Soft contact lenses','Škoda'],
+'Romania':['Europe','Ionescu','The fountain pen','Dacia'],
+'Denmark':['Europe','Rasmussen','The loudspeaker','Pandora'],
+'Norway':['Europe','Olsen','The cheese slicer','Helly Hansen'],
+'Iceland':['Europe','Sigurðsson','','66°North'],
+'Croatia':['Europe','Kovačević','The necktie','Vegeta'],
+'Serbia':['Europe','Petrović','The AC electric motor','Knjaz Miloš'],
+'Bulgaria':['Europe','Dimitrov','The digital wristwatch','Devin'],
+'Slovakia':['Europe','Kováč','The backpack parachute','Kofola'],
+'Lithuania':['Europe','Petrauskas','','Švyturys'],
+'Latvia':['Europe','Kalniņš','Riveted blue jeans','Laima'],
+'Estonia':['Europe','Saar','Skype','Bolt'],
+'Georgia':['Asia','Kapanadze','Winemaking (around 8,000 years ago)','Borjomi'],
+'Armenia':['Asia','Sargsyan','','Ararat brandy'],
+'Iran':['Asia','Rezaei','Ice houses (ancient fridges)',''],
+'Pakistan':['Asia','Qureshi','','Shan'],
+'Bangladesh':['Asia','Chowdhury','Microcredit (tiny loans)','Pran'],
+'Malaysia':['Asia','Tan','','AirAsia'],
+'Cambodia':['Asia','Sok','','Angkor Beer'],
+'Mongolia':['Asia','Borjigin','The ger (yurt tent)','Gobi Cashmere'],
+'Nepal':['Asia','Gurung','','Gorkha Beer'],
+'Sri Lanka':['Asia','Fernando','','Dilmah'],
+'Myanmar':['Asia','','','Myanmar Beer'],
+'Ethiopia':['Africa','Tesfaye','Coffee (first found there)','St. George Beer'],
+'Kenya':['Africa','Kamau','M-Pesa mobile money','Tusker'],
+'South Africa':['Africa','Van der Merwe','The Kreepy Krauly pool cleaner','Nando’s'],
+'Saudi Arabia':['Asia','Al-Qahtani','','Almarai'],
+'Morocco':['Africa','El Idrissi','','Sidi Ali'],
+'Lebanon':['Asia','Haddad','','Almaza'],
+'Chile':['South America','Muñoz','','Concha y Toro'],
+'Colombia':['South America','Gómez','','Juan Valdez'],
+'Peru':['South America','Huamán','Freeze-dried potatoes (chuño)','Inca Kola'],
+'Cuba':['North America','Pérez','','Cohiba'],
+'Taiwan':['Asia','Lin','Bubble tea','Giant bicycles'],
+'Wales':['Europe','Evans','The fuel cell','Penderyn'],
+'Albania':['Europe','Shehu','','']
+};
+// Famous people that aren't the obvious pick.
+const PEOPLE={'Italy':'Maria Montessori','France':'Louis Braille','Germany':'Johann Sebastian Bach','Spain':'Salvador Dalí','Mexico':'Guillermo del Toro','Argentina':'Jorge Luis Borges','Portugal':'José Mourinho','Brazil':'Gisele Bündchen','Netherlands':'Rembrandt','Greece':'Giannis Antetokounmpo','Russia':'Leo Tolstoy','Japan':'Hayao Miyazaki','China':'Yao Ming','South Korea':'Son Heung-min','India':'Priyanka Chopra','Turkey':'Orhan Pamuk','Poland':'Robert Lewandowski','Sweden':'Zlatan Ibrahimović','Egypt':'Mohamed Salah','Thailand':'Lisa from BLACKPINK','Vietnam':'Thích Nhất Hạnh','Indonesia':'Rich Brian','Canada':'Ryan Reynolds','Austria':'Arnold Schwarzenegger','Ukraine':'Mila Kunis','Israel':'Natalie Portman','Philippines':'Manny Pacquiao','Finland':'Kimi Räikkönen','Hungary':'Harry Houdini','Czech Republic':'Martina Navratilova','Romania':'Nadia Comăneci','Denmark':'Mads Mikkelsen','Norway':'Erling Haaland','Iceland':'Björk','Croatia':'Luka Modrić','Serbia':'Novak Djokovic','Bulgaria':'Grigor Dimitrov','Slovakia':'Peter Sagan','Lithuania':'Arvydas Sabonis','Latvia':'Kristaps Porziņģis','Estonia':'Arvo Pärt','Georgia':'Khvicha Kvaratskhelia','Armenia':'Henrikh Mkhitaryan','Iran':'Hafez (poet)','Pakistan':'Malala Yousafzai','Bangladesh':'Shakib Al Hasan','Malaysia':'Michelle Yeoh','Cambodia':'','Mongolia':'Hakuhō (sumo champion)','Nepal':'Tenzing Norgay','Sri Lanka':'Muttiah Muralitharan','Myanmar':'','Ethiopia':'Haile Gebrselassie','Kenya':'Eliud Kipchoge','South Africa':'Charlize Theron','Saudi Arabia':'','Morocco':'Achraf Hakimi','Lebanon':'Keanu Reeves (born in its capital)','Chile':'Pedro Pascal','Colombia':'Gabriel García Márquez','Peru':'Mario Vargas Llosa','Cuba':'Camila Cabello','Taiwan':'Ang Lee','Wales':'Catherine Zeta-Jones','Albania':'Mother Teresa (Albanian family)'};
+for(const k in PEOPLE)if(X[k])X[k][1]=PEOPLE[k];
+const CARDS={reveal:['Reveal Text','See the sentence written down'],dish:['National Dish','The country’s famous dish'],money:['Currency','The money they use'],capital:['Capital Letter','First letter of the capital city'],landmark:['Famous Landmark','Something you’d visit there'],count:['Count to Five','Hear the visitor count 1 to 5'],thanks:['Thank You','Hear the visitor say thank you'],hello:['Say Hello','Hear a quick hello'],oneflag:['One Flag Colour','One colour from their flag'],continent:['Continent','Which continent they\u2019re from'],surname:['Common Surname','A surname you\u2019d often hear there'],invention:['Famous Invention','Something invented there'],brand:['Famous Brand','A brand from there'],person:['Famous Person','Someone famous from there'],animal:['National Animal','Their national animal'],sport:['Favourite Sport','What they love to play and watch']};
+const XI={oneflag:0,person:1,animal:2,sport:3};const ZI={continent:0,surname:1,invention:2,brand:3};
+const flagColours=str=>String(str||'').split(/,\s*|\s+and\s+/).map(x=>x.trim()).filter(Boolean);
 const DEF_SENT='Hello! Can you guess which country I come from?';
 const ICON={
  plane:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 15.5v-2l-8-5V3.8a1.5 1.5 0 0 0-3 0v4.7l-8 5v2l8-2.5v5.2L7.5 19.7V21l4-1 4 1v-1.3L13 18.2V13z"/></svg>',
@@ -417,7 +489,7 @@ const phraseKey=c=>window.PHRASES&&PHRASES[c[2]]?c[2]:c[2].split('-')[0];
 
 let pid=null;try{pid=sessionStorage.getItem('wyf.pid')}catch(e){}
 if(!pid){pid=Math.random().toString(36).slice(2,10);try{sessionStorage.setItem('wyf.pid',pid)}catch(e){}}
-const S=Object.assign({imp:1,diff:'easy',timer:0,mode:'rounds',rounds:5,target:5,line:'random'},store.get('set',{}));
+const S=Object.assign({imp:1,diff:'easy',timer:0,mode:'rounds',rounds:5,target:5,line:'random',allplay:'0'},store.get('set',{}));
 const saveS=()=>store.set('set',S);
 let lastVoter=null,local=false,LP=[],LV={},lastTurn='',setupNames=store.get('lnames',['','','']),name=store.get('name',''),joinCode='',roomApi,roomState='loading',R=null,code='',host=false,G=null,myV={},flipped=false,seen=false,peek=false,q='',err='',busy='',used=[],tts=null,sample=null,lastRid=-1,leaveArm=false,speaking=false,hostNote='';
 const tcache={};
@@ -428,7 +500,8 @@ try{fetch('/health',{cache:'no-store'}).catch(()=>{})}catch(e){}
 loadVoices();try{speechSynthesis.onvoiceschanged=()=>{loadVoices();if(!R||hostG()?.ph==='lobby')render()}}catch(e){}
 
 /* ---------- room plumbing ---------- */
-const stSum=()=>({imp:S.imp,diff:S.diff,timer:S.timer,mode:S.mode,rounds:S.rounds,target:S.target});
+const stSum=()=>({imp:S.imp,diff:S.diff,timer:S.timer,mode:S.mode,rounds:S.rounds,target:S.target,allplay:S.allplay==='1'});
+const canPlay=g=>host||!!(g.st&&g.st.allplay);
 function pres(){if(!R||local)return;const p={pid,nm:name,v:myV};if(host)Object.assign(p,{host:1,g:G});R.presence(p).catch(()=>{})}
 function conn(){const m={};if(local){for(const p of LP)m[p.p]={pid:p.p,nm:p.n,v:LV[p.p]||{}};return m}if(R)for(const p of R.peers()){const pr=p.presence||{};if(typeof pr.pid==='string'&&typeof pr.nm==='string')m[pr.pid]=pr}m[pid]={pid,nm:name,v:myV};return m}
 function hostG(){if(host)return G;if(!R)return null;for(const p of R.peers()){const pr=p.presence||{};if(pr.host&&pr.g&&typeof pr.g==='object')return Object.assign({hn:String(pr.nm||'the host')},pr.g)}return null}
@@ -499,10 +572,11 @@ async function startRound(){
  const ci=fresh[rnd(fresh.length)];used.push(ci);
  const ni=Math.max(1,Math.min(S.imp,pl.length-2));const imp=shuffle(pl.map(p=>p.p)).slice(0,ni);
  const t=phrase(C[ci]);
- const avail=Object.keys(CARDS).filter(k=>!(k==='reveal'&&C[ci][9])&&!(k==='count'&&!t.cnt)&&!(k==='thanks'&&!t.thx)&&!(k in XI&&!(X[C[ci][0]]||[])[XI[k]]));
+ const avail=Object.keys(CARDS).filter(k=>!(k==='reveal'&&C[ci][9])&&!(k==='count'&&!t.cnt)&&!(k==='thanks'&&!t.thx)&&!(k in XI&&!(X[C[ci][0]]||[])[XI[k]])&&!(k in ZI&&!(Z[C[ci][0]]||[])[ZI[k]]));
+ const fc=flagColours((X[C[ci][0]]||[])[0]);
  for(const p of pl)if(!(p.p in G.sc))G.sc[p.p]=0;
  prefetchClips(C[ci],t.i);
- G={...G,ph:'role',rid:G.rid+1,round:G.round+1,ci,imp,tx:t.tx,en:t.en,cnt:t.cnt,thx:t.thx,opts:shuffle(avail).slice(0,3),card:null,guess:null,ok:null,out:null,caught:null,pts:{},end:0,over:false,st:stSum(),pl};
+ G={...G,ph:'role',rid:G.rid+1,li:t.i,fc:fc.length?fc[rnd(fc.length)]:'',round:G.round+1,ci,imp,tx:t.tx,en:t.en,cnt:t.cnt,thx:t.thx,opts:shuffle(avail).slice(0,3),card:null,guess:null,ok:null,out:null,caught:null,pts:{},end:0,over:false,st:stSum(),pl};
  busy='';pres();render();
 }
 // Pick the most natural-sounding voice this phone has for the language.
@@ -573,7 +647,7 @@ function lobby(g){
 }
 const stepper=(k,v,lo,hi,label)=>`<div class="step"><button data-a="dec" data-k="${k}" ${v<=lo?'disabled':''} aria-label="Less">−</button><output>${label??v}</output><button data-a="inc" data-k="${k}" ${v>=hi?'disabled':''} aria-label="More">+</button></div>`;
 const seg=(k,opts)=>`<div class="seg">${opts.map(([v,l])=>`<button data-a="seg" data-k="${k}" data-v="${v}" aria-pressed="${S[k]===v}">${l}</button>`).join('')}</div>`;
-function settingsHtml(){return `<div class="sec"><div class="row"><b>Imposters</b>${stepper('imp',S.imp,1,4)}</div>${S.imp>1?'<p class="note">Imposters will know who each other are. They get capped so at least 2 Detectives play.</p>':''}
+function settingsHtml(){return `<div class="sec">${local?'':`<div><span class="lab">Who Can Play the Visitor?</span>${seg('allplay',[['0','Only the Host'],['1','Every Player']])}<p class="note" style="margin-top:6px">With every player, each phone gets its own play button, so people can listen up close.</p></div>`}<div class="row"><b>Imposters</b>${stepper('imp',S.imp,1,4)}</div>${S.imp>1?'<p class="note">Imposters will know who each other are. They get capped so at least 2 Detectives play.</p>':''}
  <div><span class="lab">Countries</span>${seg('diff',[['easy','Easy'],['all','All (Harder)']])}</div>
  <div class="row"><b>Timer</b>${stepper('timer',S.timer,0,10,S.timer?S.timer+' min':'Off')}</div>
  <div><span class="lab">Game Ends After</span>${seg('mode',[['rounds','Set Rounds'],['target','First to Points']])}</div>
@@ -610,7 +684,7 @@ function mine(g){if(local||!g.pl.some(p=>p.p===pid))return'';const isI=g.imp.inc
 function timerHtml(g){return g.end?`<span class="tmr" id="tmr">${fmt(g.end-Date.now())}</span>`:''}
 const fmt=ms=>{if(ms<=0)return'Time’s Up!';const s=Math.ceil(ms/1000);return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`};
 function listen(g){
- return host?`<div class="listen"><button class="playbig ${speaking?'on':''}" data-a="say" aria-label="Play the visitor">${ICON.play}</button><b>${speaking?'The Visitor Is Speaking…':'Play the Visitor'}</b><span class="note">Tap as many times as you like</span>${timerHtml(g)}</div>`
+ return canPlay(g)?`<div class="listen"><button class="playbig ${speaking?'on':''}" data-a="say" aria-label="Play the visitor">${ICON.play}</button><b>${speaking?'The Visitor Is Speaking…':'Play the Visitor'}</b><span class="note">${host&&!local&&!(g.st&&g.st.allplay)?'Only your phone plays it. Tap as many times as you like':'Tap as many times as you like'}</span>${timerHtml(g)}</div>`
  :`<div class="listen"><span class="spk">${ICON.spk}</span><b>Listen to ${esc(g.hn)}’s phone</b><span class="note">Ask them to play it again whenever you like</span>${timerHtml(g)}</div>`}
 function voters(g,ids){return `<span class="vd">${ids.map(id=>`<i style="background:${colOf(g,id)}" title="${esc(nameOf(g,id))}"></i>`).join('')}</span>`}
 function play(g){
@@ -625,8 +699,8 @@ function play(g){
 }
 function clue(g){const c=C[g.ci],k=g.card;let body;
  if(k==='reveal')body=`<p class="v">${esc(g.tx)}</p>`;
- else if(k==='count'||k==='thanks'||k==='hello')body=host?`<button class="btn" data-a="sayclue">${ICON.play}${speaking?'Playing…':'Play Clue'}</button>`:`<p class="v" style="font-size:20px">Listen to ${esc(g.hn)}’s phone</p>`;
- else{const x=X[c[0]]||[],nm=c[0].replace(/[^\p{L}]/gu,''),words=c[0].split(' ').length;const val={dish:c[3],money:c[4],capital:Array.from(c[5])[0]+'…',landmark:c[6],neighbour:c[7],flag:x[0],person:x[1],animal:x[2],sport:x[3],drink:x[4],hemi:x[5]==='S'?'Southern Hemisphere':x[5]==='E'?'Right on the equator':'Northern Hemisphere',drive:'Drives on the '+String(x[6]).toLowerCase(),letters:nm.length+' letters'+(words>1?` (${words} words)`:''),last:'\u2026'+nm.slice(-1).toUpperCase()}[k];body=`<p class="v">${esc(val)}</p>`}
+ else if(k==='count'||k==='thanks'||k==='hello')body=canPlay(g)?`<button class="btn" data-a="sayclue">${ICON.play}${speaking?'Playing…':'Play Clue'}</button>`:`<p class="v" style="font-size:20px">Listen to ${esc(g.hn)}’s phone</p>`;
+ else{const x=X[c[0]]||[],z=Z[c[0]]||[];const cap1=v=>{v=String(v||'');return v.charAt(0).toUpperCase()+v.slice(1)};const val={dish:c[3],money:c[4],capital:Array.from(c[5])[0]+'…',landmark:c[6],oneflag:cap1(g.fc),person:x[1],animal:x[2],sport:x[3],continent:z[0],surname:z[1],invention:z[2],brand:z[3]}[k];body=`<p class="v">${esc(val)}</p>`}
  return `<div class="clue"><p class="k">Clue: ${CARDS[k][0]}</p>${body}</div>`}
 function sugHtml(){const n=norm(q.trim());if(!n)return'';
  const hits=ALL.filter(x=>{const a=norm(x);return a.startsWith(n)||a.split(/[\s-]+/).some(w=>w.startsWith(n))}).slice(0,6);
@@ -669,7 +743,7 @@ function over(g){const rows=g.pl.slice().sort((a,b)=>(g.sc[b.p]||0)-(g.sc[a.p]||
 function room(){
  const g=hostG();
  if(!g)return top()+`<div class="wait"><div class="dots"><i></i><i></i><i></i></div><h2>Looking for <span class="y">${esc(code)}</span></h2><p class="mute">Waiting for the host. If nothing shows up, check the code.</p></div>`;
- if(g.rid!==lastRid){lastRid=g.rid;lastVoter=null;flipped=false;seen=false;peek=false;q='';if(myV.r!==g.rid)myV={r:g.rid}}
+ if(g.rid!==lastRid){lastRid=g.rid;lastVoter=null;if(!host&&g.st&&g.st.allplay&&g.ci!=null&&g.ph!=='lobby')prefetchClips(C[g.ci],g.li??-1);flipped=false;seen=false;peek=false;q='';if(myV.r!==g.rid)myV={r:g.rid}}
  if(local){const t=g.ph+':'+turnId(g);if(t!==lastTurn){lastTurn=t;flipped=false;seen=false;q=''}}
  switch(g.ph){
   case 'lobby':return local?setup():lobby(g);
