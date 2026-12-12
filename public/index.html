@@ -985,6 +985,9 @@ function phrase(c,line=S.line){
 // Difficulty: Easy = well-known countries, Hard = everything except the niche ones below, Expert = every country.
 const NICHE=new Set(['Bolivia','Costa Rica','Dominican Republic','Ecuador','Equatorial Guinea','Guatemala','Honduras','Nicaragua','Panama','Paraguay','El Salvador','Oman','Kuwait','Bahrain','Haiti','Madagascar','Mali','Gabon','Mozambique','Brunei','Namibia','Tanzania']);
 const inLevel=c=>S.diff==='easy'?!!c[8]:S.diff==='expert'?true:!NICHE.has(c[0]);
+const LANGCARDS=new Set(['reveal','hello','thanks','count']);
+const langOf=c=>c[2].split('-')[0];
+const SHARED=(()=>{const m={};for(const c of C)(m[langOf(c)]=m[langOf(c)]||new Set()).add(c[0]);return new Set(Object.keys(m).filter(k=>m[k].size>1))})();
 const pickOne=a=>a[rnd(a.length)];
 const alts=(base,extra)=>[base,...String(extra||'').split('|')].map(x=>String(x||'').trim()).filter(Boolean);
 function cluePools(c){const x=X[c[0]]||[],z=Z[c[0]]||[],a=ALT[c[0]]||{};
@@ -1000,7 +1003,10 @@ function makeRound(read,line,needVoice){
  const ci=pickOne(byCountry[pickOne(Object.keys(byCountry))]),c=C[ci],t=phrase(c,line),P=cluePools(c),cv={};
  for(const k in P)if(P[k].length)cv[k]=pickOne(P[k]);
  const avail=Object.keys(CARDS).filter(k=>k==='reveal'?!(read||c[9]):k==='count'?!!t.cnt:k==='thanks'?!!t.thx:k==='hello'?true:!!cv[k]);
- return{ci,tx:t.tx,en:t.en,cnt:t.cnt,thx:t.thx,li:t.i,cv,fc:cv.oneflag||'',opts:shuffle(avail).slice(0,3)};
+ // Languages spoken in several countries: the language itself doesn't narrow it down, so at most one language clue.
+ let opts=shuffle(avail);
+ if(SHARED.has(langOf(c))){let one=false;opts=opts.filter(k=>{if(!LANGCARDS.has(k))return true;if(one)return false;one=true;return true})}
+ return{ci,tx:t.tx,en:t.en,cnt:t.cnt,thx:t.thx,li:t.i,cv,fc:cv.oneflag||'',opts:opts.slice(0,3)};
 }
 async function startRound(){
  if(busy)return;const m=conn();
