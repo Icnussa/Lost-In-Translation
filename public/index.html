@@ -550,7 +550,7 @@ const X={
 'Mali':['Green, yellow and red','Salif Keita','','Football','','',''],
 'Gabon':['Green, yellow and blue','Pierre-Emerick Aubameyang','Black panther','Football','','',''],
 'San Marino':['White and light blue','','','Football','','',''],
-'Vatican City':['Yellow and white','Michelangelo (painted its most famous ceiling)','','','','',''],
+'Vatican City':['Yellow and white','','','','','',''],
 'Liechtenstein':['Blue and red','Tina Weirather (skier)','','Skiing','','',''],
 'Angola':['Red and black','Bonga (singer)','Giant sable antelope','Basketball','','',''],
 'Mozambique':['Green, black, yellow, white and red','Eusébio (football legend)','','Football','','',''],
@@ -714,7 +714,7 @@ const Z={
 'Nigeria':['Africa','Okafor','','Dangote']
 };
 // Famous people that aren't the obvious pick.
-const PEOPLE={'Italy':'Maria Montessori','France':'Louis Braille','Germany':'Johann Sebastian Bach','Spain':'Salvador Dalí','Mexico':'Guillermo del Toro','Argentina':'Jorge Luis Borges','Portugal':'José Mourinho','Brazil':'Gisele Bündchen','Netherlands':'Rembrandt','Greece':'Giannis Antetokounmpo','Russia':'Leo Tolstoy','Japan':'Hayao Miyazaki','China':'Yao Ming','South Korea':'Son Heung-min','India':'Priyanka Chopra','Turkey':'Orhan Pamuk','Poland':'Robert Lewandowski','Sweden':'Zlatan Ibrahimović','Egypt':'Mohamed Salah','Thailand':'Lisa from BLACKPINK','Vietnam':'Thích Nhất Hạnh','Indonesia':'Rich Brian','Canada':'Ryan Reynolds','Austria':'Arnold Schwarzenegger','Ukraine':'Mila Kunis','Israel':'Natalie Portman','Philippines':'Manny Pacquiao','Finland':'Kimi Räikkönen','Hungary':'Harry Houdini','Czech Republic':'Martina Navratilova','Romania':'Nadia Comăneci','Denmark':'Mads Mikkelsen','Norway':'Erling Haaland','Iceland':'Björk','Croatia':'Luka Modrić','Serbia':'Novak Djokovic','Bulgaria':'Grigor Dimitrov','Slovakia':'Peter Sagan','Lithuania':'Arvydas Sabonis','Latvia':'Kristaps Porziņģis','Estonia':'Arvo Pärt','Georgia':'Khvicha Kvaratskhelia','Armenia':'Henrikh Mkhitaryan','Iran':'Hafez (poet)','Pakistan':'Malala Yousafzai','Bangladesh':'Shakib Al Hasan','Malaysia':'Michelle Yeoh','Cambodia':'','Mongolia':'Hakuhō (sumo champion)','Nepal':'Tenzing Norgay','Sri Lanka':'Muttiah Muralitharan','Myanmar':'','Ethiopia':'Haile Gebrselassie','Kenya':'Eliud Kipchoge','South Africa':'Charlize Theron','Saudi Arabia':'','Morocco':'Achraf Hakimi','Lebanon':'Keanu Reeves (born in its capital)','Chile':'Pedro Pascal','Colombia':'Gabriel García Márquez','Peru':'Mario Vargas Llosa','Cuba':'Camila Cabello','Taiwan':'Ang Lee','Wales':'Catherine Zeta-Jones','Albania':'Mother Teresa'};
+const PEOPLE={'Italy':'Maria Montessori','France':'Louis Braille','Germany':'Johann Sebastian Bach','Spain':'Salvador Dalí','Mexico':'Guillermo del Toro','Argentina':'Jorge Luis Borges','Portugal':'José Mourinho','Brazil':'Gisele Bündchen','Netherlands':'Rembrandt','Greece':'Giannis Antetokounmpo','Russia':'Leo Tolstoy','Japan':'Hayao Miyazaki','China':'Yao Ming','South Korea':'Son Heung-min','India':'Priyanka Chopra','Turkey':'Orhan Pamuk','Poland':'Robert Lewandowski','Sweden':'Zlatan Ibrahimović','Egypt':'Mohamed Salah','Thailand':'Lalisa Manobal','Vietnam':'Thích Nhất Hạnh','Indonesia':'Rich Brian','Canada':'Ryan Reynolds','Austria':'Arnold Schwarzenegger','Ukraine':'Mila Kunis','Israel':'Natalie Portman','Philippines':'Manny Pacquiao','Finland':'Kimi Räikkönen','Hungary':'Harry Houdini','Czech Republic':'Martina Navratilova','Romania':'Nadia Comăneci','Denmark':'Mads Mikkelsen','Norway':'Erling Haaland','Iceland':'Björk','Croatia':'Luka Modrić','Serbia':'Novak Djokovic','Bulgaria':'Grigor Dimitrov','Slovakia':'Peter Sagan','Lithuania':'Arvydas Sabonis','Latvia':'Kristaps Porziņģis','Estonia':'Arvo Pärt','Georgia':'Khvicha Kvaratskhelia','Armenia':'Henrikh Mkhitaryan','Iran':'Hafez (poet)','Pakistan':'Malala Yousafzai','Bangladesh':'Shakib Al Hasan','Malaysia':'Michelle Yeoh','Cambodia':'','Mongolia':'Hakuhō (sumo champion)','Nepal':'Tenzing Norgay','Sri Lanka':'Muttiah Muralitharan','Myanmar':'','Ethiopia':'Haile Gebrselassie','Kenya':'Eliud Kipchoge','South Africa':'Charlize Theron','Saudi Arabia':'','Morocco':'Achraf Hakimi','Lebanon':'Keanu Reeves (born in its capital)','Chile':'Pedro Pascal','Colombia':'Gabriel García Márquez','Peru':'Mario Vargas Llosa','Cuba':'Camila Cabello','Taiwan':'Ang Lee','Wales':'Catherine Zeta-Jones','Albania':'Mother Teresa'};
 for(const k in PEOPLE)if(X[k])X[k][1]=PEOPLE[k];
 // Extra answers for clues, so the same country doesn't always give the same clue. One is picked at random each round (along with the main answer above). Separate answers with |
 const ALT={
@@ -838,7 +838,7 @@ const ALT={
 'Mali':{dish:'Tô (millet porridge)|Fakoye (lamb stew)',landmark:'Timbuktu|The Bandiagara cliffs',person:'Seydou Keita (footballer)|Oumou Sangaré',surname:'Keita|Diarra'},
 'Gabon':{dish:'Atanga (bush butter)|Nyembwe fish',landmark:'Lopé National Park|Pongara beaches',person:'Mario Lemina',surname:'Obame|Mba',brand:'Régab beer'},
 'San Marino':{dish:'Piadina flatbread|Nidi di rondine (baked pasta)',landmark:'Guaita Tower|The Public Palace',person:'Massimo Bonini (footballer)',surname:'Giardi|Berti'},
-'Vatican City':{landmark:'Saint Peter’s Basilica|The Swiss Guard',person:'Raphael (painted its rooms)|Bernini (designed its square)'},
+'Vatican City':{landmark:'Saint Peter’s Basilica|The Swiss Guard'},
 'Liechtenstein':{dish:'Ribel (corn semolina)|Hafaläb (dumpling soup)',landmark:'Malbun ski resort|The Rhine valley vineyards',person:'Hanni Wenzel (skier)',surname:'Frick|Marxer',brand:'Ivoclar'},
 'Angola':{dish:'Calulu (fish stew)|Funge (cassava porridge)',landmark:'The Tundavala Gap|Kissama National Park',person:'Yola Semedo (singer)',surname:'Domingos|Neto',brand:'Nocal beer'},
 'Mozambique':{dish:'Piri-piri prawns|Xima (maize porridge)',landmark:'Tofo Beach|Gorongosa National Park',person:'Maria Mutola (runner)',surname:'Mabunda|Nhantumbo',brand:'Laurentina beer'},
@@ -988,10 +988,13 @@ const inLevel=c=>S.diff==='easy'?!!c[8]:S.diff==='expert'?true:!NICHE.has(c[0]);
 const LANGCARDS=new Set(['reveal','hello','thanks','count']);
 const langOf=c=>c[2].split('-')[0];
 const SHARED=(()=>{const m={};for(const c of C)(m[langOf(c)]=m[langOf(c)]||new Set()).add(c[0]);return new Set(Object.keys(m).filter(k=>m[k].size>1))})();
+const countriesAvail=()=>new Set(C.filter(c=>inLevel(c)&&(S.english==='1'||!c[2].startsWith('en-'))).map(c=>c[0])).size;
+const maxRounds=hi=>Math.min(hi,countriesAvail());
+function clampRounds(){S.srounds=Math.max(3,Math.min(S.srounds,maxRounds(30)));S.rounds=Math.max(1,Math.min(S.rounds,maxRounds(20)))}
 const pickOne=a=>a[rnd(a.length)];
 const alts=(base,extra)=>[base,...String(extra||'').split('|')].map(x=>String(x||'').trim()).filter(Boolean);
 function cluePools(c){const x=X[c[0]]||[],z=Z[c[0]]||[],a=ALT[c[0]]||{};
- return{dish:alts(c[3],a.dish),money:alts(c[4]),capital:alts(c[5]),landmark:alts(c[6],a.landmark),oneflag:flagColours(x[0]),person:alts(x[1],a.person),animal:alts(x[2],a.animal),sport:alts(x[3]),continent:alts(z[0]),surname:alts(z[1],a.surname),invention:alts(z[2],a.invention),brand:alts(z[3],a.brand)}}
+ return{dish:alts(c[3],a.dish),money:alts(c[4]),capital:alts(c[5]),landmark:alts(c[6],a.landmark),oneflag:flagColours(x[0]),person:alts(x[1],a.person).map(n=>n.replace(/\s*\([^)]*\)\s*$/,'')).filter(Boolean),animal:alts(x[2],a.animal),sport:alts(x[3]),continent:alts(z[0]),surname:alts(z[1],a.surname),invention:alts(z[2],a.invention),brand:alts(z[3],a.brand)}}
 // Everything a round needs: the country, what the visitor says, one answer per clue, and 3 clue cards.
 // Most rounds of one language allowed in a single game.
 const LANG_CAP={ar:2,es:2,fr:2};
@@ -1002,9 +1005,11 @@ function makeRound(read,line,needVoice,lc){
  if(S.english!=='1'){const ne=pool.filter(i=>!C[i][2].startsWith('en-'));if(ne.length)pool=ne}
  if(needVoice){const sp=pool.filter(i=>hasVoice(C[i]));if(sp.length)pool=sp}
  {const capped=pool.filter(i=>{const l=langOf(C[i]);return !(l in LANG_CAP&&(lc[l]||0)>=LANG_CAP[l])});if(capped.length)pool=capped}
+ // No country twice in the same game
+ {const usedC=lc.used||(lc.used=[]),fresh=pool.filter(i=>!usedC.includes(C[i][0]));if(fresh.length)pool=fresh}
  // Every country is equally likely every round (repeats can happen), then one of the languages spoken there.
  const byCountry={};for(const i of pool)(byCountry[C[i][0]]=byCountry[C[i][0]]||[]).push(i);
- const ci=pickOne(byCountry[pickOne(Object.keys(byCountry))]),c=C[ci];lc[langOf(c)]=(lc[langOf(c)]||0)+1;
+ const ci=pickOne(byCountry[pickOne(Object.keys(byCountry))]),c=C[ci];lc[langOf(c)]=(lc[langOf(c)]||0)+1;lc.used.push(c[0]);
  const t=phrase(c,line),P=cluePools(c),cv={};
  for(const k in P)if(P[k].length)cv[k]=pickOne(P[k]);
  const avail=Object.keys(CARDS).filter(k=>k==='reveal'?!(read||c[9]):k==='count'?!!t.cnt:k==='thanks'?!!t.thx:k==='hello'?true:!!cv[k]);
@@ -1100,7 +1105,7 @@ function settingsHtml(){return `<div class="sec">${local?'':`<div><span class="l
  <div><span class="lab">Countries</span>${seg('diff',[['easy','Easy'],['all','Hard'],['expert','Expert']])}</div><div><span class="lab">English Accents</span>${seg('english',[['0','Off'],['1','On']])}<p class="note" style="margin-top:6px">Adds English speakers from places like Australia, Nigeria and Ireland. Use the accent and the clue.</p></div>
  <div class="row"><b>Timer</b>${stepper('timer',S.timer,0,10,S.timer?S.timer+' min':'Off')}</div>
  <div><span class="lab">Game Ends After</span>${seg('mode',[['rounds','Set Rounds'],['target','First to Points']])}</div>
- <div class="row"><b>${S.mode==='rounds'?'Rounds':'Points to Win'}</b>${S.mode==='rounds'?stepper('rounds',S.rounds,1,20):stepper('target',S.target,1,20)}</div>
+ <div class="row"><b>${S.mode==='rounds'?'Rounds':'Points to Win'}</b>${S.mode==='rounds'?stepper('rounds',S.rounds,1,maxRounds(20)):stepper('target',S.target,1,20)}</div>
  <div><span class="lab">Visitor’s Sentence</span><div class="lines">${[['random','Random every round'],...(window.SENTENCES||[]).map((x,i)=>[String(i),x])].map(([v,l])=>`<button data-a="seg" data-k="line" data-v="${v}" aria-pressed="${S.line===v}">${esc(l)}</button>`).join('')}</div></div>
  ${voices.length?`<p class="note">This phone can speak ${C.filter(c=>hasVoice(c)).length} of ${C.length} countries. Countries it can’t speak are skipped.</p>`:''}</div></div>`}
 function setup(){
@@ -1243,7 +1248,7 @@ function duelView(g){
  if(g.ph==='lobby'){const ids=Object.keys(m),names=ids.map(id=>esc(String(m[id].nm).slice(0,18))+(id===pid?' (you)':''));
   return top()+`<div class="stack"><div class="bigcode"><small>Room Code</small><b>${esc(code)}</b><small>Your friend taps Vs a Friend and joins with this code</small></div>
  <div class="sec"><div class="row"><b>Players</b><span class="note">${ids.length<2?'Waiting for your friend…':ids.length>2?'Only the first 2 will play':'Ready to go'}</span></div><div class="plist">${names.map((n,i)=>`<span class="pc"><i style="background:${COLS[i%COLS.length]}"></i>${n}</span>`).join('')}</div></div>
- ${host?`<div class="sec"><div><span class="lab">How Does the Visitor Talk?</span>${seg('smode',[['listen','Listen'],['read','Read'],['both','Both']])}<p class="note" style="margin-top:6px">${S.smode==='read'?'The visitor\u2019s sentence is written down, no audio.':S.smode==='both'?'You hear the visitor and see the sentence written down.':'You only hear the visitor.'}</p>${''}</div><div><span class="lab">Countries</span>${seg('diff',[['easy','Easy'],['all','Hard'],['expert','Expert']])}</div><div><span class="lab">English Accents</span>${seg('english',[['0','Off'],['1','On']])}<p class="note" style="margin-top:6px">Adds English speakers from places like Australia, Nigeria and Ireland. Use the accent and the clue.</p></div><div class="row"><b>Rounds</b>${stepper('srounds',S.srounds,3,30)}</div></div>`
+ ${host?`<div class="sec"><div><span class="lab">How Does the Visitor Talk?</span>${seg('smode',[['listen','Listen'],['read','Read'],['both','Both']])}<p class="note" style="margin-top:6px">${S.smode==='read'?'The visitor\u2019s sentence is written down, no audio.':S.smode==='both'?'You hear the visitor and see the sentence written down.':'You only hear the visitor.'}</p>${''}</div><div><span class="lab">Countries</span>${seg('diff',[['easy','Easy'],['all','Hard'],['expert','Expert']])}</div><div><span class="lab">English Accents</span>${seg('english',[['0','Off'],['1','On']])}<p class="note" style="margin-top:6px">Adds English speakers from places like Australia, Nigeria and Ireland. Use the accent and the clue.</p></div><div class="row"><b>Rounds</b>${stepper('srounds',S.srounds,3,maxRounds(30))}</div></div>`
   :`<div class="chips"><span class="chip">${st.mode==='read'?'Read (Written)':st.mode==='both'?'Listen + Read':'Listen (Audio)'}</span><span class="chip">${st.diff==='easy'?'Easy Countries':st.diff==='expert'?'Expert Countries':'Hard Countries'}</span>${st.english?'<span class="chip">English Accents</span>':''}<span class="chip">${st.rounds} Rounds</span></div>`}${err?`<p class="err">${esc(err)}</p>`:''}</div>
  <div class="foot">${host?`<button class="btn" data-a="duelstart" ${ids.length<2?'disabled':''}>Start Duel</button>`:`<p class="note" style="text-align:center">Waiting for ${esc(g.hn)} to start…</p>`}</div>`}
  if(!me)return spectator(g);
@@ -1278,7 +1283,7 @@ function soloView(){
  if(s.ph==='setup')return top()+`<div class="stack"><h2>Play <span class="y">Solo</span></h2><p class="note">Just you and the visitors. No imposter. Pick a clue, then guess the country.</p>
  <div class="sec"><div><span class="lab">How Does the Visitor Talk?</span>${seg('smode',[['listen','Listen'],['read','Read'],['both','Both']])}<p class="note" style="margin-top:6px">${S.smode==='read'?'The visitor\u2019s sentence is written down, no audio.':S.smode==='both'?'You hear the visitor and see the sentence written down.':'You only hear the visitor.'}</p>${''}</div>
  <div><span class="lab">Countries</span>${seg('diff',[['easy','Easy'],['all','Hard'],['expert','Expert']])}</div><div><span class="lab">English Accents</span>${seg('english',[['0','Off'],['1','On']])}<p class="note" style="margin-top:6px">Adds English speakers from places like Australia, Nigeria and Ireland. Use the accent and the clue.</p></div>
- <div class="row"><b>Rounds</b>${stepper('srounds',S.srounds,3,30)}</div></div></div>
+ <div class="row"><b>Rounds</b>${stepper('srounds',S.srounds,3,maxRounds(30))}</div></div></div>
  <div class="foot"><button class="btn" data-a="sstart">Start</button></div>`;
  if(s.ph==='over'){const pc=s.score/S.srounds;const msg=pc>=.9?'World traveller!':pc>=.6?'Seasoned tourist.':pc>=.3?'Collecting passport stamps.':'Time to book a holiday.';
   const tick='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',cross='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
@@ -1314,25 +1319,25 @@ app.addEventListener('click',e=>{
   case 'create':duelCreate=false;enter(true);break;
   case 'duelmenu':duelMenu=true;err='';render();scrollTo(0,0);break;
   case 'duelcreate':duelCreate=true;enter(true);break;
-  case 'duelstart':G.sc={};G.round=0;G.lc={};duelRound();break;
+  case 'duelstart':clampRounds();G.st=duelSt();G.sc={};G.round=0;G.lc={};duelRound();break;
   case 'duelnext':if(G.over){G.ph='over';pres();render()}else duelRound();break;
   case 'duelagain':G={...G,ph:'lobby',rid:G.rid+1,round:0,sc:{},res:null,st:duelSt()};pres();render();break;
   case 'dcard':setV({card:k});break;
   case 'join':enter(false);break;
   case 'leave':if(!leaveArm){leaveArm=true;render();setTimeout(()=>{if(leaveArm){leaveArm=false;render()}},3500)}else leave();break;
-  case 'inc':case 'dec':{const lim={imp:[1,4],timer:[0,10],rounds:[1,20],target:[1,20],srounds:[3,30]}[k];S[k]=Math.min(lim[1],Math.max(lim[0],S[k]+(a==='inc'?1:-1)));saveS();if(G){G.st=G.mode==='duel'?duelSt():stSum();pres()}render();break}
-  case 'seg':S[k]=t.dataset.v;saveS();if(G){G.st=G.mode==='duel'?duelSt():stSum();pres()}render();break;
+  case 'inc':case 'dec':{const lim={imp:[1,4],timer:[0,10],rounds:[1,maxRounds(20)],target:[1,20],srounds:[3,maxRounds(30)]}[k];S[k]=Math.min(lim[1],Math.max(lim[0],S[k]+(a==='inc'?1:-1)));saveS();if(G){G.st=G.mode==='duel'?duelSt():stSum();pres()}render();break}
+  case 'seg':S[k]=t.dataset.v;clampRounds();saveS();if(G){G.st=G.mode==='duel'?duelSt():stSum();pres()}render();break;
   case 'solo':solo={ph:'setup'};err='';render();scrollTo(0,0);break;
-  case 'sstart':soloStart();break;
+  case 'sstart':clampRounds();soloStart();break;
   case 'scard':solo.card=k;render();break;
   case 'snext':if(solo.round>=S.srounds){solo.ph='over';render();scrollTo(0,0)}else soloNext();break;
-  case 'start':G.sc={};G.round=0;G.lc={};used=[];startRound();break;
+  case 'start':clampRounds();G.st=stSum();G.sc={};G.round=0;G.lc={};used=[];startRound();break;
   case 'flip':flipped=!flipped;seen=true;document.getElementById('card').classList.toggle('flip',flipped);{const r=document.getElementById('rdy');if(r)r.disabled=false}break;
   case 'ready':flipped=false;setV({ready:1});break;
   case 'local':local=true;host=true;R=null;LV={};used=[];G={ph:'lobby',rid:0,round:0,pl:[],sc:{},st:stSum(),imp:[]};err='';render();scrollTo(0,0);break;
   case 'addp':setupNames.push('');store.set('lnames',setupNames);render();{const el=document.getElementById('ln'+(setupNames.length-1));if(el)el.focus()}break;
   case 'delp':setupNames.splice(+t.dataset.i,1);store.set('lnames',setupNames);render();break;
-  case 'lstart':{const ns=setupNames.map(x=>x.trim()).filter(Boolean);if(ns.length<3)break;LP=ns.slice(0,12).map((n,i)=>({p:'l'+i,n}));LV={};G.sc={};G.round=0;G.lc={};G.pl=[];used=[];startRound();break}
+  case 'lstart':{const ns=setupNames.map(x=>x.trim()).filter(Boolean);if(ns.length<3)break;LP=ns.slice(0,12).map((n,i)=>({p:'l'+i,n}));LV={};clampRounds();G.st=stSum();G.sc={};G.round=0;G.lc={};G.pl=[];used=[];startRound();break}
   case 'revote':{if(!G)break;for(const id in LV)if(LV[id].r===G.rid)delete LV[id][k];render();break}
   case 'peek':peek=!peek;render();break;
   case 'say':if(g)say(g.tx,C[g.ci][2],'say');break;
