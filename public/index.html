@@ -324,6 +324,7 @@ details.how ol{margin:0 0 14px;padding-left:20px;display:grid;gap:6px;font-size:
 .hintback mark{background:none;color:var(--y)}
 .hintback em{display:block;font-size:14px;color:var(--mute)}
 @media (prefers-reduced-motion:reduce){.flag,.flagwrap .bigstamp,.verdict .big{animation:none}}
+.pnote{display:block;font-family:Rubik,system-ui,sans-serif;font-size:14px;font-weight:700;color:var(--mute);margin-top:4px;letter-spacing:0}
 /* one phone */
 .turn{text-align:center;display:grid;gap:2px;padding:12px;border-radius:16px;background:var(--soft)}
 .turn small{color:var(--mute);font-weight:700;font-size:13px}.turn b{font-family:"Archivo Black";font-weight:400;font-size:24px}
@@ -566,7 +567,7 @@ const X={
 'South Africa':['Red, green, blue, yellow, black and white','Nelson Mandela','Springbok','Rugby','Rooibos tea','S','Left'],
 'Saudi Arabia':['Green and white','','Arabian camel','Football','Arabic coffee','N','Right'],
 'Morocco':['Red and green','Achraf Hakimi','Barbary lion','Football','Mint tea','N','Right'],
-'Lebanon':['Red, white and green','Keanu Reeves (born in its capital)','','Basketball','Arak','N','Right'],
+'Lebanon':['Red, white and green','Keanu Reeves (born there)','','Basketball','Arak','N','Right'],
 'Chile':['Red, white and blue','Pablo Neruda','Andean condor','Football','Pisco sour','S','Right'],
 'Colombia':['Yellow, blue and red','Shakira','Andean condor','Football','Coffee','N','Right'],
 'Peru':['Red and white','Mario Vargas Llosa','Vicuña','Football','Inca Kola','S','Right'],
@@ -584,7 +585,7 @@ const X={
 'Ireland':['Green, white and orange','Cillian Murphy','Hare','Hurling','','N','Left'],
 'Laos':['Red, blue and white','','Elephant','Football','','N','Right'],
 'Somalia':['Light blue and white','Iman (supermodel)','Camel','Football','','N','Right'],
-'Tanzania':['Green, gold, black and blue','Freddie Mercury','Giraffe','Football','','S','Left'],
+'Tanzania':['Green, gold, black and blue','Freddie Mercury (born there)','Giraffe','Football','','S','Left'],
 'Algeria':['Green, white and red','Riyad Mahrez','Fennec fox','Football','','N','Right'],
 'Tunisia':['Red and white','Ons Jabeur','Camel','Football','','N','Right'],
 'Iraq':['Red, white and black','Zaha Hadid','Chukar partridge','Football','','N','Right'],
@@ -593,7 +594,7 @@ const X={
 'Uruguay':['White and blue','Luis Suárez','Southern lapwing (a bird)','Football','','S','Right'],
 'Switzerland':['Red and white','Roger Federer','St Bernard dog','Skiing','','N','Right'],
 'Belgium':['Black, yellow and red','Jean-Claude Van Damme','Lion','Cycling','','N','Right'],
-'Samoa':['Red, blue and white','Dwayne Johnson','Tooth-billed pigeon','Rugby','','S','Left'],
+'Samoa':['Red, blue and white','Dwayne Johnson (family from there)','Tooth-billed pigeon','Rugby','','S','Left'],
 'Bolivia':['Red, yellow and green','','Andean condor','Football','','',''],
 'Costa Rica':['Blue, white and red','Keylor Navas','White-tailed deer','Football','','',''],
 'Dominican Republic':['Blue, red and white','David Ortiz','Palmchat (a bird)','Baseball','','',''],
@@ -629,12 +630,12 @@ const X={
 'Angola':['Red and black','Bonga (singer)','Giant sable antelope','Basketball','','',''],
 'Mozambique':['Green, black, yellow, white and red','Eusébio (football legend)','','Football','','',''],
 'Cape Verde':['Blue, white and red','Cesária Évora','','Football','','',''],
-'Suriname':['Green, white, red and yellow','Clarence Seedorf (born there)','Great kiskadee (a bird)','Football','','',''],
+'Suriname':['Green, white, red and yellow','Clarence Seedorf','Great kiskadee (a bird)','Football','','',''],
 'Belarus':['Red, green and white','Victoria Azarenka','European bison','Ice hockey','','',''],
 'Montenegro':['Red and gold','Nikola Vučević','','Water polo','','',''],
 'Cyprus':['White, copper-orange and green','Marcos Baghdatis','Mouflon (wild sheep)','Football','','',''],
 'Moldova':['Blue, yellow and red','Dan Bălan (singer of Dragostea Din Tei)','Aurochs','Football','','',''],
-'Kosovo':['Blue and gold','Rita Ora (born there)','','Football','','',''],
+'Kosovo':['Blue and gold','Rita Ora','','Football','','',''],
 'Brunei':['Yellow, white, black and red','','Proboscis monkey','Football','','',''],
 'Namibia':['Blue, red, green, white and yellow','Frank Fredericks (sprinter)','Oryx','Rugby','','',''],
 'North Korea':['Red, white and blue','','Chollima (a mythical winged horse)','Football','','',''],
@@ -788,7 +789,7 @@ const Z={
 'Nigeria':['Africa','Okafor','','Dangote']
 };
 // Famous people that aren't the obvious pick.
-const PEOPLE={'Italy':'Maria Montessori','France':'Louis Braille','Germany':'Johann Sebastian Bach','Spain':'Salvador Dalí','Mexico':'Guillermo del Toro','Argentina':'Jorge Luis Borges','Portugal':'José Mourinho','Brazil':'Gisele Bündchen','Netherlands':'Rembrandt','Greece':'Giannis Antetokounmpo','Russia':'Leo Tolstoy','Japan':'Hayao Miyazaki','China':'Yao Ming','South Korea':'Son Heung-min','India':'Priyanka Chopra','Turkey':'Orhan Pamuk','Poland':'Robert Lewandowski','Sweden':'Zlatan Ibrahimović','Egypt':'Mohamed Salah','Thailand':'Lalisa Manobal','Vietnam':'Thích Nhất Hạnh','Indonesia':'Rich Brian','Canada':'Ryan Reynolds','Austria':'Arnold Schwarzenegger','Ukraine':'Mila Kunis','Israel':'Natalie Portman','Philippines':'Manny Pacquiao','Finland':'Kimi Räikkönen','Hungary':'Harry Houdini','Czech Republic':'Martina Navratilova','Romania':'Nadia Comăneci','Denmark':'Mads Mikkelsen','Norway':'Erling Haaland','Iceland':'Björk','Croatia':'Luka Modrić','Serbia':'Novak Djokovic','Bulgaria':'Grigor Dimitrov','Slovakia':'Peter Sagan','Lithuania':'Arvydas Sabonis','Latvia':'Kristaps Porziņģis','Estonia':'Arvo Pärt','Georgia':'Khvicha Kvaratskhelia','Armenia':'Henrikh Mkhitaryan','Iran':'Hafez (poet)','Pakistan':'Malala Yousafzai','Bangladesh':'Shakib Al Hasan','Malaysia':'Michelle Yeoh','Cambodia':'','Mongolia':'Hakuhō (sumo champion)','Nepal':'Tenzing Norgay','Sri Lanka':'Muttiah Muralitharan','Myanmar':'','Ethiopia':'Haile Gebrselassie','Kenya':'Eliud Kipchoge','South Africa':'Charlize Theron','Saudi Arabia':'','Morocco':'Achraf Hakimi','Lebanon':'Keanu Reeves (born in its capital)','Chile':'Pedro Pascal','Colombia':'Gabriel García Márquez','Peru':'Mario Vargas Llosa','Cuba':'Camila Cabello','Taiwan':'Ang Lee','Wales':'Catherine Zeta-Jones','Albania':'Mother Teresa'};
+const PEOPLE={'Italy':'Maria Montessori','France':'Louis Braille','Germany':'Johann Sebastian Bach','Spain':'Salvador Dalí','Mexico':'Guillermo del Toro','Argentina':'Jorge Luis Borges','Portugal':'José Mourinho','Brazil':'Gisele Bündchen','Netherlands':'Rembrandt','Greece':'Giannis Antetokounmpo','Russia':'Leo Tolstoy','Japan':'Hayao Miyazaki','China':'Yao Ming','South Korea':'Son Heung-min','India':'Priyanka Chopra','Turkey':'Orhan Pamuk','Poland':'Robert Lewandowski','Sweden':'Zlatan Ibrahimović','Egypt':'Mohamed Salah','Thailand':'Lalisa Manobal','Vietnam':'Thích Nhất Hạnh','Indonesia':'Rich Brian','Canada':'Ryan Reynolds','Austria':'Arnold Schwarzenegger','Ukraine':'Mila Kunis','Israel':'Natalie Portman','Philippines':'Manny Pacquiao','Finland':'Kimi Räikkönen','Hungary':'Harry Houdini','Czech Republic':'Martina Navratilova','Romania':'Nadia Comăneci','Denmark':'Mads Mikkelsen','Norway':'Erling Haaland','Iceland':'Björk','Croatia':'Luka Modrić','Serbia':'Novak Djokovic','Bulgaria':'Grigor Dimitrov','Slovakia':'Peter Sagan','Lithuania':'Arvydas Sabonis','Latvia':'Kristaps Porziņģis','Estonia':'Arvo Pärt','Georgia':'Khvicha Kvaratskhelia','Armenia':'Henrikh Mkhitaryan','Iran':'Hafez (poet)','Pakistan':'Malala Yousafzai','Bangladesh':'Shakib Al Hasan','Malaysia':'Michelle Yeoh','Cambodia':'','Mongolia':'Hakuhō (sumo champion)','Nepal':'Tenzing Norgay','Sri Lanka':'Muttiah Muralitharan','Myanmar':'','Ethiopia':'Haile Gebrselassie','Kenya':'Eliud Kipchoge','South Africa':'Charlize Theron','Saudi Arabia':'','Morocco':'Achraf Hakimi','Lebanon':'Keanu Reeves (born there)','Chile':'Pedro Pascal','Colombia':'Gabriel García Márquez','Peru':'Mario Vargas Llosa','Cuba':'Camila Cabello','Taiwan':'Ang Lee','Wales':'Catherine Zeta-Jones','Albania':'Mother Teresa'};
 for(const k in PEOPLE)if(X[k])X[k][1]=PEOPLE[k];
 // Extra answers for clues, so the same country doesn't always give the same clue. One is picked at random each round (along with the main answer above). Separate answers with |
 const ALT={
@@ -831,9 +832,9 @@ const ALT={
 'Bulgaria':{dish:'Shopska salad|Kavarma',landmark:'The Seven Rila Lakes|Plovdiv old town',person:'Christo (the wrapping artist)|Dimitar Berbatov',surname:'Georgiev|Petrov',invention:'An early airbag',brand:'Zagorka beer'},
 'Slovakia':{dish:'Kapustnica (cabbage soup)|Lokše (potato pancakes)',landmark:'The High Tatras|Bojnice Castle',person:'Marek Hamšík|Zdeno Chára',surname:'Baláž|Varga',brand:'Zlatý Bažant beer|Figaro chocolate'},
 'Lithuania':{dish:'Šaltibarščiai (pink soup)|Kibinai (pastries)',landmark:'Trakai Island Castle|The Curonian Spit',person:'Žydrūnas Savickas|Jonas Valančiūnas',surname:'Jankauskas|Stankevičius',brand:'Rūta chocolate'},
-'Latvia':{dish:'Pīrāgi (bacon buns)|Rye bread soup',landmark:'Rundāle Palace|Jūrmala beach',person:'Mikhail Baryshnikov|Jeļena Ostapenko',surname:'Ozoliņš|Liepiņš',brand:'Stenders'},
+'Latvia':{dish:'Pīrāgi (bacon buns)|Rye bread soup',landmark:'Rundāle Palace|Jūrmala beach',person:'Mikhail Baryshnikov (born there)|Jeļena Ostapenko',surname:'Ozoliņš|Liepiņš',brand:'Stenders'},
 'Estonia':{dish:'Kama (grain dessert)|Sprat sandwich',landmark:'Lahemaa National Park|Kadriorg Palace',person:'Ott Tänak|Kerli',surname:'Mägi|Sepp',invention:'Wise money transfers',brand:'Wise'},
-'Georgia':{dish:'Khinkali (dumplings)|Churchkhela',landmark:'The cave town of Uplistsikhe|The Kazbegi mountains',person:'Katie Melua|George Balanchine',surname:'Gelashvili|Lomidze',brand:'Nabeglavi water'},
+'Georgia':{dish:'Khinkali (dumplings)|Churchkhela',landmark:'The cave town of Uplistsikhe|The Kazbegi mountains',person:'Katie Melua|George Balanchine (family from there)',surname:'Gelashvili|Lomidze',brand:'Nabeglavi water'},
 'Armenia':{dish:'Dolma|Lavash bread',landmark:'Geghard Monastery|The Tatev cable car',person:'Aram Khachaturian|Serj Tankian',surname:'Hakobyan|Petrosyan'},
 'Iran':{dish:'Ghormeh sabzi (herb stew)|Tahdig (crispy rice)',landmark:'Naqsh-e Jahan Square|The Pink Mosque',person:'Asghar Farhadi|Rumi',surname:'Ahmadi|Karimi',invention:'Polo (the sport)',brand:'Zamzam cola'},
 'Pakistan':{dish:'Biryani|Haleem',landmark:'K2 mountain|Faisal Mosque',person:'Babar Azam|Nusrat Fateh Ali Khan',surname:'Malik|Siddiqui',brand:'Nurpur'},
@@ -859,8 +860,8 @@ const ALT={
 'Albania':{dish:'Byrek|Fërgesë',landmark:'The Butrint ruins|Ksamil beaches',person:'Dua Lipa (family from there)',surname:'Hoxha|Leka'},
 'Slovenia':{dish:'Kranjska klobasa (sausage)|Štruklji (dumplings)',landmark:'Postojna Cave|Lake Bohinj',person:'Tadej Pogačar|Jan Oblak',surname:'Horvat|Kovačič',brand:'Pipistrel planes'},
 'Kazakhstan':{dish:'Kazy (horse sausage)|Baursak (fried dough)',landmark:'Charyn Canyon|Big Almaty Lake',person:'Dimash Kudaibergen|Elena Rybakina',animal:'Golden eagle',surname:'Abdrakhmanov|Nurlanov',brand:'Rakhat chocolate'},
-'Uzbekistan':{dish:'Samsa|Lagman noodles',landmark:'The old city of Bukhara|The walls of Khiva',person:'Avicenna (born near Bukhara)',surname:'Usmanov|Yusupov'},
-'Azerbaijan':{dish:'Dushbara (dumplings)|Qutab (stuffed flatbread)',landmark:'Gobustan rock art|The mud volcanoes',person:'Lotfi Zadeh (scientist)',surname:'Aliyev|Huseynov',brand:'Badamli water'},
+'Uzbekistan':{dish:'Samsa|Lagman noodles',landmark:'The old city of Bukhara|The walls of Khiva',person:'Avicenna',surname:'Usmanov|Yusupov'},
+'Azerbaijan':{dish:'Dushbara (dumplings)|Qutab (stuffed flatbread)',landmark:'Gobustan rock art|The mud volcanoes',person:'Lotfi Zadeh (born there)',surname:'Aliyev|Huseynov',brand:'Badamli water'},
 'Bosnia and Herzegovina':{dish:'Burek|Begova čorba (soup)',landmark:'Baščaršija bazaar|Kravica waterfall',person:'Emir Kusturica|Miralem Pjanić',surname:'Delić|Begić'},
 'North Macedonia':{dish:'Pastrmajlija (meat pie)|Ajvar (pepper relish)',landmark:'Matka Canyon|The Church of St John at Kaneo',person:'Eljif Elmas',surname:'Nikolovski|Trajkovski'},
 'Malta':{dish:'Rabbit stew|Ftira bread',landmark:'Mdina (the silent city)|The Blue Lagoon of Comino',person:'Joseph Calleja (tenor)',surname:'Vella|Borg',brand:'Cisk beer'},
@@ -868,7 +869,7 @@ const ALT={
 'Laos':{dish:'Sticky rice|Khao piak sen (noodle soup)',landmark:'Kuang Si Falls|The temples of Luang Prabang'},
 'Somalia':{dish:'Bariis iskukaris (spiced rice)|Sambusa',landmark:'Lido Beach',person:'Mo Farah',surname:'Farah|Abdi'},
 'Tanzania':{dish:'Zanzibar pizza|Chipsi mayai (chip omelette)',landmark:'The Serengeti|Stone Town on Zanzibar',person:'Mbwana Samatta',surname:'Juma|Mwakyusa',brand:'Azam'},
-'Algeria':{dish:'Chakhchoukha|Mhajeb (stuffed flatbread)',landmark:'The Roman ruins of Timgad|Tassili rock art',person:'Albert Camus (born there)|Khaled (raï singer)',surname:'Benali|Bouzid',brand:'Hamoud Boualem soda'},
+'Algeria':{dish:'Chakhchoukha|Mhajeb (stuffed flatbread)',landmark:'The Roman ruins of Timgad|Tassili rock art',person:'Albert Camus|Khaled (raï singer)',surname:'Benali|Bouzid',brand:'Hamoud Boualem soda'},
 'Tunisia':{dish:'Lablabi (chickpea soup)|Harissa',landmark:'Sidi Bou Said (the blue village)|Star Wars sets in the desert',person:'Hend Sabry',surname:'Jebali|Gharbi',brand:'Celtia beer'},
 'Iraq':{dish:'Kubba|Dolma',landmark:'The ruins of Babylon|The Citadel of Erbil',person:'Kadim Al Sahir',surname:'Al-Tamimi|Hassan',invention:'Cuneiform writing'},
 'Jordan':{dish:'Maqluba (upside-down rice)|Knafeh',landmark:'Wadi Rum desert|The Dead Sea',surname:'Khalil|Al-Masri'},
@@ -876,7 +877,7 @@ const ALT={
 'Uruguay':{dish:'Asado|Dulce de leche',landmark:'Colonia del Sacramento|Casapueblo',person:'Federico Valverde|Edinson Cavani',surname:'Silva|Sosa'},
 'Switzerland':{dish:'Raclette|Rösti',landmark:'Lake Geneva|Chapel Bridge in Lucerne',person:'Le Corbusier|Ursula Andress',surname:'Keller|Brunner',invention:'The potato peeler|Cellophane',brand:'Ricola|Rivella'},
 'Belgium':{dish:'Waffles|Stoofvlees (beef stew)',landmark:'The canals of Bruges|The Manneken Pis statue',person:'Kevin De Bruyne|Hergé (creator of Tintin)',surname:'Janssens|Maes',invention:'Bakelite plastic',brand:'Duvel'},
-'Samoa':{dish:'Palusami (taro leaves in coconut)|Panipopo (coconut buns)',landmark:'Papaseea sliding rocks',person:'Roman Reigns (wrestler)',surname:'Faleolo|Leota'},
+'Samoa':{dish:'Palusami (taro leaves in coconut)|Panipopo (coconut buns)',landmark:'Papaseea sliding rocks',person:'Roman Reigns (family from there)',surname:'Faleolo|Leota'},
 'Australia':{dish:'Vegemite toast|Pavlova',landmark:'Uluru|The Great Barrier Reef',person:'Hugh Jackman|Kylie Minogue',animal:'Emu',surname:'Smith|Taylor',invention:'The black box flight recorder|The bionic ear',brand:'Arnott’s|Billabong'},
 'England':{dish:'Sunday roast|Full breakfast',landmark:'Stonehenge|Tower Bridge',person:'Adele|David Beckham',animal:'Robin',surname:'Brown|Walker',invention:'The steam engine|The jet engine',brand:'Burberry|Rolls-Royce'},
 'United States':{dish:'Hot dog|Apple pie',landmark:'The Grand Canyon|Mount Rushmore',person:'Beyoncé|Michael Jordan',animal:'Bison',surname:'Williams|Miller',invention:'The airplane|The internet',brand:'Levi’s|Hershey’s'},
@@ -901,7 +902,7 @@ const ALT={
 'Qatar':{dish:'Machboos|Luqaimat',landmark:'The Pearl island|Souq Waqif market',person:'Akram Afif',surname:'Al-Marri|Al-Sulaiti',brand:'Ooredoo'},
 'Syria':{dish:'Kibbeh|Shawarma',landmark:'The Umayyad Mosque|The ruins of Palmyra',person:'Omar Souleyman',surname:'Al-Ahmad|Haddad'},
 'Yemen':{dish:'Mandi|Fahsa (meat stew)',landmark:'Socotra island|Dar al-Hajar rock palace',surname:'Al-Ahmar|Al-Sanani'},
-'Monaco':{dish:'Socca|Stocafi (stockfish stew)',landmark:'The Prince’s Palace|The F1 street circuit',person:'Princess Grace (Grace Kelly)',surname:'Pastor|Médecin'},
+'Monaco':{dish:'Socca|Stocafi (stockfish stew)',landmark:'The Prince’s Palace|The F1 street circuit',person:'Grace Kelly (became princess there)',surname:'Pastor|Médecin'},
 'Luxembourg':{dish:'Gromperekichelcher (potato fritters)|Bouneschlupp (bean soup)',landmark:'Vianden Castle|The Mullerthal trails',person:'Andy Schleck (cyclist)',surname:'Muller|Weber',brand:'ArcelorMittal'},
 'Senegal':{dish:'Yassa chicken|Mafé (peanut stew)',landmark:'Gorée Island|Lake Retba (the pink lake)',person:'Youssou N’Dour|Kalidou Koulibaly',surname:'Ndiaye|Fall'},
 'Ivory Coast':{dish:'Kedjenou (chicken stew)|Alloco (fried plantains)',landmark:'Taï National Park|Grand-Bassam old town',person:'Yaya Touré|Sébastien Haller',surname:'Kouassi|Ouattara'},
@@ -917,8 +918,8 @@ const ALT={
 'Angola':{dish:'Calulu (fish stew)|Funge (cassava porridge)',landmark:'The Tundavala Gap|Kissama National Park',person:'Yola Semedo (singer)',surname:'Domingos|Neto',brand:'Nocal beer'},
 'Mozambique':{dish:'Piri-piri prawns|Xima (maize porridge)',landmark:'Tofo Beach|Gorongosa National Park',person:'Maria Mutola (runner)',surname:'Mabunda|Nhantumbo',brand:'Laurentina beer'},
 'Cape Verde':{dish:'Spicy fish pastries|Buzio (conch stew)',landmark:'The salt flats of Sal island|Tarrafal beach',person:'Mayra Andrade (singer)',surname:'Fernandes|Lopes',brand:'Strela beer'},
-'Suriname':{dish:'Roti|Moksi alesi (mixed rice)',landmark:'Galibi turtle beaches|The wooden cathedral',person:'Edgar Davids (born there)',surname:'Sedney|Jie'},
-'Belarus':{dish:'Machanka (pork stew)|Kalduny (dumplings)',landmark:'Nesvizh Castle|Białowieża Forest',person:'Marc Chagall (born there)|Aryna Sabalenka',surname:'Novik|Kozlov',brand:'Alivaria beer'},
+'Suriname':{dish:'Roti|Moksi alesi (mixed rice)',landmark:'Galibi turtle beaches|The wooden cathedral',person:'Edgar Davids',surname:'Sedney|Jie'},
+'Belarus':{dish:'Machanka (pork stew)|Kalduny (dumplings)',landmark:'Nesvizh Castle|Białowieża Forest',person:'Marc Chagall|Aryna Sabalenka',surname:'Novik|Kozlov',brand:'Alivaria beer'},
 'Montenegro':{dish:'Kačamak (cornmeal and cheese)|Black risotto',landmark:'Sveti Stefan island|Ostrog Monastery',person:'Stevan Jovetić|Predrag Mijatović',surname:'Radović|Popović',brand:'Plantaže wine'},
 'Cyprus':{dish:'Kleftiko (slow-roasted lamb)|Souvlaki',landmark:'The Kourion ruins|The Troodos mountains',person:'Anna Vissi (singer)',surname:'Christodoulou|Constantinou',brand:'Commandaria wine'},
 'Moldova':{dish:'Plăcinte (stuffed pies)|Zeamă (chicken soup)',landmark:'Orheiul Vechi cave monastery|Soroca fortress',person:'Maria Bieșu (opera singer)',surname:'Ceban|Ciobanu',brand:'Purcari wine'},
@@ -1074,6 +1075,8 @@ const ISO={"Italy": "it", "France": "fr", "Germany": "de", "Spain": "es", "Mexic
 // Clue icons from Tabler Icons (MIT licence, tabler.io)
 const CICON_P={"reveal": "<path d=\"M8 9h8\"/><path d=\"M8 13h6\"/><path d=\"M9 18h-3a3 3 0 0 1 -3 -3v-8a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v8a3 3 0 0 1 -3 3h-3l-3 3l-3 -3\"/>", "dish": "<path d=\"M19 3v12h-5c-.023 -3.681 .184 -7.406 5 -12m0 12v6h-1v-3m-10 -14v17m-3 -17v3a3 3 0 1 0 6 0v-3\"/>", "money": "<path d=\"M9 14c0 1.657 2.686 3 6 3s6 -1.343 6 -3s-2.686 -3 -6 -3s-6 1.343 -6 3\"/><path d=\"M9 14v4c0 1.656 2.686 3 6 3s6 -1.344 6 -3v-4\"/><path d=\"M3 6c0 1.072 1.144 2.062 3 2.598s4.144 .536 6 0c1.856 -.536 3 -1.526 3 -2.598c0 -1.072 -1.144 -2.062 -3 -2.598s-4.144 -.536 -6 0c-1.856 .536 -3 1.526 -3 2.598\"/><path d=\"M3 6v10c0 .888 .772 1.45 2 2\"/><path d=\"M3 11c0 .888 .772 1.45 2 2\"/>", "capital": "<path d=\"M3 21l18 0\"/><path d=\"M5 21v-14l8 -4v18\"/><path d=\"M19 21v-10l-6 -4\"/><path d=\"M9 9l0 .01\"/><path d=\"M9 12l0 .01\"/><path d=\"M9 15l0 .01\"/><path d=\"M9 18l0 .01\"/>", "landmark": "<path d=\"M8 18l2 -13l2 -2l2 2l2 13\"/><path d=\"M5 21v-3h14v3\"/><path d=\"M3 21l18 0\"/>", "count": "<path d=\"M8 13v-7.5a1.5 1.5 0 0 1 3 0v6.5\"/><path d=\"M11 5.5v-2a1.5 1.5 0 1 1 3 0v8.5\"/><path d=\"M14 5.5a1.5 1.5 0 0 1 3 0v6.5\"/><path d=\"M17 7.5a1.5 1.5 0 0 1 3 0v8.5a6 6 0 0 1 -6 6h-2h.208a6 6 0 0 1 -5.012 -2.7a69.74 69.74 0 0 1 -.196 -.3c-.312 -.479 -1.407 -2.388 -3.286 -5.728a1.5 1.5 0 0 1 .536 -2.022a1.867 1.867 0 0 1 2.28 .28l1.47 1.47\"/>", "thanks": "<path d=\"M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.572\"/><path d=\"M12 6l-3.293 3.293a1 1 0 0 0 0 1.414l.543 .543c.69 .69 1.81 .69 2.5 0l1 -1a3.182 3.182 0 0 1 4.5 0l2.25 2.25\"/><path d=\"M12.5 15.5l2 2\"/><path d=\"M15 13l2 2\"/>", "hello": "<path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0\"/><path d=\"M9 10l.01 0\"/><path d=\"M15 10l.01 0\"/><path d=\"M9.5 15a3.5 3.5 0 0 0 5 0\"/>", "oneflag": "<path d=\"M5 5a5 5 0 0 1 7 0a5 5 0 0 0 7 0v9a5 5 0 0 1 -7 0a5 5 0 0 0 -7 0v-9\"/><path d=\"M5 21v-7\"/>", "person": "<path d=\"M12 17.75l-6.172 3.245l1.179 -6.873l-5 -4.867l6.9 -1l3.086 -6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873l-6.158 -3.245\"/>", "animal": "<path d=\"M14.7 13.5c-1.1 -2 -1.441 -2.5 -2.7 -2.5c-1.259 0 -1.736 .755 -2.836 2.747c-.942 1.703 -2.846 1.845 -3.321 3.291c-.097 .265 -.145 .677 -.143 .962c0 1.176 .787 2 1.8 2c1.259 0 3 -1 4.5 -1s3.241 1 4.5 1c1.013 0 1.8 -.823 1.8 -2c0 -.285 -.049 -.697 -.146 -.962c-.475 -1.451 -2.512 -1.835 -3.454 -3.538\"/><path d=\"M20.188 8.082a1.039 1.039 0 0 0 -.406 -.082h-.015c-.735 .012 -1.56 .75 -1.993 1.866c-.519 1.335 -.28 2.7 .538 3.052c.129 .055 .267 .082 .406 .082c.739 0 1.575 -.742 2.011 -1.866c.516 -1.335 .273 -2.7 -.54 -3.052l-.001 0\"/><path d=\"M9.474 9c.055 0 .109 0 .163 -.011c.944 -.128 1.533 -1.346 1.32 -2.722c-.203 -1.297 -1.047 -2.267 -1.932 -2.267c-.055 0 -.109 0 -.163 .011c-.944 .128 -1.533 1.346 -1.32 2.722c.204 1.293 1.048 2.267 1.933 2.267\"/><path d=\"M16.456 6.733c.214 -1.376 -.375 -2.594 -1.32 -2.722a1.164 1.164 0 0 0 -.162 -.011c-.885 0 -1.728 .97 -1.93 2.267c-.214 1.376 .375 2.594 1.32 2.722c.054 .007 .108 .011 .162 .011c.885 0 1.73 -.974 1.93 -2.267\"/><path d=\"M5.69 12.918c.816 -.352 1.054 -1.719 .536 -3.052c-.436 -1.124 -1.271 -1.866 -2.009 -1.866c-.14 0 -.277 .027 -.407 .082c-.816 .352 -1.054 1.719 -.536 3.052c.436 1.124 1.271 1.866 2.009 1.866c.14 0 .277 -.027 .407 -.082\"/>", "sport": "<path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0\"/><path d=\"M12 7l4.76 3.45l-1.76 5.55h-6l-1.76 -5.55l4.76 -3.45\"/><path d=\"M12 7v-4m3 13l2.5 3m-.74 -8.55l3.74 -1.45m-11.44 7.05l-2.56 2.95m.74 -8.55l-3.74 -1.45\"/>", "continent": "<path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0\"/><path d=\"M3.6 9h16.8\"/><path d=\"M3.6 15h16.8\"/><path d=\"M11.5 3a17 17 0 0 0 0 18\"/><path d=\"M12.5 3a17 17 0 0 1 0 18\"/>", "surname": "<path d=\"M3 7a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v10a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3l0 -10\"/><path d=\"M7 10a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\"/><path d=\"M15 8l2 0\"/><path d=\"M15 12l2 0\"/><path d=\"M7 16l10 0\"/>", "invention": "<path d=\"M3 12h1m8 -9v1m8 8h1m-15.4 -6.4l.7 .7m12.1 -.7l-.7 .7\"/><path d=\"M9 16a5 5 0 1 1 6 0a3.5 3.5 0 0 0 -1 3a2 2 0 0 1 -4 0a3.5 3.5 0 0 0 -1 -3\"/><path d=\"M9.7 17l4.6 0\"/>", "brand": "<path d=\"M6.331 8h11.339a2 2 0 0 1 1.977 2.304l-1.255 8.152a3 3 0 0 1 -2.966 2.544h-6.852a3 3 0 0 1 -2.965 -2.544l-1.255 -8.152a2 2 0 0 1 1.977 -2.304\"/><path d=\"M9 11v-5a3 3 0 0 1 6 0v5\"/>"};
 const cicon=k=>`<svg class="cic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${CICON_P[k]||''}</svg>`;
+const PNOTE=/\s*\((born there|family from there|became princess there)\)\s*$/;
+const valHtml=v=>{v=String(v??'');const m=v.match(PNOTE);return m?`${esc(v.slice(0,m.index))}<small class="pnote">${m[1]}</small>`:esc(v)};
 const flagImg=c=>ISO[c]?`<img class="flag" src="flags/${ISO[c]}.svg" alt="Flag of ${esc(c)}">`:'';
 const _pf=new Set();const preFlag=c=>{if(ISO[c]&&!_pf.has(c)){_pf.add(c);const i=new Image();i.src=`flags/${ISO[c]}.svg`}};
 const flagStamp=(c,ok)=>`<div class="flagwrap">${flagImg(c)}${ok==null?'':`<span class="bigstamp ${ok?'ok':'bad'}">${ok?'Arrived':'Lost'}</span>`}</div>`;
@@ -1084,14 +1087,14 @@ function clueFull(g){const c=C[g.ci],k=g.card;if(!k||!CARDS[k])return null;
  let v=String(cv[k]||base[k]||'');
  if(k==='capital'){const a=Array.from(v);return {h:`<mark>${esc(a[0]||'')}</mark>${esc(a.slice(1).join(''))}`}}
  if(k==='oneflag')v=v.charAt(0).toUpperCase()+v.slice(1);
- return {h:esc(v)}}
+ return {h:valHtml(v)}}
 const hintBack=g=>{const f=clueFull(g);return f?`<div class="hintback"><b>${cicon(g.card)}</b><span><small>Your clue · ${esc(CARDS[g.card][0])}</small><strong>${f.h}</strong>${f.rom?`<em>${esc(f.rom)}</em>`:''}</span></div>`:''};
 const tagCard=(k,attrs,desc,extra='')=>`<button class="cv" ${attrs}><span><b>${CARDS[k][0]}</b><small>${desc}</small>${extra}</span><span class="stub">${cicon(k)}</span></button>`;
 const visitorText=g=>`<div class="clue bubble"><p class="k">The Visitor Says</p><p class="v">${esc(g.tx)}</p></div>`;
 const pickOne=a=>a[rnd(a.length)];
 const alts=(base,extra)=>[base,...String(extra||'').split('|')].map(x=>String(x||'').trim()).filter(Boolean);
 function cluePools(c){const x=X[c[0]]||[],z=Z[c[0]]||[],a=ALT[c[0]]||{};
- return{dish:alts(c[3],a.dish),money:alts(c[4]),capital:alts(c[5]),landmark:alts(c[6],a.landmark),oneflag:flagColours(x[0]),person:alts(x[1],a.person).map(n=>n.replace(/\s*\([^)]*\)\s*$/,'')).filter(Boolean),animal:alts(x[2],a.animal),sport:alts(x[3]),continent:alts(z[0]),surname:alts(z[1],a.surname),invention:alts(z[2],a.invention),brand:alts(z[3],a.brand)}}
+ return{dish:alts(c[3],a.dish),money:alts(c[4]),capital:alts(c[5]),landmark:alts(c[6],a.landmark),oneflag:flagColours(x[0]),person:alts(x[1],a.person).map(n=>PNOTE.test(n)?n:n.replace(/\s*\([^)]*\)\s*$/,'')).filter(Boolean),animal:alts(x[2],a.animal),sport:alts(x[3]),continent:alts(z[0]),surname:alts(z[1],a.surname),invention:alts(z[2],a.invention),brand:alts(z[3],a.brand)}}
 // Everything a round needs: the country, what the visitor says, one answer per clue, and 3 clue cards.
 // Most rounds of one language allowed in a single game.
 const LANG_CAP={ar:2,es:2,fr:2};
@@ -1253,7 +1256,7 @@ function clue(g){const c=C[g.ci],k=g.card;let body;
  if(k==='reveal')body=`<p class="v">${esc(g.tx)}</p>`;
  else if((k==='count'||k==='thanks'||k==='hello')&&(g.read||g.both)){const tx=k==='count'?g.cnt:k==='hello'?C[g.ci][10]:g.thx,rom=ROMAN[tx];body=`<p class="v">${esc(tx)}</p>${rom?`<p class="rom">${esc(rom)}</p>`:''}${g.both?`<button class="btn" data-a="sayclue">${ICON.play}${speaking?'Playing\u2026':'Play Clue'}</button>`:''}`}
  else if(k==='count'||k==='thanks'||k==='hello')body=canPlay(g)?`<button class="btn" data-a="sayclue">${ICON.play}${speaking?'Playing…':'Play Clue'}</button>`:`<p class="v" style="font-size:20px">Listen to ${esc(g.hn)}’s phone</p>`;
- else{const x=X[c[0]]||[],z=Z[c[0]]||[];const cap1=v=>{v=String(v||'');return v.charAt(0).toUpperCase()+v.slice(1)};const cv=g.cv||{},base={dish:c[3],money:c[4],capital:c[5],landmark:c[6],oneflag:g.fc,person:x[1],animal:x[2],sport:x[3],continent:z[0],surname:z[1],invention:z[2],brand:z[3]};let val=cv[k]||base[k];if(k==='capital')val=Array.from(String(val))[0]+'…';if(k==='oneflag')val=cap1(val);body=`<p class="v">${esc(val)}</p>`}
+ else{const x=X[c[0]]||[],z=Z[c[0]]||[];const cap1=v=>{v=String(v||'');return v.charAt(0).toUpperCase()+v.slice(1)};const cv=g.cv||{},base={dish:c[3],money:c[4],capital:c[5],landmark:c[6],oneflag:g.fc,person:x[1],animal:x[2],sport:x[3],continent:z[0],surname:z[1],invention:z[2],brand:z[3]};let val=cv[k]||base[k];if(k==='capital')val=Array.from(String(val))[0]+'…';if(k==='oneflag')val=cap1(val);body=`<p class="v">${valHtml(val)}</p>`}
  return `<div class="clue slip"><div class="sliptop"><span>Customs declaration</span><b>${cicon(k)}</b></div><p class="k">${CARDS[k][0]}</p>${body}</div>`}
 function sugHtml(){const n=norm(q.trim());if(!n)return'';
  const hits=ALL.filter(x=>{const a=norm(x);return a.startsWith(n)||a.split(/[\s-]+/).some(w=>w.startsWith(n))}).slice(0,6);
