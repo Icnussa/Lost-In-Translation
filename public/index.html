@@ -250,6 +250,40 @@ details.how ol{margin:0 0 14px;padding-left:20px;display:grid;gap:6px;font-size:
 .lines button{text-align:left;padding:10px 12px;min-height:46px;border-radius:12px;background:var(--soft);border:2px solid var(--line);font-weight:700;font-size:15px}
 .lines button[aria-pressed=true]{border-color:#FFE556b3;color:var(--y)}
 .said small{display:block;color:var(--mute);font-size:14px;margin-top:4px}
+/* in-game: departure board, arrivals gate, luggage tags, customs slips */
+.flight{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;padding:10px 12px 12px;border-radius:16px;background:#0b0b0d;border:2px solid #2a2a30;box-shadow:inset 0 0 0 1px #ffffff08}
+.flight small{display:block;font-size:11px;font-weight:800;color:#8d8d95;margin-bottom:5px}
+.flight em{font-style:normal;font-family:"Archivo Black";color:#6d6d75;margin:0 5px;font-size:18px}
+.flight .sc{text-align:right}.flight .sc .tiles i{color:var(--y)}
+.fl-ic{color:var(--y);width:30px;height:30px;transform:rotate(45deg);margin-bottom:4px}.fl-ic svg{width:100%;height:100%}
+.tiles{display:inline-flex;gap:3px;vertical-align:bottom}
+.tiles i{font-style:normal;position:relative;display:grid;place-items:center;width:27px;height:38px;border-radius:5px;background:linear-gradient(#2d2d33 0 50%,#232328 50%);font-family:"Archivo Black";font-size:21px;color:#f4f1e8;box-shadow:0 2px 0 #000,inset 0 1px 0 #ffffff14}
+.tiles i::after{content:"";position:absolute;left:0;right:0;top:50%;height:1.5px;background:#0009}
+.listen{padding:0 16px 18px;overflow:hidden;background:radial-gradient(circle at 50% 55%,#2a2a31,#1b1b1f 70%)}
+.gate{justify-self:stretch;display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 -16px 6px;padding:9px 14px;background:#0b0b0d;border-bottom:2px dashed #2a2a30;font-size:12px;font-weight:800;color:#8d8d95}
+.gate span:first-child{display:flex;align-items:center;gap:6px;color:var(--y)}
+.gate svg{width:15px;height:15px}
+.gate .live{color:#ff6a70}
+.playbig{position:relative}
+.playbig.on::before,.playbig.on::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:3px solid #FFE55699;animation:wave 1.5s ease-out infinite;pointer-events:none}
+.playbig.on::after{animation-delay:.75s}
+@keyframes wave{from{transform:scale(.95);opacity:1}to{transform:scale(1.55);opacity:0}}
+.cv{grid-template-columns:52px minmax(0,1fr) auto;position:relative;padding-left:26px;background:linear-gradient(90deg,#26262b,#1f1f23)}
+.cv::before{content:"";position:absolute;left:9px;top:50%;width:9px;height:9px;margin-top:-5px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 2px #3a3a42}
+.cv .code{font-style:normal;display:grid;place-items:center;height:46px;border-radius:9px;background:#0b0b0d;border:1.5px dashed #3a3a42;color:var(--y);font-family:"Archivo Black";font-size:14px;letter-spacing:.5px}
+.cv[aria-pressed=true] .code{background:var(--y);color:var(--char);border-color:#000}
+.clue.slip{text-align:left;gap:4px;background:repeating-linear-gradient(0deg,#1f1f23 0 27px,#232328 27px 28px);border-color:#FFE55666}
+.sliptop{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:800;color:#8d8d95;border-bottom:2px dashed #3a3a42;padding-bottom:8px;margin-bottom:4px}
+.sliptop b{font-family:"Archivo Black";font-weight:400;color:var(--char);background:var(--y);padding:2px 7px;border-radius:5px;font-size:12px}
+.clue.slip .v,.clue.slip .rom{text-align:left}
+.clue.bubble{position:relative;border-radius:22px;margin-bottom:10px}
+.clue.bubble::after{content:"";position:absolute;left:34px;bottom:-12px;width:22px;height:22px;background:var(--panel);border-right:2.5px solid #FFE55680;border-bottom:2.5px solid #FFE55680;transform:rotate(45deg)}
+.srch input{padding-left:46px;background:#0b0b0d url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23FFE556'%3E%3Cpath d='M21 15.5v-2l-8-5V3.8a1.5 1.5 0 0 0-3 0v4.7l-8 5v2l8-2.5v5.2L7.5 19.7V21l4-1 4 1v-1.3L13 18.2V13z'/%3E%3C/svg%3E") no-repeat 14px 50%/20px;border-color:#3a3a42;font-weight:700}
+#sug button{background:linear-gradient(#19191d 0 50%,#151518 50%);border-color:#2a2a30;display:flex;justify-content:space-between;align-items:center}
+#sug button::after{content:"Board \2192";font-size:12px;font-weight:800;color:#8d8d95}
+.ans .t{position:relative}
+.bigstamp{position:absolute;right:12px;top:12px;padding:6px 10px;border:3px solid currentColor;border-radius:8px;box-shadow:inset 0 0 0 2px #1f1f23,inset 0 0 0 4px currentColor;font-family:"Archivo Black";font-size:13px;text-transform:uppercase;transform:rotate(12deg);opacity:.9}
+.bigstamp.ok{color:#3ecf7a}.bigstamp.bad{color:#ff4d55}
 /* one phone */
 .turn{text-align:center;display:grid;gap:2px;padding:12px;border-radius:16px;background:var(--soft)}
 .turn small{color:var(--mute);font-weight:700;font-size:13px}.turn b{font-family:"Archivo Black";font-weight:400;font-size:24px}
@@ -991,6 +1025,13 @@ const SHARED=(()=>{const m={};for(const c of C)(m[langOf(c)]=m[langOf(c)]||new S
 const countriesAvail=()=>new Set(C.filter(c=>inLevel(c)&&(S.english==='1'||!c[2].startsWith('en-'))).map(c=>c[0])).size;
 const maxRounds=hi=>Math.min(hi,countriesAvail());
 function clampRounds(){S.srounds=Math.max(3,Math.min(S.srounds,maxRounds(30)));S.rounds=Math.max(1,Math.min(S.rounds,maxRounds(20)))}
+// Three-letter "airport codes" printed on the clue luggage tags.
+const CODES={reveal:'TXT',dish:'DSH',money:'CUR',capital:'CAP',landmark:'LMK',count:'123',thanks:'THX',hello:'HLO',oneflag:'FLG',person:'PPL',animal:'ANM',sport:'SPT',continent:'CNT',surname:'SRN',invention:'INV',brand:'BRD'};
+const tiles=t=>`<span class="tiles">${[...String(t)].map(ch=>`<i>${esc(ch)}</i>`).join('')}</span>`;
+const pad2=n=>String(n).padStart(2,'0');
+const flight=(round,total,score)=>`<div class="flight"><div><small>Round</small>${tiles(pad2(round))}${total?`<em>/</em>${tiles(pad2(total))}`:''}</div>${score==null?`<div class="fl-ic">${ICON.plane}</div>`:`<div class="sc"><small>Score</small>${tiles(pad2(score))}</div>`}</div>`;
+const tagCard=(k,attrs,desc,extra='')=>`<button class="cv" ${attrs}><i class="code">${CODES[k]||'???'}</i><span><b>${CARDS[k][0]}</b><small>${desc}</small></span>${extra}</button>`;
+const visitorText=g=>`<div class="clue bubble"><p class="k">The Visitor Says</p><p class="v">${esc(g.tx)}</p></div>`;
 const pickOne=a=>a[rnd(a.length)];
 const alts=(base,extra)=>[base,...String(extra||'').split('|')].map(x=>String(x||'').trim()).filter(Boolean);
 function cluePools(c){const x=X[c[0]]||[],z=Z[c[0]]||[],a=ALT[c[0]]||{};
@@ -1138,16 +1179,17 @@ function mine(g){if(local||!g.pl.some(p=>p.p===pid))return'';const isI=g.imp.inc
 function timerHtml(g){return g.end?`<span class="tmr" id="tmr">${fmt(g.end-Date.now())}</span>`:''}
 const fmt=ms=>{if(ms<=0)return'Time’s Up!';const s=Math.ceil(ms/1000);return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`};
 function listen(g){
- return canPlay(g)?`<div class="listen"><button class="playbig ${speaking?'on':''}" data-a="say" aria-label="Play the visitor">${ICON.play}</button><b>${speaking?'The Visitor Is Speaking…':'Play the Visitor'}</b><span class="note">${host&&!local&&!(g.st&&g.st.allplay)?'Only your phone plays it. Tap as many times as you like':'Tap as many times as you like'}</span>${timerHtml(g)}</div>`
- :`<div class="listen"><span class="spk">${ICON.spk}</span><b>Listen to ${esc(g.hn)}’s phone</b><span class="note">Ask them to play it again whenever you like</span>${timerHtml(g)}</div>`}
+ const gate=`<div class="gate"><span>${ICON.plane}Arrivals · Gate ${pad2(g.round||1)}</span><span class="${speaking?'live':''}">${speaking?'Speaking':'Now landing'}</span></div>`;
+ return canPlay(g)?`<div class="listen">${gate}<button class="playbig ${speaking?'on':''}" data-a="say" aria-label="Play the visitor">${ICON.play}</button><b>${speaking?'The Visitor Is Speaking…':'Play the Visitor'}</b><span class="note">${host&&!local&&!(g.st&&g.st.allplay)?'Only your phone plays it. Tap as many times as you like':'Tap as many times as you like'}</span>${timerHtml(g)}</div>`
+ :`<div class="listen">${gate}<span class="spk">${ICON.spk}</span><b>Listen to ${esc(g.hn)}’s phone</b><span class="note">Ask them to play it again whenever you like</span>${timerHtml(g)}</div>`}
 function voters(g,ids){return `<span class="vd">${ids.map(id=>`<i style="background:${colOf(g,id)}" title="${esc(nameOf(g,id))}"></i>`).join('')}</span>`}
 function play(g){
  const id=who(g),m=conn(),act=g.pl.filter(p=>m[p.p]),my=vOf(m[id],g);const by={};
  act.forEach(p=>{const v=vOf(m[p.p],g);if(v.card)(by[v.card]=by[v.card]||[]).push(p.p)});
  const allIn=act.every(p=>vOf(m[p.p],g).card);const counts=g.opts.map(k=>(by[k]||[]).length),mx=Math.max(...counts),tie=allIn&&counts.filter(x=>x===mx).length>1;
  const can=local?!!id:g.pl.some(p=>p.p===pid);
- return top()+`<div class="stack">${listen(g)}${mine(g)}<h2>Pick a <span class="y">Clue</span></h2>${turnBox(g,id,'Tap the clue you want')}
- <div class="cards3">${g.opts.map(k=>`<button class="cv" data-a="card" data-k="${k}" aria-pressed="${my.card===k}" ${can?'':'disabled'}><span><b>${CARDS[k][0]}</b><small>${CARDS[k][1]}</small></span>${voters(g,by[k]||[])}</button>`).join('')}</div>
+ return top()+`<div class="stack">${flight(g.round,g.st&&g.st.mode==='rounds'?g.st.rounds:0)}${listen(g)}${mine(g)}<h2>Pick a <span class="y">Clue</span></h2>${turnBox(g,id,'Tap the clue you want')}
+ <div class="cards3">${g.opts.map(k=>`${tagCard(k,`data-a="card" data-k="${k}" aria-pressed="${my.card===k}" ${can?'':'disabled'}`,CARDS[k][1],voters(g,by[k]||[]))}`).join('')}</div>
  <p class="${tie?'err':'note'}" style="text-align:center">${tie?(local?'It’s a tie. Talk it over, then vote again.':'It’s a tie. Someone needs to change their vote.'):allIn?'':`${act.filter(p=>!vOf(m[p.p],g).card).length} still to vote`}</p>
  ${tie&&local?'<button class="btn alt" data-a="revote" data-k="card">Vote Again</button>':''}</div>`;
 }
@@ -1156,17 +1198,17 @@ function clue(g){const c=C[g.ci],k=g.card;let body;
  else if((k==='count'||k==='thanks'||k==='hello')&&(g.read||g.both)){const tx=k==='count'?g.cnt:k==='hello'?C[g.ci][10]:g.thx,rom=ROMAN[tx];body=`<p class="v">${esc(tx)}</p>${rom?`<p class="rom">${esc(rom)}</p>`:''}${g.both?`<button class="btn" data-a="sayclue">${ICON.play}${speaking?'Playing\u2026':'Play Clue'}</button>`:''}`}
  else if(k==='count'||k==='thanks'||k==='hello')body=canPlay(g)?`<button class="btn" data-a="sayclue">${ICON.play}${speaking?'Playing…':'Play Clue'}</button>`:`<p class="v" style="font-size:20px">Listen to ${esc(g.hn)}’s phone</p>`;
  else{const x=X[c[0]]||[],z=Z[c[0]]||[];const cap1=v=>{v=String(v||'');return v.charAt(0).toUpperCase()+v.slice(1)};const cv=g.cv||{},base={dish:c[3],money:c[4],capital:c[5],landmark:c[6],oneflag:g.fc,person:x[1],animal:x[2],sport:x[3],continent:z[0],surname:z[1],invention:z[2],brand:z[3]};let val=cv[k]||base[k];if(k==='capital')val=Array.from(String(val))[0]+'…';if(k==='oneflag')val=cap1(val);body=`<p class="v">${esc(val)}</p>`}
- return `<div class="clue"><p class="k">Clue: ${CARDS[k][0]}</p>${body}</div>`}
+ return `<div class="clue slip"><div class="sliptop"><span>Customs declaration</span><b>${CODES[k]||''}</b></div><p class="k">${CARDS[k][0]}</p>${body}</div>`}
 function sugHtml(){const n=norm(q.trim());if(!n)return'';
  const hits=ALL.filter(x=>{const a=norm(x);return a.startsWith(n)||a.split(/[\s-]+/).some(w=>w.startsWith(n))}).slice(0,6);
  if(!hits.length)return`<p class="note">No country matches “${esc(q)}”</p>`;
- return hits.map(x=>{const a=norm(x),i=a.indexOf(n);return `<button data-a="vote" data-c="${esc(x)}">${i>=0?esc(x.slice(0,i))+'<mark>'+esc(x.slice(i,i+n.length))+'</mark>'+esc(x.slice(i+n.length)):esc(x)}</button>`}).join('')}
+ return hits.map(x=>{const a=norm(x),i=a.indexOf(n);return `<button data-a="vote" data-c="${esc(x)}"><span>${i>=0?esc(x.slice(0,i))+'<mark>'+esc(x.slice(i,i+n.length))+'</mark>'+esc(x.slice(i+n.length)):esc(x)}</span></button>`}).join('')}
 function guess(g){
  const id=who(g),m=conn(),act=g.pl.filter(p=>m[p.p]),my=vOf(m[id],g),need=Math.floor(act.length/2)+1,by={};
  act.forEach(p=>{const v=vOf(m[p.p],g);if(v.guess)(by[v.guess]=by[v.guess]||[]).push(p.p)});
  const rows=Object.entries(by).sort((a,b)=>b[1].length-a[1].length);const can=local?!!id:g.pl.some(p=>p.p===pid);
  const left=act.filter(p=>!vOf(m[p.p],g).guess).length,stuck=!left;
- return top()+`<div class="stack">${clue(g)}${listen(g)}${mine(g)}<h2>Where Are They <span class="y">From?</span></h2>${turnBox(g,id,'Search and pick your country')}
+ return top()+`<div class="stack">${flight(g.round,g.st&&g.st.mode==='rounds'?g.st.rounds:0)}${clue(g)}${listen(g)}${mine(g)}<h2>Where Are They <span class="y">From?</span></h2>${turnBox(g,id,'Search and pick your country')}
  ${!local&&my.guess?`<div class="mine"><span style="flex:1">Your vote: <b>${esc(my.guess)}</b></span><button class="btn alt" style="width:auto;min-height:44px;font-size:15px" data-a="unvote">Change Vote</button></div>`:can?`<div class="srch"><input type="text" id="srch" value="${esc(q)}" placeholder="Search a country…" autocomplete="off" aria-label="Search a country"><div id="sug">${sugHtml()}</div></div>`:''}
  ${local&&lastVoter&&!stuck&&vOf(m[lastVoter],g).guess?`<button class="btn alt" data-a="unvote">Change ${esc(nameOf(g,lastVoter))}’s Vote</button>`:''}
  <p class="${stuck?'err':'note'}">${stuck?(local?'No majority yet. Talk it over, then vote again.':'No majority yet. Talk it over and change your votes.'):`Everyone votes. ${left} still to vote. You need ${need} of ${act.length} on one country.`}</p>
@@ -1186,7 +1228,7 @@ function result(g){const c=C[g.ci],imps=g.imp.map(x=>esc(nameOf(g,x))).join(' & 
  const line=g.ok?`The Detectives got it. ${imps} ${g.imp.length>1?'fail':'fails'}.`:g.caught?`${esc(nameOf(g,g.out))} was voted out. Caught! Imposter${g.imp.length>1?'s':''} still ${g.imp.length>1?'get':'gets'} 1 point.`:g.out?`${esc(nameOf(g,g.out))} was voted out, but wasn’t the imposter.`:'The vote was tied, so the imposter stayed hidden.';
  const brag=(g.brag||[]).map(x=>esc(nameOf(g,x)));
  return top()+`<div class="stack"><div class="verdict"><p class="big ${g.ok?'ok':'no'}">${g.ok?'CORRECT!':g.caught?'CAUGHT!':'IMPOSTER WINS!'}</p><p class="mute">${line}</p></div>
- <div class="ans"><div class="t"><small>The Visitor Was From</small><b>${esc(c[0])}</b></div><div class="m"><div><small>Language</small><b>${esc(c[1])}</b></div><div><small>You Guessed</small><b>${esc(g.guess)}</b></div><div><small>Imposter${g.imp.length>1?'s':''}</small><b style="color:#ff8a8f">${imps}</b></div></div><p class="said">“${esc(g.tx)}”${g.en?`<small>${esc(g.en)}</small>`:''}</p></div>
+ <div class="ans"><div class="t"><small>The Visitor Was From</small><b>${esc(c[0])}</b><span class="bigstamp ${g.ok?'ok':'bad'}">${g.ok?'Arrived':'Lost'}</span></div><div class="m"><div><small>Language</small><b>${esc(c[1])}</b></div><div><small>You Guessed</small><b>${esc(g.guess)}</b></div><div><small>Imposter${g.imp.length>1?'s':''}</small><b style="color:#ff8a8f">${imps}</b></div></div><p class="said">“${esc(g.tx)}”${g.en?`<small>${esc(g.en)}</small>`:''}</p></div>
  ${brag.length?`<p class="brag">Bragging rights: <b>${brag.join(' & ')}</b> voted ${esc(c[0])}!</p>`:''}
  <h2 style="font-size:26px">Scores${g.st&&g.st.mode==='rounds'?` <span class="note" style="font-family:Rubik;font-size:15px">Round ${g.round} of ${g.st.rounds}</span>`:g.st?` <span class="note" style="font-family:Rubik;font-size:15px">First to ${g.st.target}</span>`:''}</h2>${board(g,true)}</div>
  <div class="foot">${host?`<button class="btn" data-a="next">${g.over?'See Final Results':'Next Round'}</button>`:`<p class="note" style="text-align:center">Waiting for ${esc(g.hn)} to continue…</p>`}</div>`;
@@ -1256,18 +1298,18 @@ function duelView(g){
  if(g.ph==='over'){const a=g.sc[me.p]||0,b=opp?g.sc[opp.p]||0:0;
   return top()+`<div class="stack"><div class="crown"><p class="mute" style="font-weight:800">${a===b?'It’s a Draw!':a>b?'You Win!':'Winner'}</p><b>${a===b?`${a} – ${b}`:esc(a>b?me.n:opp.n)}</b><p class="mute">${a===b?'Nobody gets bragging rights':`${Math.max(a,b)} to ${Math.min(a,b)}`}</p></div>${score}</div>
  <div class="foot">${host?'<button class="btn" data-a="duelagain">Rematch</button>':`<p class="note" style="text-align:center">Waiting for ${esc(g.hn)}…</p>`}</div>`}
- const head=`<div class="chips"><span class="chip">Round ${g.round} of ${st.rounds}</span></div>${score}`;
+ const head=flight(g.round,st.rounds)+score;
  const c=C[g.ci];
  if(g.ph==='result'){const row=p=>{const r=(g.res||{})[p.p];return r?`<div class="tr"><span><b>${esc(p.n)}${p.p===pid?' (you)':''}</b><small>${esc(r.g)}${r.k?` · clue: ${esc(CARDS[r.k]?CARDS[r.k][0]:'')}`:' · no clue'}</small></span><span class="n ${r.ok?'ok':'no'}">${r.ok?'+1':'✗'}</span></div>`:''};
-  return top()+`<div class="stack">${head}<div class="ans"><div class="t"><small>The Visitor Was From</small><b>${esc(c[0])}</b></div><div class="m"><div><small>Language</small><b>${esc(c[1])}</b></div></div><p class="said">“${esc(g.tx)}”${g.en?`<small>${esc(g.en)}</small>`:''}</p></div>
+  return top()+`<div class="stack">${head}<div class="ans"><div class="t"><small>The Visitor Was From</small><b>${esc(c[0])}</b>${(g.res||{})[pid]?`<span class="bigstamp ${(g.res||{})[pid].ok?'ok':'bad'}">${(g.res||{})[pid].ok?'Arrived':'Lost'}</span>`:''}</div><div class="m"><div><small>Language</small><b>${esc(c[1])}</b></div></div><p class="said">“${esc(g.tx)}”${g.en?`<small>${esc(g.en)}</small>`:''}</p></div>
  <div class="dres">${g.pl.map(row).join('')}</div></div>
  <div class="foot">${host?`<button class="btn" data-a="duelnext">${g.over?'See Who Won':'Next Visitor'}</button>`:`<p class="note" style="text-align:center">Waiting for ${esc(g.hn)} to continue…</p>`}</div>`}
- const my=vOf(m[pid],g),visitor=g.read?`<div class="clue"><p class="k">The Visitor Says</p><p class="v">${esc(g.tx)}</p></div>`:g.both?listen(g)+`<div class="clue"><p class="k">The Visitor Says</p><p class="v">${esc(g.tx)}</p></div>`:listen(g);
+ const my=vOf(m[pid],g),visitor=g.read?visitorText(g):g.both?listen(g)+visitorText(g):listen(g);
  if(my.guess)return top()+`<div class="stack">${head}${visitor}<div class="wait" style="padding:14px 0"><div class="dots"><i></i><i></i><i></i></div><p>You guessed <b>${esc(my.guess)}</b></p><p class="mute">Waiting for ${opp?esc(opp.n):'your friend'} to guess…</p><button class="btn alt" style="width:auto" data-a="unvote">Change My Guess</button></div></div>`;
  const search=`<div class="srch"><input type="text" id="srch" value="${esc(q)}" placeholder="Search a country…" autocomplete="off" aria-label="Search a country"><div id="sug">${sugHtml()}</div></div>`;
  const oppDone=opp&&vOf(m[opp.p],g).guess?`<p class="note" style="text-align:center">${esc(opp.n)} has already guessed.</p>`:'';
  if(!my.card)return top()+`<div class="stack">${head}${visitor}${oppDone}<h2>Know It <span class="y">Already?</span></h2><p class="note" style="margin-top:-6px">Guess straight away, or pick a clue below first.</p>${search}
- <h2>Or Pick a <span class="y">Clue</span></h2><div class="cards3">${g.opts.map(k=>`<button class="cv" data-a="dcard" data-k="${k}"><span><b>${CARDS[k][0]}</b><small>${g.read&&READ_DESC[k]||CARDS[k][1]}</small></span></button>`).join('')}</div></div>`;
+ <h2>Or Pick a <span class="y">Clue</span></h2><div class="cards3">${g.opts.map(k=>`${tagCard(k,`data-a="dcard" data-k="${k}"`,g.read&&READ_DESC[k]||CARDS[k][1])}`).join('')}</div></div>`;
  return top()+`<div class="stack">${head}${visitor}${oppDone}${clue({...g,card:my.card})}<h2>Where Are They <span class="y">From?</span></h2>${search}</div>`;
 }
 if(!S.smode)S.smode='listen';if(!S.srounds)S.srounds=10;
@@ -1293,12 +1335,12 @@ function soloView(){
  <ol class="legs">${(s.hist||[]).map((h,i)=>`<li><span class="no">${String(i+1).padStart(2,'0')}</span><span class="lg"><b>${esc(h.c)}</b><small>${esc(h.l)} · you said ${esc(h.g)}${h.k&&CARDS[h.k]?` · ${esc(CARDS[h.k][0])}`:' · no clue'}</small></span><span class="stamp ${h.ok?'ok':'bad'}" role="img" aria-label="${h.ok?'Correct':'Wrong'}">${h.ok?tick:cross}<em>${h.ok?'Arrived':'Lost'}</em></span></li>`).join('')}</ol></section></div>
  <div class="foot"><button class="btn" data-a="sstart">Play Again</button><button class="btn alt" data-a="solo">Change Settings</button></div>`}
  const c=C[s.ci];
- const head=`<div class="row"><span class="chip">Round ${s.round} of ${S.srounds}</span><span class="chip">Score ${s.score}</span></div>`;
+ const head=flight(s.round,S.srounds,s.score);
  if(s.ph==='result')return top()+`<div class="stack">${head}<div class="verdict"><p class="big ${s.ok?'ok':'no'}">${s.ok?'CORRECT!':'NOT QUITE!'}</p><p class="mute">${s.ok?'+1 point':`You guessed ${esc(s.guess)}`}</p></div>
- <div class="ans"><div class="t"><small>The Visitor Was From</small><b>${esc(c[0])}</b></div><div class="m"><div><small>Language</small><b>${esc(c[1])}</b></div><div><small>Your Clue</small><b>${s.card?esc(CARDS[s.card][0]):'No clue used'}</b></div></div><p class="said">“${esc(s.tx)}”${s.en?`<small>${esc(s.en)}</small>`:''}</p></div></div>
+ <div class="ans"><div class="t"><small>The Visitor Was From</small><b>${esc(c[0])}</b><span class="bigstamp ${s.ok?'ok':'bad'}">${s.ok?'Arrived':'Lost'}</span></div><div class="m"><div><small>Language</small><b>${esc(c[1])}</b></div><div><small>Your Clue</small><b>${s.card?esc(CARDS[s.card][0]):'No clue used'}</b></div></div><p class="said">“${esc(s.tx)}”${s.en?`<small>${esc(s.en)}</small>`:''}</p></div></div>
  <div class="foot"><button class="btn" data-a="snext">${s.round>=S.srounds?'See Final Score':'Next Visitor'}</button></div>`;
- const visitor=s.read?`<div class="clue"><p class="k">The Visitor Says</p><p class="v">${esc(s.tx)}</p></div>`:s.both?listen(s)+`<div class="clue"><p class="k">The Visitor Says</p><p class="v">${esc(s.tx)}</p></div>`:listen(s);
- const pick=s.card?clue(s):`<h2>Or Pick a <span class="y">Clue</span></h2><div class="cards3">${s.opts.map(k=>`<button class="cv" data-a="scard" data-k="${k}"><span><b>${CARDS[k][0]}</b><small>${s.read&&READ_DESC[k]||CARDS[k][1]}</small></span></button>`).join('')}</div>`;
+ const visitor=s.read?visitorText(s):s.both?listen(s)+visitorText(s):listen(s);
+ const pick=s.card?clue(s):`<h2>Or Pick a <span class="y">Clue</span></h2><div class="cards3">${s.opts.map(k=>`${tagCard(k,`data-a="scard" data-k="${k}"`,s.read&&READ_DESC[k]||CARDS[k][1])}`).join('')}</div>`;
  const search=`<div class="srch"><input type="text" id="srch" value="${esc(q)}" placeholder="Search a country…" autocomplete="off" aria-label="Search a country"><div id="sug">${sugHtml()}</div></div>`;
  if(!s.card)return top()+`<div class="stack">${head}${visitor}<h2>Know It <span class="y">Already?</span></h2><p class="note" style="margin-top:-6px">Guess straight away, or pick a clue below first.</p>${search}${pick}</div>`;
  return top()+`<div class="stack">${head}${visitor}${pick}<h2>Where Are They <span class="y">From?</span></h2>${search}</div>`;
