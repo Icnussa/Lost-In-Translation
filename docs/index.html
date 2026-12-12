@@ -105,16 +105,18 @@ setInterval(()=>{if(done)return;const s=(Date.now()-t0)/1000;
  if(s>75)$('help').innerHTML='Still waking up. If it gets stuck, <a href="'+GAME+'">open the game directly</a>.';
 },500);
 async function ping(){
- try{const c=new AbortController();const to=setTimeout(()=>c.abort(),8000);
+ try{const c=new AbortController();const to=setTimeout(()=>c.abort(),5000);
   const r=await fetch(GAME+'/health?t='+Date.now(),{cache:'no-store',signal:c.signal});clearTimeout(to);
   if(r.ok&&(await r.text()).trim()==='ok')return board();
  }catch(e){}
- setTimeout(ping,2000);
+ setTimeout(ping,1200);
 }
 function board(){
  done=true;progress(100);$('status').textContent='Now boarding';$('status').classList.add('ready');$('help').textContent='Enjoy your flight!';
  const f=$('game');f.onload=()=>{f.classList.add('on');setTimeout(()=>{$('gate').classList.add('gone');setTimeout(()=>$('gate').remove(),500)},Date.now()-t0<1500?150:700)};
  f.src=GAME+'/';
+ // Don't wait forever on slow fonts or images: show the game after 4 seconds regardless
+ setTimeout(()=>{if(document.getElementById('gate')){f.classList.add('on');$('gate').classList.add('gone');setTimeout(()=>$('gate')&&$('gate').remove(),500)}},4000);
 }
 ping();
 </script>
