@@ -1143,7 +1143,7 @@ function play(g){
 }
 function clue(g){const c=C[g.ci],k=g.card;let body;
  if(k==='reveal')body=`<p class="v">${esc(g.tx)}</p>`;
- else if((k==='count'||k==='thanks'||k==='hello')&&g.read){const tx=k==='count'?g.cnt:k==='hello'?C[g.ci][10]:g.thx,rom=ROMAN[tx];body=`<p class="v">${esc(tx)}</p>${rom?`<p class="rom">${esc(rom)}</p>`:''}`}
+ else if((k==='count'||k==='thanks'||k==='hello')&&(g.read||g.both)){const tx=k==='count'?g.cnt:k==='hello'?C[g.ci][10]:g.thx,rom=ROMAN[tx];body=`<p class="v">${esc(tx)}</p>${rom?`<p class="rom">${esc(rom)}</p>`:''}${g.both?`<button class="btn" data-a="sayclue">${ICON.play}${speaking?'Playing\u2026':'Play Clue'}</button>`:''}`}
  else if(k==='count'||k==='thanks'||k==='hello')body=canPlay(g)?`<button class="btn" data-a="sayclue">${ICON.play}${speaking?'Playing…':'Play Clue'}</button>`:`<p class="v" style="font-size:20px">Listen to ${esc(g.hn)}’s phone</p>`;
  else{const x=X[c[0]]||[],z=Z[c[0]]||[];const cap1=v=>{v=String(v||'');return v.charAt(0).toUpperCase()+v.slice(1)};const cv=g.cv||{},base={dish:c[3],money:c[4],capital:c[5],landmark:c[6],oneflag:g.fc,person:x[1],animal:x[2],sport:x[3],continent:z[0],surname:z[1],invention:z[2],brand:z[3]};let val=cv[k]||base[k];if(k==='capital')val=Array.from(String(val))[0]+'…';if(k==='oneflag')val=cap1(val);body=`<p class="v">${esc(val)}</p>`}
  return `<div class="clue"><p class="k">Clue: ${CARDS[k][0]}</p>${body}</div>`}
@@ -1221,10 +1221,10 @@ function duelRound(){
  for(const id in m)if(pl.length<2&&!pl.some(p=>p.p===id))pl.push({p:id,n:String(m[id].nm).slice(0,18)});
  pl=pl.slice(0,2).map((p,i)=>({...p,c:i}));
  if(pl.length<2){err='You need a friend in the room to start.';render();return}
- err='';const read=S.smode==='read',rd=makeRound(read,'random',!read);
+ err='';const read=S.smode==='read',both=S.smode==='both',rd=makeRound(read||both,'random',!read);
  for(const p of pl)if(!(p.p in G.sc))G.sc[p.p]=0;
  if(!read)prefetchClips(C[rd.ci],rd.li);
- G={...G,...rd,ph:'play',rid:G.rid+1,round:G.round+1,pl,read,res:null,over:false,st:duelSt()};
+ G={...G,...rd,ph:'play',rid:G.rid+1,round:G.round+1,pl,read,both,res:null,over:false,st:duelSt()};
  pres();render();scrollTo(0,0);
 }
 function duelTick(){
@@ -1238,8 +1238,8 @@ function duelView(g){
  if(g.ph==='lobby'){const ids=Object.keys(m),names=ids.map(id=>esc(String(m[id].nm).slice(0,18))+(id===pid?' (you)':''));
   return top()+`<div class="stack"><div class="bigcode"><small>Room Code</small><b>${esc(code)}</b><small>Your friend taps Vs a Friend and joins with this code</small></div>
  <div class="sec"><div class="row"><b>Players</b><span class="note">${ids.length<2?'Waiting for your friend…':ids.length>2?'Only the first 2 will play':'Ready to go'}</span></div><div class="plist">${names.map((n,i)=>`<span class="pc"><i style="background:${COLS[i%COLS.length]}"></i>${n}</span>`).join('')}</div></div>
- ${host?`<div class="sec"><div><span class="lab">How Does the Visitor Talk?</span>${seg('smode',[['listen','Listen (Audio)'],['read','Read (Written)']])}</div><div><span class="lab">Countries</span>${seg('diff',[['easy','Easy'],['all','Hard'],['expert','Expert']])}</div><div><span class="lab">English Accents</span>${seg('english',[['0','Off'],['1','On']])}<p class="note" style="margin-top:6px">Adds English speakers from places like Australia, Nigeria and Ireland. Use the accent and the clue.</p></div><div class="row"><b>Rounds</b>${stepper('srounds',S.srounds,3,30)}</div></div>`
-  :`<div class="chips"><span class="chip">${st.mode==='read'?'Read (Written)':'Listen (Audio)'}</span><span class="chip">${st.diff==='easy'?'Easy Countries':st.diff==='expert'?'Expert Countries':'Hard Countries'}</span>${st.english?'<span class="chip">English Accents</span>':''}<span class="chip">${st.rounds} Rounds</span></div>`}${err?`<p class="err">${esc(err)}</p>`:''}</div>
+ ${host?`<div class="sec"><div><span class="lab">How Does the Visitor Talk?</span>${seg('smode',[['listen','Listen'],['read','Read'],['both','Both']])}<p class="note" style="margin-top:6px">${S.smode==='read'?'The visitor\u2019s sentence is written down, no audio.':S.smode==='both'?'You hear the visitor and see the sentence written down.':'You only hear the visitor.'}</p>${''}</div><div><span class="lab">Countries</span>${seg('diff',[['easy','Easy'],['all','Hard'],['expert','Expert']])}</div><div><span class="lab">English Accents</span>${seg('english',[['0','Off'],['1','On']])}<p class="note" style="margin-top:6px">Adds English speakers from places like Australia, Nigeria and Ireland. Use the accent and the clue.</p></div><div class="row"><b>Rounds</b>${stepper('srounds',S.srounds,3,30)}</div></div>`
+  :`<div class="chips"><span class="chip">${st.mode==='read'?'Read (Written)':st.mode==='both'?'Listen + Read':'Listen (Audio)'}</span><span class="chip">${st.diff==='easy'?'Easy Countries':st.diff==='expert'?'Expert Countries':'Hard Countries'}</span>${st.english?'<span class="chip">English Accents</span>':''}<span class="chip">${st.rounds} Rounds</span></div>`}${err?`<p class="err">${esc(err)}</p>`:''}</div>
  <div class="foot">${host?`<button class="btn" data-a="duelstart" ${ids.length<2?'disabled':''}>Start Duel</button>`:`<p class="note" style="text-align:center">Waiting for ${esc(g.hn)} to start…</p>`}</div>`}
  if(!me)return spectator(g);
  const score=`<div class="sec vs"><span class="pl"><b>${g.sc[me.p]||0}</b><small>${esc(me.n)} (you)</small></span><span class="x">vs</span><span class="pl"><b>${opp?g.sc[opp.p]||0:0}</b><small>${opp?esc(opp.n):'—'}</small></span></div>`;
@@ -1252,7 +1252,7 @@ function duelView(g){
   return top()+`<div class="stack">${head}<div class="ans"><div class="t"><small>The Visitor Was From</small><b>${esc(c[0])}</b></div><div class="m"><div><small>Language</small><b>${esc(c[1])}</b></div></div><p class="said">“${esc(g.tx)}”${g.en?`<small>${esc(g.en)}</small>`:''}</p></div>
  <div class="dres">${g.pl.map(row).join('')}</div></div>
  <div class="foot">${host?`<button class="btn" data-a="duelnext">${g.over?'See Who Won':'Next Visitor'}</button>`:`<p class="note" style="text-align:center">Waiting for ${esc(g.hn)} to continue…</p>`}</div>`}
- const my=vOf(m[pid],g),visitor=g.read?`<div class="clue"><p class="k">The Visitor Says</p><p class="v">${esc(g.tx)}</p></div>`:listen(g);
+ const my=vOf(m[pid],g),visitor=g.read?`<div class="clue"><p class="k">The Visitor Says</p><p class="v">${esc(g.tx)}</p></div>`:g.both?listen(g)+`<div class="clue"><p class="k">The Visitor Says</p><p class="v">${esc(g.tx)}</p></div>`:listen(g);
  if(my.guess)return top()+`<div class="stack">${head}${visitor}<div class="wait" style="padding:14px 0"><div class="dots"><i></i><i></i><i></i></div><p>You guessed <b>${esc(my.guess)}</b></p><p class="mute">Waiting for ${opp?esc(opp.n):'your friend'} to guess…</p><button class="btn alt" style="width:auto" data-a="unvote">Change My Guess</button></div></div>`;
  const search=`<div class="srch"><input type="text" id="srch" value="${esc(q)}" placeholder="Search a country…" autocomplete="off" aria-label="Search a country"><div id="sug">${sugHtml()}</div></div>`;
  const oppDone=opp&&vOf(m[opp.p],g).guess?`<p class="note" style="text-align:center">${esc(opp.n)} has already guessed.</p>`:'';
@@ -1263,21 +1263,21 @@ function duelView(g){
 if(!S.smode)S.smode='listen';if(!S.srounds)S.srounds=10;
 function soloStart(){solo={ph:'play',round:0,score:0,hist:[],st:{allplay:true}};soloNext()}
 function soloNext(){
- const read=S.smode==='read',rd=makeRound(read,'random',!read);
- Object.assign(solo,rd,{ph:'play',round:solo.round+1,card:null,guess:null,ok:null,read});
+ const read=S.smode==='read',both=S.smode==='both',rd=makeRound(read||both,'random',!read);
+ Object.assign(solo,rd,{ph:'play',round:solo.round+1,card:null,guess:null,ok:null,read,both});
  q='';if(!read)prefetchClips(C[rd.ci],rd.li);render();scrollTo(0,0);
 }
 const READ_DESC={count:'See them count 1 to 5',thanks:'See how they say thank you',hello:'See a quick hello'};
 function soloView(){
  const s=solo;
  if(s.ph==='setup')return top()+`<div class="stack"><h2>Play <span class="y">Solo</span></h2><p class="note">Just you and the visitors. No imposter. Pick a clue, then guess the country.</p>
- <div class="sec"><div><span class="lab">How Does the Visitor Talk?</span>${seg('smode',[['listen','Listen (Audio)'],['read','Read (Written)']])}</div>
+ <div class="sec"><div><span class="lab">How Does the Visitor Talk?</span>${seg('smode',[['listen','Listen'],['read','Read'],['both','Both']])}<p class="note" style="margin-top:6px">${S.smode==='read'?'The visitor\u2019s sentence is written down, no audio.':S.smode==='both'?'You hear the visitor and see the sentence written down.':'You only hear the visitor.'}</p>${''}</div>
  <div><span class="lab">Countries</span>${seg('diff',[['easy','Easy'],['all','Hard'],['expert','Expert']])}</div><div><span class="lab">English Accents</span>${seg('english',[['0','Off'],['1','On']])}<p class="note" style="margin-top:6px">Adds English speakers from places like Australia, Nigeria and Ireland. Use the accent and the clue.</p></div>
  <div class="row"><b>Rounds</b>${stepper('srounds',S.srounds,3,30)}</div></div></div>
  <div class="foot"><button class="btn" data-a="sstart">Start</button></div>`;
  if(s.ph==='over'){const pc=s.score/S.srounds;const msg=pc>=.9?'World traveller!':pc>=.6?'Seasoned tourist.':pc>=.3?'Collecting passport stamps.':'Time to book a holiday.';
   const tick='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',cross='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
-  return top()+`<div class="stack"><section class="ticket pass"><div class="tk-top"><span>Boarding pass · Solo</span><b>${S.smode==='read'?'READ':'LISTEN'}</b></div>
+  return top()+`<div class="stack"><section class="ticket pass"><div class="tk-top"><span>Boarding pass · Solo</span><b>${S.smode==='read'?'READ':S.smode==='both'?'LISTEN + READ':'LISTEN'}</b></div>
  <div class="pscore"><b>${s.score}<small>/${S.srounds}</small></b><p>${msg}</p></div>
  <div class="tk-cut"></div>
  <ol class="legs">${(s.hist||[]).map((h,i)=>`<li><span class="no">${String(i+1).padStart(2,'0')}</span><span class="lg"><b>${esc(h.c)}</b><small>${esc(h.l)} · you said ${esc(h.g)}${h.k&&CARDS[h.k]?` · ${esc(CARDS[h.k][0])}`:' · no clue'}</small></span><span class="stamp ${h.ok?'ok':'bad'}" role="img" aria-label="${h.ok?'Correct':'Wrong'}">${h.ok?tick:cross}<em>${h.ok?'Arrived':'Lost'}</em></span></li>`).join('')}</ol></section></div>
@@ -1287,7 +1287,7 @@ function soloView(){
  if(s.ph==='result')return top()+`<div class="stack">${head}<div class="verdict"><p class="big ${s.ok?'ok':'no'}">${s.ok?'CORRECT!':'NOT QUITE!'}</p><p class="mute">${s.ok?'+1 point':`You guessed ${esc(s.guess)}`}</p></div>
  <div class="ans"><div class="t"><small>The Visitor Was From</small><b>${esc(c[0])}</b></div><div class="m"><div><small>Language</small><b>${esc(c[1])}</b></div><div><small>Your Clue</small><b>${s.card?esc(CARDS[s.card][0]):'No clue used'}</b></div></div><p class="said">“${esc(s.tx)}”${s.en?`<small>${esc(s.en)}</small>`:''}</p></div></div>
  <div class="foot"><button class="btn" data-a="snext">${s.round>=S.srounds?'See Final Score':'Next Visitor'}</button></div>`;
- const visitor=s.read?`<div class="clue"><p class="k">The Visitor Says</p><p class="v">${esc(s.tx)}</p></div>`:listen(s);
+ const visitor=s.read?`<div class="clue"><p class="k">The Visitor Says</p><p class="v">${esc(s.tx)}</p></div>`:s.both?listen(s)+`<div class="clue"><p class="k">The Visitor Says</p><p class="v">${esc(s.tx)}</p></div>`:listen(s);
  const pick=s.card?clue(s):`<h2>Or Pick a <span class="y">Clue</span></h2><div class="cards3">${s.opts.map(k=>`<button class="cv" data-a="scard" data-k="${k}"><span><b>${CARDS[k][0]}</b><small>${s.read&&READ_DESC[k]||CARDS[k][1]}</small></span></button>`).join('')}</div>`;
  const search=`<div class="srch"><input type="text" id="srch" value="${esc(q)}" placeholder="Search a country…" autocomplete="off" aria-label="Search a country"><div id="sug">${sugHtml()}</div></div>`;
  if(!s.card)return top()+`<div class="stack">${head}${visitor}<h2>Know It <span class="y">Already?</span></h2><p class="note" style="margin-top:-6px">Guess straight away, or pick a clue below first.</p>${search}${pick}</div>`;
