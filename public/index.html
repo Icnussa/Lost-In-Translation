@@ -1381,7 +1381,7 @@ function duelView(g){
  if(!me)return spectator(g);
  const score=`<div class="sec vs"><span class="pl"><b>${g.sc[me.p]||0}</b><small>${esc(me.n)} (you)</small></span><span class="x">vs</span><span class="pl"><b>${opp?g.sc[opp.p]||0:0}</b><small>${opp?esc(opp.n):'—'}</small></span></div>`;
  if(g.ph==='over'){const a=g.sc[me.p]||0,b=opp?g.sc[opp.p]||0:0;
-  return top()+`<div class="stack"><div class="crown"><p class="mute" style="font-weight:800">${a===b?'It’s a Draw!':a>b?'You Win!':'Winner'}</p><b>${a===b?`${a} – ${b}`:esc(a>b?me.n:opp.n)}</b><p class="mute">${a===b?'Nobody gets bragging rights':`${Math.max(a,b)} to ${Math.min(a,b)}`}</p></div>${score}<div class="mycomment"><small>You got ${a} out of ${st.rounds}</small><b>${esc(comment(a,st.rounds,(g.rid||0)*7+(me.c||0)))}</b></div></div>
+  return top()+`<div class="stack"><div class="crown"><p class="mute" style="font-weight:800">${a===b?'It’s a Draw!':a>b?'You Win!':'Winner'}</p><b>${a===b?`${a} – ${b}`:esc(a>b?me.n:opp.n)}</b><p class="mute">${a===b?'Nobody gets bragging rights':`${Math.max(a,b)} to ${Math.min(a,b)}`}</p></div>${score}<div class="mycomment"><small>You got ${a} out of ${st.rounds}</small><b>${esc(comment(a,st.rounds))}</b></div></div>
  <div class="foot">${host?'<button class="btn" data-a="duelagain">Rematch</button>':`<p class="note" style="text-align:center">Waiting for ${esc(g.hn)}…</p>`}</div>`}
  const head=flight(g.round,st.rounds)+score;
  const c=C[g.ci];
@@ -1398,7 +1398,7 @@ function duelView(g){
  return top()+`<div class="stack">${head}${visitor}${oppDone}${clue({...g,card:my.card})}<h2>Where Are They <span class="y">From?</span></h2>${search}</div>`;
 }
 if(!S.smode)S.smode='listen';if(!S.srounds)S.srounds=10;
-function soloStart(){solo={seed:rnd(999),ph:'play',round:0,score:0,hist:[],lc:{},st:{allplay:true}};soloNext()}
+function soloStart(){solo={ph:'play',round:0,score:0,hist:[],lc:{},st:{allplay:true}};soloNext()}
 function soloNext(){
  const read=S.smode==='read',both=S.smode==='both',rd=makeRound(read||both,'random',!read,solo.lc||(solo.lc={}));
  Object.assign(solo,rd,{ph:'play',round:solo.round+1,card:null,guess:null,ok:null,read,both});
@@ -1407,18 +1407,18 @@ function soloNext(){
 const READ_DESC={count:'See them count 1 to 5',thanks:'See how they say thank you',hello:'See a quick hello'};
 // End-of-game comments by score out of 10 (other round counts use the closest percentage)
 const COMMENTS=[
- ['Tough one! Every expert started somewhere.','No stamps this time. Give it another go!','Rough trip. You\u2019ll get them next time.'],
- ['One down! It\u2019s a start.','You got one on the board.','A single stamp. Keep exploring!'],
- ['A couple right. Keep going!','Two stamps. Practice makes perfect.','Getting warmed up!'],
- ['Not bad! You\u2019re getting the hang of it.','Three right. Keep at it!','A few stamps in the passport.'],
- ['Getting there! Nearly halfway.','Solid start. Keep practising!','Four right. You\u2019re picking it up.'],
- ['Halfway there. Nice work!','Half right. Not bad at all!','A solid effort!'],
- ['Nice! More right than wrong.','Good job! You know your stuff.','Good going! Keep it up.'],
- ['Great job!','Really good! You\u2019ve got a good ear.','Impressive! Well travelled.'],
- ['Excellent work!','Brilliant! You really know your languages.','Awesome! Nearly perfect.'],
- ['Amazing! So close to perfect.','Outstanding! Just one away.','Superb! A true globetrotter.'],
- ['Perfect score! Incredible.','Flawless! You\u2019re a language legend.','Perfect! Nothing gets past you.']];
-const comment=(score,total,seed)=>{const i=Math.max(0,Math.min(10,Math.round(score/Math.max(1,total)*10)));const a=COMMENTS[i];return a[Math.abs(seed|0)%a.length]};
+ 'Zero? Were you even listening?',
+ 'Just the one? The visitors are not impressed.',
+ 'Yikes. Maybe stick to your own country.',
+ 'Your passport\u2019s looking a bit empty.',
+ 'Not bad, not great.',
+ 'Halfway there. Room to improve.',
+ 'A solid effort.',
+ 'Nice work! You\u2019ve got a good ear.',
+ 'Great job! You really know your languages.',
+ 'Seriously impressive. So close to perfect!',
+ 'Perfect score! You\u2019re a true world traveller.'];
+const comment=(score,total)=>COMMENTS[Math.max(0,Math.min(10,Math.round(score/Math.max(1,total)*10)))];
 function soloView(){
  const s=solo;
  if(s.ph==='setup')return top()+`<div class="stack"><h2>Play <span class="y">Solo</span></h2><p class="note">Just you and the visitors. No imposter. Pick a clue, then guess the country.</p>
@@ -1426,7 +1426,7 @@ function soloView(){
  <div><span class="lab">Countries</span>${seg('diff',[['easy','Easy'],['all','Hard'],['expert','Expert']])}</div><div><span class="lab">English Accents</span>${seg('english',[['0','Off'],['1','On']])}<p class="note" style="margin-top:6px">Adds English speakers from places like Australia, Nigeria and Ireland. Use the accent and the clue.</p></div>
  <div class="row"><b>Rounds</b>${stepper('srounds',S.srounds,3,maxRounds(30))}</div>${advHtml()}</div></div>
  <div class="foot"><button class="btn" data-a="sstart">Start</button></div>`;
- if(s.ph==='over'){const pc=s.score/S.srounds;const msg=comment(s.score,S.srounds,s.seed);
+ if(s.ph==='over'){const pc=s.score/S.srounds;const msg=comment(s.score,S.srounds);
   const tick='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',cross='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
   return top()+`<div class="stack"><section class="ticket pass"><div class="tk-top"><span>Boarding pass · Solo</span><b>${S.smode==='read'?'READ':S.smode==='both'?'LISTEN + READ':'LISTEN'}</b></div>
  <div class="pscore"><b>${s.score}<small>/${S.srounds}</small></b><p>${msg}</p></div>
