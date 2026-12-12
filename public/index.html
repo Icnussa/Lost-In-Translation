@@ -994,7 +994,7 @@ function cluePools(c){const x=X[c[0]]||[],z=Z[c[0]]||[],a=ALT[c[0]]||{};
  return{dish:alts(c[3],a.dish),money:alts(c[4]),capital:alts(c[5]),landmark:alts(c[6],a.landmark),oneflag:flagColours(x[0]),person:alts(x[1],a.person),animal:alts(x[2],a.animal),sport:alts(x[3]),continent:alts(z[0]),surname:alts(z[1],a.surname),invention:alts(z[2],a.invention),brand:alts(z[3],a.brand)}}
 // Everything a round needs: the country, what the visitor says, one answer per clue, and 3 clue cards.
 // Most rounds of one language allowed in a single game.
-const LANG_CAP={ar:2,es:2};
+const LANG_CAP={ar:2,es:2,fr:2};
 function makeRound(read,line,needVoice,lc){
  lc=lc||{};
  let pool=C.map((c,i)=>i).filter(i=>inLevel(C[i]));
