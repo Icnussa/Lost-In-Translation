@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lost-in-translation-89zl.onrender.com/sitemap.xml
