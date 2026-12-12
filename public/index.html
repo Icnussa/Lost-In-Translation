@@ -325,6 +325,21 @@ details.how ol{margin:0 0 14px;padding-left:20px;display:grid;gap:6px;font-size:
 .hintback em{display:block;font-size:14px;color:var(--mute)}
 @media (prefers-reduced-motion:reduce){.flag,.flagwrap .bigstamp,.verdict .big{animation:none}}
 .pnote{display:block;font-family:Rubik,system-ui,sans-serif;font-size:14px;font-weight:700;color:var(--mute);margin-top:4px;letter-spacing:0}
+/* advanced settings */
+.adv{border-top:2px solid var(--line);padding-top:10px}
+.advbtn{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 2px;font-weight:800;font-size:16px;text-align:left}
+.advbtn em{display:block;font-style:normal;font-weight:700;font-size:13px;color:var(--y);margin-top:2px}
+.advbtn svg{width:20px;height:20px;color:var(--mute);transition:transform .2s;flex:none}
+.advbtn[aria-expanded=true] svg{transform:rotate(180deg)}
+.advbody{display:grid;gap:8px;padding:4px 0 6px}
+.ticks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ticks button{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:8px;align-items:center;min-height:48px;padding:8px 10px;border-radius:12px;background:var(--soft);border:2px solid var(--line);text-align:left;font-weight:700;font-size:14px}
+.ticks i{display:grid;place-items:center;width:24px;height:24px;border-radius:7px;border:2px solid #4a4a52;background:#0b0b0d}
+.ticks i svg{width:16px;height:16px}
+.ticks button[aria-pressed=true]{border-color:#FFE55680}
+.ticks button[aria-pressed=true] i{background:var(--y);border-color:var(--y);color:var(--char)}
+.ticks button[aria-pressed=false] span{color:var(--mute)}
+.ticks small{font-size:12px;font-weight:800;color:#8d8d95}
 /* one phone */
 .turn{text-align:center;display:grid;gap:2px;padding:12px;border-radius:16px;background:var(--soft)}
 .turn small{color:var(--mute);font-weight:700;font-size:13px}.turn b{font-family:"Archivo Black";font-weight:400;font-size:24px}
@@ -979,7 +994,7 @@ const phraseKey=c=>window.PHRASES&&PHRASES[c[2]]?c[2]:c[2].split('-')[0];
 
 let pid=null;try{pid=sessionStorage.getItem('wyf.pid')}catch(e){}
 if(!pid){pid=Math.random().toString(36).slice(2,10);try{sessionStorage.setItem('wyf.pid',pid)}catch(e){}}
-const S=Object.assign({imp:1,diff:'easy',timer:0,mode:'rounds',rounds:5,target:5,line:'random',allplay:'0',english:'0'},store.get('set',{}));
+const S=Object.assign({noconts:[],imp:1,diff:'easy',timer:0,mode:'rounds',rounds:5,target:5,line:'random',allplay:'0',english:'0'},store.get('set',{}));
 const saveS=()=>store.set('set',S);
 let lastVoter=null,local=false,LP=[],LV={},lastTurn='',setupNames=store.get('lnames',['','','']),name=store.get('name',''),joinCode='',roomApi,roomState='loading',R=null,code='',host=false,G=null,myV={},flipped=false,seen=false,peek=false,q='',err='',busy='',used=[],tts=null,sample=null,lastRid=-1,leaveArm=false,speaking=false,hostNote='';
 const tcache={};
@@ -1059,7 +1074,12 @@ function phrase(c,line=S.line){
 }
 // Difficulty: Easy = well-known countries, Hard = everything except the niche ones below, Expert = every country.
 const NICHE=new Set(['Bolivia','Costa Rica','Dominican Republic','Ecuador','Equatorial Guinea','Guatemala','Honduras','Nicaragua','Panama','Paraguay','El Salvador','Oman','Kuwait','Bahrain','Haiti','Madagascar','Mali','Gabon','Mozambique','Brunei','Namibia','Tanzania']);
-const inLevel=c=>S.diff==='easy'?!!c[8]:S.diff==='expert'?true:!NICHE.has(c[0]);
+const baseLevel=c=>S.diff==='easy'?!!c[8]:S.diff==='expert'?true:!NICHE.has(c[0]);
+// Continent filter (advanced settings) applies to Solo and Vs a Friend only
+const CONTS=['Europe','Asia','Africa','North America','South America','Oceania'];
+const contsOn=()=>!!solo||!!(G&&G.mode==='duel');
+const contOk=c=>{const z=(Z[c[0]]||[])[0];if(!z||!Array.isArray(S.noconts)||!S.noconts.length)return true;return z.split(' and ').some(x=>!S.noconts.includes(x))};
+const inLevel=c=>baseLevel(c)&&(!contsOn()||contOk(c));
 const LANGCARDS=new Set(['reveal','hello','thanks','count']);
 const langOf=c=>c[2].split('-')[0];
 const SHARED=(()=>{const m={};for(const c of C)(m[langOf(c)]=m[langOf(c)]||new Set()).add(c[0]);return new Set(Object.keys(m).filter(k=>m[k].size>1))})();
@@ -1101,6 +1121,7 @@ const LANG_CAP={ar:2,es:2,fr:2};
 function makeRound(read,line,needVoice,lc){
  lc=lc||{};
  let pool=C.map((c,i)=>i).filter(i=>inLevel(C[i]));
+ if(!pool.length)pool=C.map((c,i)=>i).filter(i=>baseLevel(C[i]));
  // English accents only when switched on
  if(S.english!=='1'){const ne=pool.filter(i=>!C[i][2].startsWith('en-'));if(ne.length)pool=ne}
  if(needVoice){const sp=pool.filter(i=>hasVoice(C[i]));if(sp.length)pool=sp}
@@ -1317,7 +1338,11 @@ function room(){
 /* ---------- solo: no imposter, just you guessing ---------- */
 let solo=null,duelMenu=false,duelCreate=false;
 /* ---------- vs a friend: two phones, same visitor, most points wins ---------- */
-const duelSt=()=>({english:S.english==='1',mode:S.smode,diff:S.diff,rounds:S.srounds,allplay:true});
+const duelSt=()=>({english:S.english==='1',mode:S.smode,diff:S.diff,rounds:S.srounds,allplay:true,conts:(S.noconts||[]).length?CONTS.filter(x=>!S.noconts.includes(x)).join(', '):''});
+let advOpen=false;
+const contCount=x=>new Set(C.filter(c=>baseLevel(c)&&(S.english==='1'||!c[2].startsWith('en-'))&&((Z[c[0]]||[])[0]||'').split(' and ').includes(x)).map(c=>c[0])).size;
+const advHtml=()=>{const off=S.noconts||[];return `<div class="adv"><button class="advbtn" data-a="adv" aria-expanded="${advOpen}"><span>Advanced Settings${off.length?`<em>${(()=>{const on=CONTS.filter(x=>!off.includes(x));return on.length<=3?on.join(', '):on.length+' of '+CONTS.length+' continents'})()}</em>`:''}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>${advOpen?`<div class="advbody"><span class="lab">Continents</span><p class="note">Only ticked continents appear in the game. North America includes Central America and the Caribbean.</p><div class="ticks">${CONTS.map(x=>{const on=!off.includes(x);return `<button data-a="cont" data-v="${x}" aria-pressed="${on}"><i>${on?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':''}</i><span>${x}</span><small>${contCount(x)}</small></button>`}).join('')}</div>${advErr?`<p class="err">${esc(advErr)}</p>`:''}</div>`:''}</div>`};
+let advErr='';
 function duelMenuView(){
  return top()+`<div class="stack"><h2>Vs a <span class="y">Friend</span></h2><p class="note">A one-on-one. You both hear the same visitor, pick your own clue and guess on your own phone. Most points wins. No imposter.</p>
  <section class="ticket"><div class="tk-top"><span>Boarding pass</span><b>1 V 1</b></div>
@@ -1349,8 +1374,8 @@ function duelView(g){
  if(g.ph==='lobby'){const ids=Object.keys(m),names=ids.map(id=>esc(String(m[id].nm).slice(0,18))+(id===pid?' (you)':''));
   return top()+`<div class="stack"><div class="bigcode"><small>Room Code</small><b>${esc(code)}</b><small>Your friend taps Vs a Friend and joins with this code</small></div>
  <div class="sec"><div class="row"><b>Players</b><span class="note">${ids.length<2?'Waiting for your friend…':ids.length>2?'Only the first 2 will play':'Ready to go'}</span></div><div class="plist">${names.map((n,i)=>`<span class="pc"><i style="background:${COLS[i%COLS.length]}"></i>${n}</span>`).join('')}</div></div>
- ${host?`<div class="sec"><div><span class="lab">How Does the Visitor Talk?</span>${seg('smode',[['listen','Listen'],['read','Read'],['both','Both']])}<p class="note" style="margin-top:6px">${S.smode==='read'?'The visitor\u2019s sentence is written down, no audio.':S.smode==='both'?'You hear the visitor and see the sentence written down.':'You only hear the visitor.'}</p>${''}</div><div><span class="lab">Countries</span>${seg('diff',[['easy','Easy'],['all','Hard'],['expert','Expert']])}</div><div><span class="lab">English Accents</span>${seg('english',[['0','Off'],['1','On']])}<p class="note" style="margin-top:6px">Adds English speakers from places like Australia, Nigeria and Ireland. Use the accent and the clue.</p></div><div class="row"><b>Rounds</b>${stepper('srounds',S.srounds,3,maxRounds(30))}</div></div>`
-  :`<div class="chips"><span class="chip">${st.mode==='read'?'Read (Written)':st.mode==='both'?'Listen + Read':'Listen (Audio)'}</span><span class="chip">${st.diff==='easy'?'Easy Countries':st.diff==='expert'?'Expert Countries':'Hard Countries'}</span>${st.english?'<span class="chip">English Accents</span>':''}<span class="chip">${st.rounds} Rounds</span></div>`}${err?`<p class="err">${esc(err)}</p>`:''}</div>
+ ${host?`<div class="sec"><div><span class="lab">How Does the Visitor Talk?</span>${seg('smode',[['listen','Listen'],['read','Read'],['both','Both']])}<p class="note" style="margin-top:6px">${S.smode==='read'?'The visitor\u2019s sentence is written down, no audio.':S.smode==='both'?'You hear the visitor and see the sentence written down.':'You only hear the visitor.'}</p>${''}</div><div><span class="lab">Countries</span>${seg('diff',[['easy','Easy'],['all','Hard'],['expert','Expert']])}</div><div><span class="lab">English Accents</span>${seg('english',[['0','Off'],['1','On']])}<p class="note" style="margin-top:6px">Adds English speakers from places like Australia, Nigeria and Ireland. Use the accent and the clue.</p></div><div class="row"><b>Rounds</b>${stepper('srounds',S.srounds,3,maxRounds(30))}</div>${advHtml()}</div>`
+  :`<div class="chips"><span class="chip">${st.mode==='read'?'Read (Written)':st.mode==='both'?'Listen + Read':'Listen (Audio)'}</span><span class="chip">${st.diff==='easy'?'Easy Countries':st.diff==='expert'?'Expert Countries':'Hard Countries'}</span>${st.english?'<span class="chip">English Accents</span>':''}${st.conts?`<span class="chip">${esc(st.conts)}</span>`:''}<span class="chip">${st.rounds} Rounds</span></div>`}${err?`<p class="err">${esc(err)}</p>`:''}</div>
  <div class="foot">${host?`<button class="btn" data-a="duelstart" ${ids.length<2?'disabled':''}>Start Duel</button>`:`<p class="note" style="text-align:center">Waiting for ${esc(g.hn)} to start…</p>`}</div>`}
  if(!me)return spectator(g);
  const score=`<div class="sec vs"><span class="pl"><b>${g.sc[me.p]||0}</b><small>${esc(me.n)} (you)</small></span><span class="x">vs</span><span class="pl"><b>${opp?g.sc[opp.p]||0:0}</b><small>${opp?esc(opp.n):'—'}</small></span></div>`;
@@ -1384,7 +1409,7 @@ function soloView(){
  if(s.ph==='setup')return top()+`<div class="stack"><h2>Play <span class="y">Solo</span></h2><p class="note">Just you and the visitors. No imposter. Pick a clue, then guess the country.</p>
  <div class="sec"><div><span class="lab">How Does the Visitor Talk?</span>${seg('smode',[['listen','Listen'],['read','Read'],['both','Both']])}<p class="note" style="margin-top:6px">${S.smode==='read'?'The visitor\u2019s sentence is written down, no audio.':S.smode==='both'?'You hear the visitor and see the sentence written down.':'You only hear the visitor.'}</p>${''}</div>
  <div><span class="lab">Countries</span>${seg('diff',[['easy','Easy'],['all','Hard'],['expert','Expert']])}</div><div><span class="lab">English Accents</span>${seg('english',[['0','Off'],['1','On']])}<p class="note" style="margin-top:6px">Adds English speakers from places like Australia, Nigeria and Ireland. Use the accent and the clue.</p></div>
- <div class="row"><b>Rounds</b>${stepper('srounds',S.srounds,3,maxRounds(30))}</div></div></div>
+ <div class="row"><b>Rounds</b>${stepper('srounds',S.srounds,3,maxRounds(30))}</div>${advHtml()}</div></div>
  <div class="foot"><button class="btn" data-a="sstart">Start</button></div>`;
  if(s.ph==='over'){const pc=s.score/S.srounds;const msg=pc>=.9?'World traveller!':pc>=.6?'Seasoned tourist.':pc>=.3?'Collecting passport stamps.':'Time to book a holiday.';
   const tick='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',cross='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
@@ -1428,6 +1453,10 @@ app.addEventListener('click',e=>{
   case 'join':enter(false);break;
   case 'leave':if(!leaveArm){leaveArm=true;render();setTimeout(()=>{if(leaveArm){leaveArm=false;render()}},3500)}else leave();break;
   case 'inc':case 'dec':{const lim={imp:[1,4],timer:[0,10],rounds:[1,maxRounds(20)],target:[1,20],srounds:[3,maxRounds(30)]}[k];S[k]=Math.min(lim[1],Math.max(lim[0],S[k]+(a==='inc'?1:-1)));saveS();if(G){G.st=G.mode==='duel'?duelSt():stSum();pres()}render();break}
+  case 'adv':advOpen=!advOpen;advErr='';render();break;
+  case 'cont':{const v=t.dataset.v,off=(S.noconts||[]).slice(),j=off.indexOf(v);if(j>=0)off.splice(j,1);else off.push(v);const prev=S.noconts;S.noconts=off;
+   if(countriesAvail()<3){S.noconts=prev;advErr='That leaves too few countries. Keep at least one more continent ticked.'}else advErr='';
+   clampRounds();saveS();if(G){G.st=G.mode==='duel'?duelSt():stSum();pres()}render();break}
   case 'seg':S[k]=t.dataset.v;clampRounds();saveS();if(G){G.st=G.mode==='duel'?duelSt():stSum();pres()}render();break;
   case 'solo':solo={ph:'setup'};err='';render();scrollTo(0,0);break;
   case 'sstart':clampRounds();soloStart();break;
