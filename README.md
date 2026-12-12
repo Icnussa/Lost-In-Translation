@@ -29,7 +29,7 @@ A party game. A visitor says a sentence in their country's language, and the Det
    - **Build command:** `npm install`
    - **Start command:** `node server.js`
    - **Plan:** Free
-4. Click **Create Web Service**. After a minute or two you get a web address like `https://lost-in-translation.onrender.com`. That's the link to send people.
+4. Click **Create Web Service**. After a minute or two you get a web address like `https://lost-in-translation-89zl.onrender.com`. That's the link to send people.
 
 Every time you change a file on GitHub, Render updates the game by itself.
 
