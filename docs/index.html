@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lost in Translation</title>
+<meta name="theme-color" content="#141416">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Lost in Translation">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<!--
+  Boarding gate for Lost in Translation.
+  The game runs on a free Render service, which falls asleep after 15 quiet minutes
+  and shows Render's own "waking up" page. This page lives on GitHub Pages instead:
+  it shows a Lost in Translation loading screen, wakes the game, then opens it in place.
+  Change GAME below if the Render address ever changes.
+-->
+<style>
+:root{--bg:#141416;--panel:#1d1d21;--line:#2e2e35;--y:#FFE556;--red:#E5262E;--mute:#9a9aa3;--char:#141416}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);color:#fff;font-family:Rubik,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#game{position:absolute;inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);width:calc(100% - env(safe-area-inset-left) - env(safe-area-inset-right));height:calc(100% - env(safe-area-inset-top) - env(safe-area-inset-bottom));border:0;background:var(--bg);opacity:0;transition:opacity .4s}
+#game.on{opacity:1}
+#gate{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:calc(24px + env(safe-area-inset-top)) 22px calc(24px + env(safe-area-inset-bottom));background:radial-gradient(circle at 50% 18%,#FFE5561a,transparent 55%),radial-gradient(circle at 80% 90%,#E5262E14,transparent 50%),var(--bg);transition:opacity .45s,transform .45s;z-index:2}
+#gate.gone{opacity:0;transform:scale(1.03);pointer-events:none}
+.logo{display:flex;gap:7px}
+.logo i{display:grid;place-items:center;width:62px;height:76px;border-radius:12px;background:var(--y);color:var(--char);font:400 46px/1 "Archivo Black",sans-serif;font-style:normal;box-shadow:0 6px 0 #000;position:relative;animation:flip 2.6s ease-in-out infinite}
+.logo i:nth-child(2){background:var(--red);color:#fff;animation-delay:.18s}
+.logo i:nth-child(3){animation-delay:.36s}
+.logo i::after{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:#0003}
+@keyframes flip{0%,70%,100%{transform:rotateX(0)}80%{transform:rotateX(90deg)}90%{transform:rotateX(0)}}
+.name{text-align:center;margin-top:-8px}
+.name small{display:block;font:800 13px/1 Rubik,sans-serif;letter-spacing:3px;color:var(--mute);text-transform:uppercase}
+.name b{display:block;font:400 26px/1.15 "Archivo Black",sans-serif;color:var(--y);letter-spacing:.5px;margin-top:6px}
+.board{width:100%;max-width:380px;background:#0b0b0d;border:2px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 8px 0 #000}
+.board .hd{display:flex;justify-content:space-between;padding:10px 14px;border-bottom:2px dashed #2a2a30;font:800 12px/1 Rubik,sans-serif;letter-spacing:1.5px;color:var(--mute);text-transform:uppercase}
+.board .hd span:first-child{color:var(--y)}
+.row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;padding:14px;align-items:center}
+.row small{font:800 11px/1 Rubik,sans-serif;letter-spacing:1.5px;color:#76767e;text-transform:uppercase}
+.row b{font:400 16px/1.2 "Archivo Black",sans-serif;letter-spacing:.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#status{color:var(--y)}
+#status.ready{color:#fff}
+.track{position:relative;height:30px;margin:2px 14px 16px}
+.track::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:2px dashed #34343c}
+.track .fill{position:absolute;left:0;top:calc(50% - 2px);height:4px;border-radius:2px;background:var(--y);width:0;transition:width .8s ease}
+.track svg{position:absolute;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;color:var(--y);left:0;transition:left .8s ease}
+.fact{max-width:380px;min-height:70px;text-align:center;transition:opacity .35s}
+.fact small{display:block;font:800 12px/1 Rubik,sans-serif;letter-spacing:2px;color:var(--mute);text-transform:uppercase;margin-bottom:8px}
+.fact p{font-size:16px;line-height:1.45;color:#e8e6df}
+.help{font-size:13px;color:var(--mute);text-align:center;max-width:320px;line-height:1.45}
+.help a{color:var(--y);font-weight:700}
+@media (max-height:640px){.logo i{width:52px;height:64px;font-size:38px}#gate{gap:18px}.fact{min-height:60px}}
+@media (prefers-reduced-motion:reduce){.logo i{animation:none}}
+</style>
+</head>
+<body>
+<iframe id="game" title="Lost in Translation" allow="autoplay; clipboard-read; clipboard-write; fullscreen; web-share"></iframe>
+<main id="gate" aria-live="polite">
+  <div class="logo" aria-hidden="true"><i>L</i><i>I</i><i>T</i></div>
+  <div class="name"><small>Lost in</small><b>TRANSLATION</b></div>
+  <section class="board" aria-label="Flight status">
+    <div class="hd"><span>✈ Departures</span><span>Gate 01</span></div>
+    <div class="row">
+      <small>Flight</small><b>LIT 001</b>
+      <small>To</small><b>Somewhere Foreign</b>
+      <small>Status</small><b id="status">Checking in</b>
+    </div>
+    <div class="track" aria-hidden="true"><div class="fill" id="fill"></div><svg id="plane" viewBox="0 0 24 24" fill="currentColor"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" transform="rotate(90 12 12)"/></svg></div>
+  </section>
+  <div class="fact" id="fact"><small>Did you know?</small><p id="factText">There are more than 7,000 languages spoken in the world today.</p></div>
+  <p class="help" id="help">Warming up the engines. After a quiet spell this can take up to a minute.</p>
+</main>
+<script>
+const GAME='https://lost-in-translation.onrender.com';
+const FACTS=[
+ 'There are more than 7,000 languages spoken in the world today.',
+ 'Papua New Guinea has over 800 languages, more than any other country.',
+ 'Mandarin Chinese has more native speakers than any other language.',
+ 'Switzerland has four national languages: German, French, Italian and Romansh.',
+ 'The Hawaiian alphabet has only 13 letters.',
+ 'Khmer, spoken in Cambodia, has the longest alphabet in the world.',
+ 'Basque isn’t related to any other language we know of.',
+ 'India officially recognises 22 languages in its constitution.',
+ 'Spanish is an official language in about 20 countries.',
+ 'Icelanders can still read sagas written around 800 years ago.'
+];
+const STEPS=['Checking in','Bag drop','Security','Boarding','Taxiing'];
+const $=id=>document.getElementById(id);
+let t0=Date.now(),step=0,fi=Math.floor(Math.random()*FACTS.length),done=false;
+$('factText').textContent=FACTS[fi];
+function progress(p){p=Math.max(0,Math.min(100,p));$('fill').style.width=p+'%';$('plane').style.left=p+'%'}
+setInterval(()=>{if(done)return;const f=$('fact');f.style.opacity=0;setTimeout(()=>{fi=(fi+1)%FACTS.length;$('factText').textContent=FACTS[fi];f.style.opacity=1},350)},6000);
+setInterval(()=>{if(done)return;const s=(Date.now()-t0)/1000;
+ // Eases towards 92% over about a minute; the last bit fills when the game answers
+ progress(92*(1-Math.exp(-s/22)));
+ const n=Math.min(STEPS.length-1,Math.floor(s/10));if(n!==step){step=n;$('status').textContent=STEPS[n]}
+ if(s>75)$('help').innerHTML='Still waking up. If it gets stuck, <a href="'+GAME+'">open the game directly</a>.';
+},500);
+async function ping(){
+ try{const c=new AbortController();const to=setTimeout(()=>c.abort(),8000);
+  const r=await fetch(GAME+'/health?t='+Date.now(),{cache:'no-store',signal:c.signal});clearTimeout(to);
+  if(r.ok&&(await r.text()).trim()==='ok')return board();
+ }catch(e){}
+ setTimeout(ping,2000);
+}
+function board(){
+ done=true;progress(100);$('status').textContent='Now boarding';$('status').classList.add('ready');$('help').textContent='Enjoy your flight!';
+ const f=$('game');f.onload=()=>{f.classList.add('on');setTimeout(()=>{$('gate').classList.add('gone');setTimeout(()=>$('gate').remove(),500)},Date.now()-t0<1500?150:700)};
+ f.src=GAME+'/';
+}
+ping();
+</script>
+</body>
+</html>
