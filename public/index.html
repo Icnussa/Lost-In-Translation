@@ -354,6 +354,70 @@ details.how ol{margin:0 0 14px;padding-left:20px;display:grid;gap:6px;font-size:
 .tr-cell small{display:block;font-size:11.5px;font-weight:800;letter-spacing:.3px;color:#8d8d95;text-transform:uppercase}
 .tr-cell b{display:block;font-size:16px;font-weight:800;line-height:1.25;overflow-wrap:anywhere}
 .trip-ft{padding:0 16px 14px;font-size:13px;color:var(--mute);text-align:center}
+/* daily challenge + passport */
+.pp.daily .ic{background:#2a2614;color:var(--y);border-color:#4a4322}
+.pcover,.passport{border-radius:22px;overflow:hidden;border:2px solid var(--line);background:var(--panel)}
+.pc-top,.pp-top{display:flex;justify-content:space-between;align-items:center;padding:11px 16px;background:#0b0b0d;border-bottom:2px dashed #2a2a30;font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#8d8d95}
+.pc-top span{display:flex;align-items:center;gap:6px;color:var(--y)}.pc-top svg{width:15px;height:15px}
+.pc-top b{font-family:"Archivo Black";font-weight:400;font-size:15px;color:#fff;letter-spacing:1px}
+.pc-body{padding:16px;display:grid;gap:10px}
+.pc-date{font-weight:800;color:var(--mute);font-size:14px}
+.pc-streak{display:grid;grid-template-columns:48px 1fr auto;gap:12px;align-items:center;padding:12px 14px;border-radius:16px;background:var(--soft);border:2px solid var(--line)}
+.pc-streak i{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:#FFE5561c;color:var(--y)}.pc-streak i svg{width:26px;height:26px}
+.pc-streak b{display:block;font-family:"Archivo Black";font-weight:400;font-size:28px;line-height:1}
+.pc-streak small{font-size:13px;font-weight:800;color:var(--mute)}
+.pc-best{text-align:right}.pc-best b{font-size:20px;color:var(--mute)}
+.pc-done{text-align:center;padding:14px;border-radius:16px;border:2px dashed #FFE55666;display:grid;gap:4px}
+.pc-done small{font-weight:800;color:var(--mute);font-size:13px}.pc-done b{font-family:"Archivo Black";font-weight:400;font-size:34px;color:var(--y)}
+.pc-done .sq{font-size:22px;letter-spacing:3px}
+.pc-done .cd{font-weight:800;color:#fff}
+.foot .btn svg{width:20px;height:20px;vertical-align:-4px;margin-right:6px}
+.passport{background:linear-gradient(180deg,#1b2233,#151a26)}
+.pp-top{background:#0e1320}.pp-top span{color:var(--y)}.pp-top b{font-family:"Archivo Black";font-weight:400;letter-spacing:1.5px;color:#cfd6e6}
+.pp-id{display:grid;grid-template-columns:76px 1fr;gap:14px;padding:16px;align-items:center;border-bottom:1px solid #2a3248}
+.pp-photo{width:76px;height:92px;border-radius:10px;display:grid;place-items:center;background:#0e1320;border:2px solid #34405c;font-family:"Archivo Black";font-size:40px;color:var(--y)}
+.pp-id small{display:block;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#8a93a8}
+.pp-id b{display:block;font-size:18px;font-weight:800;margin-bottom:6px;overflow-wrap:anywhere}
+.pp-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:14px 12px;border-bottom:1px solid #2a3248;text-align:center}
+.pp-stats b{display:block;font-family:"Archivo Black";font-weight:400;font-size:24px}
+.pp-stats small{font-size:11px;font-weight:800;color:#8a93a8;line-height:1.2;display:block}
+.pp-sec{padding:14px 16px;display:grid;gap:10px;border-bottom:1px solid #2a3248}
+.dist{display:grid;gap:6px}
+.dr{display:grid;grid-template-columns:18px 1fr;gap:8px;align-items:center;font-weight:800;font-size:14px}
+.dr i{display:block;font-style:normal;min-width:24px;padding:3px 8px;border-radius:6px;background:#2f3850;text-align:right;font-size:13px}
+.dr.now i{background:var(--y);color:var(--char)}
+.stamps{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:12px}
+.pstamp{display:grid;justify-items:center;gap:5px;padding:9px 6px;border:2px dashed #FFE55588;border-radius:50% 50% 46% 46%/40% 40% 60% 60%;transform:rotate(var(--r));text-align:center}
+.pstamp .flag{width:44px;height:33px;border-width:2px;box-shadow:none;transform:none;animation:none;border-radius:5px}
+.pstamp small{font-size:10.5px;font-weight:800;color:#d9dfec;line-height:1.15;text-transform:uppercase}
+.pp-mrz{padding:12px 16px 14px;font-family:ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:2px;color:#6f7890;overflow:hidden;white-space:nowrap}
+/* vs friends leaderboard, standings, series */
+.lb{display:grid;gap:6px}
+.lbp{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 10px;border-radius:10px;font-weight:800}
+.lbp.me{background:#FFE5561a}
+.lbp i{width:12px;height:12px;border-radius:50%}
+.lbp em{font-style:normal;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lbp b{font-family:"Archivo Black";font-weight:400;font-size:18px}
+.standings{list-style:none;display:grid;gap:8px;padding:0;margin:0}
+.standings li{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 14px;border-radius:14px;background:var(--panel);border:2px solid var(--line);font-weight:800}
+.standings li.me{border-color:#FFE55680}
+.standings .rk{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--soft);font-family:"Archivo Black";font-size:14px}
+.standings li:first-child .rk{background:var(--y);color:var(--char)}
+.standings .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.standings b{font-family:"Archivo Black";font-weight:400;font-size:20px}
+.series{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:center;padding:12px 14px;border-radius:16px;background:var(--panel);border:2px solid #FFE55655}
+.series i{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:#FFE5561c;color:var(--y)}.series i svg{width:22px;height:22px}
+.series small{display:block;font-size:12px;font-weight:800;color:var(--mute);text-transform:uppercase;letter-spacing:.5px}
+.series b{font-size:17px;font-weight:800}
+/* sound toggle, how to play, toast */
+.ico.snd{display:flex;align-items:center;gap:6px;margin-left:auto}.ico.snd svg{width:18px;height:18px}
+.ico.snd[aria-pressed=false]{color:var(--mute)}
+.howto{margin-top:10px;border-top:2px solid var(--line);padding-top:6px}
+.howbody{display:grid;gap:14px;padding:4px 2px 10px}
+.howbody b{display:block;font-size:16px;color:var(--y);margin-bottom:4px}
+.howbody p{font-size:14.5px;line-height:1.5;color:#d9d7cf}.howbody p+p{margin-top:6px}
+.toast{position:fixed;left:50%;bottom:calc(110px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;transition:.25s;background:#f4f1e8;color:var(--char);font-weight:800;padding:12px 18px;border-radius:14px;z-index:50;width:max-content;max-width:88vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
 /* one phone */
 .turn{text-align:center;display:grid;gap:2px;padding:12px;border-radius:16px;background:var(--soft)}
 .turn small{color:var(--mute);font-weight:700;font-size:13px}.turn b{font-family:"Archivo Black";font-weight:400;font-size:24px}
@@ -1076,7 +1140,7 @@ function hostTick(){
 }
 // A country has a voice if it has recordings (every one but Armenia) or this phone can speak it.
 let REC=null;
-try{fetch('/audio-list',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(a=>{if(Array.isArray(a))REC=new Set(a)}).catch(()=>{})}catch(e){}
+let RECP=Promise.resolve();try{RECP=fetch('/audio-list',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(a=>{if(Array.isArray(a))REC=new Set(a)}).catch(()=>{})}catch(e){}
 const FIRSTROW={};C.forEach((c,i)=>{if(!(c[0] in FIRSTROW))FIRSTROW[c[0]]=i});
 const rowSlug=c=>slug(FIRSTROW[c[0]]===C.indexOf(c)?c[0]:c[0]+' '+c[2]);
 const hasVoice=c=>(REC?REC.has(rowSlug(c)):FIRSTROW[c[0]]===C.indexOf(c)&&c[0]!=='Armenia')||canSpeak(c[2]);
@@ -1138,7 +1202,7 @@ function makeRound(read,line,needVoice,lc){
  if(!pool.length)pool=C.map((c,i)=>i).filter(i=>baseLevel(C[i]));
  // English accents only when switched on
  if(S.english!=='1'){const ne=pool.filter(i=>!C[i][2].startsWith('en-'));if(ne.length)pool=ne}
- if(needVoice){const sp=pool.filter(i=>hasVoice(C[i]));if(sp.length)pool=sp}
+ if(needVoice){const sp=pool.filter(i=>DAILY_MODE&&REC?REC.has(rowSlug(C[i])):hasVoice(C[i]));if(sp.length)pool=sp}
  {const capped=pool.filter(i=>{const l=langOf(C[i]);return !(l in LANG_CAP&&(lc[l]||0)>=LANG_CAP[l])});if(capped.length)pool=capped}
  // No country twice in the same game
  {const usedC=lc.used||(lc.used=[]),fresh=pool.filter(i=>!usedC.includes(C[i][0]));if(fresh.length)pool=fresh}
@@ -1198,7 +1262,7 @@ async function say(text,lang,key){
 }
 
 /* ---------- views ---------- */
-const top=()=>`<div class="top"><span style="display:flex;gap:8px;align-items:center">${!R&&duelMenu?'<button class="ico" data-a="leave">Back</button>':''}${R||local||solo?`<button class="ico ${leaveArm?'arm':''}" data-a="leave">${leaveArm?(R?'Tap Again to Leave':'Tap Again to Quit'):(R?'Leave':'Quit')}</button>`:''}${R||local||solo?'<span class="brand"><small>LOST IN</small><b>TRANSLATION</b></span>':''}</span>${R?`<span class="codechip">${esc(code)}</span>`:local?'<span class="codechip">ONE PHONE</span>':solo?'<span class="codechip">SOLO</span>':''}</div>`;
+const top=()=>`<div class="top"><span style="display:flex;gap:8px;align-items:center">${!R&&duelMenu?'<button class="ico" data-a="leave">Back</button>':''}${R||local||solo?`<button class="ico ${leaveArm?'arm':''}" data-a="leave">${leaveArm?(R?'Tap Again to Leave':'Tap Again to Quit'):(R?'Leave':'Quit')}</button>`:''}${R||local||solo?'<span class="brand"><small>LOST IN</small><b>TRANSLATION</b></span>':''}</span>${R?`<span class="codechip">${esc(code)}</span>`:local?'<span class="codechip">ONE PHONE</span>':solo?`<span class="codechip">${solo.daily?'DAILY':'SOLO'}</span>`:!duelMenu?`<button class="ico snd" data-a="sfx" aria-pressed="${sfxOn()}" aria-label="Sound effects ${sfxOn()?'on':'off'}">${xi(sfxOn()?'vol':'mute')}<span>${sfxOn()?'Sound On':'Sound Off'}</span></button>`:''}</div>`;
 const MSG='Multiplayer needs the game server. Open the game from its web address, or use Pass and Play.';
 const BOARD=[['Ciao!','LANDED'],['Hola, ¿qué tal?','BOARDING'],['こんにちは','LYING'],['Привет!','LANDED'],['Bonjour !','DELAYED'],['Merhaba!','LANDED'],['안녕하세요','BOARDING'],['Γεια σου!','LYING'],['Olá, tudo bem?','LANDED'],['नमस्ते','DELAYED'],['Hallo!','LANDED'],['Sawasdee','LYING']];
 function home(){
@@ -1217,7 +1281,9 @@ function home(){
  <div><label class="lab" for="code">Got a Room Code?</label><div class="joinrow"><input type="text" id="code" value="${esc(joinCode)}" maxlength="4" placeholder="CODE" autocapitalize="characters" autocomplete="off" aria-label="Room code"><button class="btn alt" data-a="join" ${roomState!=='ok'||busy?'disabled':''}>Join</button></div></div>
  ${err?`<p class="err">${esc(err)}</p>`:''}</section>
  <button class="pp" data-a="local"><span class="ic">${ICON.phone}</span><span><b>Pass and Play</b><small>One phone, passed around the room</small></span><span class="ar">${ICON.arrow}</span></button>
- <div class="minirow"><button class="solob" data-a="solo">Play Solo</button><button class="solob" data-a="duelmenu">Vs a Friend</button></div></div>`;
+ <button class="pp daily" data-a="daily"><span class="ic">${xi('cal')}</span><span><b>Daily Challenge</b><small>${(()=>{const t=DS().days[dkey()];return t&&t.done?`Done today · ${t.score}/${DAILY_N}`:'5 visitors · Same for everyone'})()}</small></span><span class="ar">${ICON.arrow}</span></button>
+ <div class="minirow"><button class="solob" data-a="solo">Play Solo</button><button class="solob" data-a="duelmenu">Vs a Friend</button></div>
+ ${howHtml()}</div>`;
 }
 let boardI=3;
 setInterval(()=>{const rows=document.querySelectorAll('.br');if(!rows.length||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
@@ -1362,20 +1428,137 @@ let advOpen=false;
 const contCount=x=>new Set(C.filter(c=>baseLevel(c)&&(S.english==='1'||!c[2].startsWith('en-'))&&((Z[c[0]]||[])[0]||'').split(' and ').includes(x)).map(c=>c[0])).size;
 const advHtml=()=>{const off=S.noconts||[];return `<div class="adv"><button class="advbtn" data-a="adv" aria-expanded="${advOpen}"><span>Advanced Settings${off.length?`<em>${(()=>{const on=CONTS.filter(x=>!off.includes(x));return on.length<=3?on.join(', '):on.length+' of '+CONTS.length+' continents'})()}</em>`:''}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>${advOpen?`<div class="advbody"><span class="lab">Continents</span><p class="note">Only ticked continents appear in the game. North America includes Central America and the Caribbean.</p><div class="ticks">${CONTS.map(x=>{const on=!off.includes(x);return `<button data-a="cont" data-v="${x}" aria-pressed="${on}"><i>${on?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':''}</i><span>${x}</span><small>${contCount(x)}</small></button>`}).join('')}</div>${advErr?`<p class="err">${esc(advErr)}</p>`:''}</div>`:''}</div>`};
 let advErr='';
+
+// ---------- small icons (Tabler Icons, MIT) ----------
+const XI_P={"cal": "<path d=\"M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2l0 -12\"/><path d=\"M16 3l0 4\"/><path d=\"M8 3l0 4\"/><path d=\"M4 11l16 0\"/><path d=\"M8 15h2v2h-2l0 -2\"/>", "share": "<path d=\"M3 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0\"/><path d=\"M15 6a3 3 0 1 0 6 0a3 3 0 1 0 -6 0\"/><path d=\"M15 18a3 3 0 1 0 6 0a3 3 0 1 0 -6 0\"/><path d=\"M8.7 10.7l6.6 -3.4\"/><path d=\"M8.7 13.3l6.6 3.4\"/>", "vol": "<path d=\"M15 8a5 5 0 0 1 0 8\"/><path d=\"M17.7 5a9 9 0 0 1 0 14\"/><path d=\"M6 15h-2a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1h2l3.5 -4.5a.8 .8 0 0 1 1.5 .5v14a.8 .8 0 0 1 -1.5 .5l-3.5 -4.5\"/>", "mute": "<path d=\"M15 8a5 5 0 0 1 1.912 4.934m-1.377 2.602a5 5 0 0 1 -.535 .464\"/><path d=\"M17.7 5a9 9 0 0 1 2.362 11.086m-1.676 2.299a9 9 0 0 1 -.686 .615\"/><path d=\"M9.069 5.054l.431 -.554a.8 .8 0 0 1 1.5 .5v2m0 4v8a.8 .8 0 0 1 -1.5 .5l-3.5 -4.5h-2a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1h2l1.294 -1.664\"/><path d=\"M3 3l18 18\"/>", "trophy": "<path d=\"M8 21l8 0\"/><path d=\"M12 17l0 4\"/><path d=\"M7 4l10 0\"/><path d=\"M17 4v8a5 5 0 0 1 -10 0v-8\"/><path d=\"M3 9a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\"/><path d=\"M17 9a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\"/>", "flame": "<path d=\"M12 10.941c2.333 -3.308 .167 -7.823 -1 -8.941c0 3.395 -2.235 5.299 -3.667 6.706c-1.43 1.408 -2.333 3.294 -2.333 5.588c0 3.704 3.134 6.706 7 6.706c3.866 0 7 -3.002 7 -6.706c0 -1.712 -1.232 -4.403 -2.333 -5.588c-2.084 3.353 -3.257 3.353 -4.667 2.235\"/>", "stamp": "<path d=\"M21 17.85h-18c0 -4.05 1.421 -4.05 3.79 -4.05c5.21 0 1.21 -4.59 1.21 -6.8a4 4 0 1 1 8 0c0 2.21 -4 6.8 1.21 6.8c2.369 0 3.79 0 3.79 4.05\"/><path d=\"M5 21h14\"/>", "book": "<path d=\"M6 4h11a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-11a1 1 0 0 1 -1 -1v-14a1 1 0 0 1 1 -1m3 0v18\"/><path d=\"M13 8l2 0\"/><path d=\"M13 12l2 0\"/>"};
+const xi=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${XI_P[k]||''}</svg>`;
+function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.classList.add('on'),10);setTimeout(()=>{t.classList.remove('on');setTimeout(()=>t.remove(),300)},2200)}
+
+// ---------- Daily Challenge: same 5 visitors for everyone, one go a day ----------
+const DAILY_N=5,DAILY_START='2026-12-12',SHARE_URL='https://icnussa.github.io/Lost-In-Translation/';
+let DAILY_MODE=false;
+const dkey=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const dayNo=k=>Math.round((new Date(k+'T12:00:00')-new Date(DAILY_START+'T12:00:00'))/864e5)+1;
+const dLong=k=>new Date(k+'T12:00:00').toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'long'});
+const hashStr=t=>{let h=1779033703^t.length;for(let i=0;i<t.length;i++){h=Math.imul(h^t.charCodeAt(i),3432918353);h=h<<13|h>>>19}return h>>>0};
+const mulberry=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+function dailyRounds(k){
+ // Fixed settings (Hard countries, no English accents, all continents, listen) and a seeded shuffle, so every phone gets the same visitors
+ const keep={diff:S.diff,english:S.english,noconts:S.noconts},rnd0=Math.random,lc={},out=[];
+ S.diff='all';S.english='0';S.noconts=[];DAILY_MODE=true;
+ try{for(let i=0;i<DAILY_N;i++){Math.random=mulberry(hashStr('LIT-daily-'+k+'-'+i));out.push(makeRound(false,'random',true,lc))}}
+ finally{Math.random=rnd0;DAILY_MODE=false;Object.assign(S,keep)}
+ return out;
+}
+const DS=()=>{const d=store.get('daily',null);return d&&d.days?d:{days:{}}};
+function saveDay(k,rec){const d=DS();d.days[k]=rec;store.set('daily',d)}
+function dStats(){
+ const d=DS().days,keys=Object.keys(d).filter(k=>d[k]&&d[k].done).sort(),dist=[0,0,0,0,0,0];
+ keys.forEach(k=>dist[Math.max(0,Math.min(5,d[k].score|0))]++);
+ const has=new Set(keys),day=new Date();if(!has.has(dkey(day)))day.setDate(day.getDate()-1);
+ let cur=0;while(has.has(dkey(day))){cur++;day.setDate(day.getDate()-1)}
+ let best=0,run=0,prev=null;for(const k of keys){const dt=new Date(k+'T12:00:00');run=prev&&Math.round((dt-prev)/864e5)===1?run+1:1;best=Math.max(best,run);prev=dt}
+ const stamps=[...new Set(keys.flatMap(k=>(d[k].hist||[]).filter(h=>h.ok).map(h=>h.c)))];
+ return{played:keys.length,dist,cur,best,stamps,avg:keys.length?keys.reduce((a,k)=>a+(d[k].score|0),0)/keys.length:0};
+}
+const dSquares=rec=>(rec.hist||[]).map(h=>h.ok?'🟨':'🟥').join('');
+async function shareDaily(k){
+ const rec=DS().days[k];if(!rec)return;
+ const txt=`Lost in Translation · Daily #${dayNo(k)}\n✈️ ${rec.score}/${DAILY_N}\n${dSquares(rec)}\n${SHARE_URL}`;
+ try{if(navigator.share){await navigator.share({text:txt});return}}catch(e){if(e&&e.name==='AbortError')return}
+ try{await navigator.clipboard.writeText(txt);toast('Result copied. Paste it anywhere.')}catch(e){toast('Couldn’t copy the result')}
+}
+const untilMidnight=()=>{const n=new Date(),m=new Date(n);m.setHours(24,0,0,0);const ms=m-n,h=Math.floor(ms/36e5),mi=Math.floor(ms%36e5/6e4);return `${h}h ${String(mi).padStart(2,'0')}m`};
+setInterval(()=>{const el=document.getElementById('dcount');if(el)el.textContent=untilMidnight()},20000);
+async function dailyStart(){
+ solo={daily:true,ph:'loading'};render();
+ await Promise.race([RECP,new Promise(z=>setTimeout(z,4000))]);
+ const k=dkey(),rec=DS().days[k]||{score:0,hist:[],done:false};
+ if(rec.done){solo={daily:true,ph:'dhome'};render();return}
+ solo={daily:true,k,rounds:dailyRounds(k),round:rec.hist.length,score:rec.score|0,hist:rec.hist.slice(),lc:{},st:{allplay:true},fresh:true};
+ soloNext();
+}
+function dailyHome(){
+ const k=dkey(),rec=DS().days[k],st=dStats(),done=rec&&rec.done,part=rec&&!rec.done&&rec.hist&&rec.hist.length;
+ return top()+`<div class="stack"><section class="pcover"><div class="pc-top"><span>${xi('cal')} Daily Challenge</span><b>#${dayNo(k)}</b></div>
+ <div class="pc-body"><p class="pc-date">${esc(dLong(k))}</p><h2>Today’s <span class="y">Visitors</span></h2><p class="note">Five visitors, the same for everyone. You hear each one and can pick a clue. One go a day.</p>
+ <div class="pc-streak"><i>${xi('flame')}</i><span><b>${st.cur}</b><small>day streak</small></span><span class="pc-best"><b>${st.best}</b><small>best</small></span></div>
+ ${done?`<div class="pc-done"><small>Today</small><b>${rec.score}/${DAILY_N}</b><span class="sq">${dSquares(rec)}</span><p class="note">Next challenge in <span class="cd" id="dcount">${untilMidnight()}</span></p></div>`:''}</div></section></div>
+ <div class="foot">${done?`<button class="btn" data-a="dshare">${xi('share')} Share My Result</button>`:`<button class="btn" data-a="dstart">${part?`Continue (${rec.hist.length} of ${DAILY_N} done)`:'Start Today’s Challenge'}</button>`}<button class="btn alt" data-a="dpass">${xi('book')} My Passport</button></div>`;
+}
+function passportView(){
+ const st=dStats(),k=dkey(),today=DS().days[k],mx=Math.max(1,...st.dist),nm=(name||'').trim()||'Traveller';
+ return top()+`<div class="stack"><section class="passport"><div class="pp-top"><span>Passport</span><b>LOST IN TRANSLATION</b></div>
+ <div class="pp-id"><div class="pp-photo">${esc(nm.charAt(0).toUpperCase())}</div><div><small>Holder</small><b>${esc(nm)}</b><small>Countries stamped</small><b>${st.stamps.length}</b></div></div>
+ <div class="pp-stats"><div><b>${st.played}</b><small>Played</small></div><div><b>${st.played?st.avg.toFixed(1):'0'}</b><small>Average</small></div><div><b>${st.cur}</b><small>Streak</small></div><div><b>${st.best}</b><small>Best streak</small></div></div>
+ <div class="pp-sec"><span class="lab">Scores</span><div class="dist">${[5,4,3,2,1,0].map(n=>`<div class="dr ${today&&today.done&&today.score===n?'now':''}"><span>${n}</span><i style="width:${Math.max(8,Math.round(st.dist[n]/mx*100))}%">${st.dist[n]}</i></div>`).join('')}</div></div>
+ <div class="pp-sec"><span class="lab">Stamps</span>${st.stamps.length?`<div class="stamps">${st.stamps.map((c,i)=>`<span class="pstamp" style="--r:${(hashStr(c)%17)-8}deg">${flagImg(c)}<small>${esc(c)}</small></span>`).join('')}</div>`:'<p class="note">Get a Daily Challenge visitor right to collect their country’s stamp.</p>'}</div>
+ <p class="pp-mrz">P&lt;LIT&lt;&lt;${esc(nm.toUpperCase().replace(/[^A-Z]/g,'&lt;').slice(0,14))}&lt;&lt;&lt;&lt;&lt;&lt;</p></section></div>
+ <div class="foot"><button class="btn alt" data-a="daily">Back to Daily Challenge</button></div>`;
+}
+
+// ---------- Sound effects (made with Web Audio, no files). Mute is saved. ----------
+let AC=null;
+const sfxOn=()=>S.sfx!=='0';
+function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return null}}if(AC.state==='suspended')AC.resume().catch(()=>{});return AC}
+addEventListener('pointerdown',()=>{if(sfxOn())ac()},{passive:true});
+function noiseBuf(a){if(a._nb)return a._nb;const b=a.createBuffer(1,Math.floor(a.sampleRate*0.6),a.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;a._nb=b;return b}
+function sClack(n){const a=sfxOn()&&ac();if(!a)return;n=n||5;const t0=a.currentTime+0.03,out=a.createGain();out.gain.value=0.45;out.connect(a.destination);
+ for(let i=0;i<n;i++){const t=t0+i*0.05+Math.random()*0.014;
+  const src=a.createBufferSource();src.buffer=noiseBuf(a);const bp=a.createBiquadFilter();bp.type='bandpass';bp.frequency.value=1900+Math.random()*900;bp.Q.value=1.6;
+  const g=a.createGain();g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(0.32,t+0.002);g.gain.exponentialRampToValueAtTime(0.0001,t+0.04);
+  src.connect(bp);bp.connect(g);g.connect(out);src.start(t,Math.random()*0.4,0.06);
+  const o=a.createOscillator();o.type='triangle';o.frequency.setValueAtTime(360+Math.random()*80,t);const og=a.createGain();og.gain.setValueAtTime(0.0001,t);og.gain.linearRampToValueAtTime(0.05,t+0.002);og.gain.exponentialRampToValueAtTime(0.0001,t+0.035);o.connect(og);og.connect(out);o.start(t);o.stop(t+0.06)}}
+function sThud(ok){const a=sfxOn()&&ac();if(!a)return;const t=a.currentTime+0.01;
+ const o=a.createOscillator();o.type='sine';o.frequency.setValueAtTime(ok?160:125,t);o.frequency.exponentialRampToValueAtTime(ok?58:46,t+0.16);
+ const g=a.createGain();g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(0.5,t+0.006);g.gain.exponentialRampToValueAtTime(0.0001,t+0.3);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+0.32);
+ const src=a.createBufferSource();src.buffer=noiseBuf(a);const lp=a.createBiquadFilter();lp.type='lowpass';lp.frequency.value=ok?1500:900;
+ const ng=a.createGain();ng.gain.setValueAtTime(0.0001,t);ng.gain.linearRampToValueAtTime(0.22,t+0.003);ng.gain.exponentialRampToValueAtTime(0.0001,t+0.09);src.connect(lp);lp.connect(ng);ng.connect(a.destination);src.start(t,0,0.12)}
+function sChime(){const a=sfxOn()&&ac();if(!a)return;const t0=a.currentTime+0.04,out=a.createGain();out.gain.value=0.15;const lp=a.createBiquadFilter();lp.type='lowpass';lp.frequency.value=3200;out.connect(lp);lp.connect(a.destination);
+ [[659.25,0],[523.25,0.42]].forEach(([f,d])=>{const t=t0+d;[[1,1,1.8],[2,0.14,0.8],[3,0.04,0.5]].forEach(([m,v,len])=>{const o=a.createOscillator();o.type='sine';o.frequency.value=f*m;const g=a.createGain();g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(v,t+0.012);g.gain.exponentialRampToValueAtTime(0.0001,t+len);o.connect(g);g.connect(out);o.start(t);o.stop(t+len+0.05)})})}
+let sfxKey='';
+function sfxAfterRender(){
+ // Plays a sound when the screen moves to a new round, a result or the start of a game
+ let k='',ev=null;
+ if(solo&&solo.ci!=null&&(solo.ph==='play'||solo.ph==='result')){k='s'+(solo.daily?'d':'')+solo.round+solo.ph+(solo.k||'');
+  if(k!==sfxKey)ev=solo.ph==='result'?(solo.ok?'ok':'bad'):(solo.round===1||solo.fresh)?'start':'round';if(solo.ph==='play')solo.fresh=false}
+ else{const g=(R||local)&&hostG();if(g&&g.rid!=null){k='g'+g.rid+g.ph;
+  if(k!==sfxKey&&sfxKey){if(g.mode==='duel'){if(g.ph==='play')ev=g.round===1?'start':'round';else if(g.ph==='result'){const r=(g.res||{})[pid];if(r)ev=r.ok?'ok':'bad'}}
+   else{if(g.ph==='role')ev=g.round===1?'start':'round';else if(g.ph==='result')ev=g.ok?'ok':'bad'}}}}
+ if(k)sfxKey=k;
+ if(ev==='start')sChime();else if(ev==='round')sClack(5);else if(ev==='ok'||ev==='bad')setTimeout(()=>sThud(ev==='ok'),480);
+}
+
+// ---------- Rematch series ----------
+function seriesHtml(g){const sr=g.series||{},ps=(g.pl||[]).map(p=>({n:p.n,w:sr[p.p]||0})).sort((a,b)=>b.w-a.w);
+ if(!ps.length||!ps.some(p=>p.w))return '';
+ const line=ps.length===2?(ps[0].w===ps[1].w?`Series tied ${ps[0].w}–${ps[1].w}`:`${esc(ps[0].n)} leads ${ps[0].w}–${ps[1].w}`):ps.map(p=>`${esc(p.n)} ${p.w}`).join(' · ');
+ return `<div class="series"><i>${xi('trophy')}</i><span><small>Series</small><b>${line}</b></span></div>`}
+
+// ---------- How to play (home screen) ----------
+let howOpen=false;
+const howHtml=()=>`<div class="howto"><button class="advbtn" data-a="howto" aria-expanded="${howOpen}"><span>How to Play</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>${howOpen?`<div class="howbody">
+ <div><b>Play Together</b><p>For 3 or more players, each on their own phone. One person creates a game and everyone else joins with the 4-letter room code.</p><p>Each round a visitor says a sentence in their own language. Everyone is a detective except the imposter, who secretly knows the country and tries to lead the group astray. Vote on one of three clue cards, then everyone votes for the country. The majority answer is locked in. If the group gets it wrong, vote out who you think the imposter is.</p></div>
+ <div><b>Scoring</b><p>Group right: every detective gets 1 point. Group wrong and the imposter isn’t caught: the imposter gets 2. Group wrong but the imposter is caught: the imposter gets 1.</p></div>
+ <div><b>Pass and Play</b><p>The same game on one phone. Pass it around so each player can see their role and vote in secret.</p></div>
+ <div><b>Daily Challenge</b><p>Five visitors, the same for everyone, with one go a day. Keep your streak going and collect stamps in your passport.</p></div>
+ <div><b>Play Solo</b><p>Practise on your own. Guess straight away or pick a clue first, then see how you did on your boarding pass.</p></div>
+ <div><b>Vs a Friend</b><p>2 to 6 players, each on their own phone. Everyone hears the same visitor, picks their own clue and guesses. Most points wins, and rematches build up a series score.</p></div>
+</div>`:''}</div>`;
 function duelMenuView(){
- return top()+`<div class="stack"><h2>Vs a <span class="y">Friend</span></h2><p class="note">A one-on-one. You both hear the same visitor, pick your own clue and guess on your own phone. Most points wins. No imposter.</p>
- <section class="ticket"><div class="tk-top"><span>Boarding pass</span><b>1 V 1</b></div>
+ return top()+`<div class="stack"><h2>Vs a <span class="y">Friend</span></h2><p class="note">For 2 to 6 players. Everyone hears the same visitor, picks their own clue and guesses on their own phone. Most points wins. No imposter.</p>
+ <section class="ticket"><div class="tk-top"><span>Boarding pass</span><b>2–6 PLAYERS</b></div>
  <div><label class="lab" for="nm">Passenger Name</label><input type="text" id="nm" value="${esc(name)}" maxlength="18" autocapitalize="words" autocomplete="off"></div>
- <button class="btn" data-a="duelcreate" ${roomState!=='ok'||busy?'disabled':''}>${busy||'Create a Duel'}</button>
+ <button class="btn" data-a="duelcreate" ${roomState!=='ok'||busy?'disabled':''}>${busy||'Create a Game'}</button>
  <div class="tk-cut"></div>
  <div><label class="lab" for="code">Got a Room Code?</label><div class="joinrow"><input type="text" id="code" value="${esc(joinCode)}" maxlength="4" placeholder="CODE" autocapitalize="characters" autocomplete="off" aria-label="Room code"><button class="btn alt" data-a="join" ${roomState!=='ok'||busy?'disabled':''}>Join</button></div></div>
  ${err?`<p class="err">${esc(err)}</p>`:''}</section></div>`;
 }
 function duelRound(){
  const m=conn();let pl=G.pl.filter(p=>m[p.p]).map(p=>({p:p.p,n:String(m[p.p].nm).slice(0,18)}));
- for(const id in m)if(pl.length<2&&!pl.some(p=>p.p===id))pl.push({p:id,n:String(m[id].nm).slice(0,18)});
- pl=pl.slice(0,2).map((p,i)=>({...p,c:i}));
- if(pl.length<2){err='You need a friend in the room to start.';render();return}
+ for(const id in m)if(pl.length<6&&!pl.some(p=>p.p===id))pl.push({p:id,n:String(m[id].nm).slice(0,18)});
+ pl=pl.slice(0,6).map((p,i)=>({...p,c:i}));
+ if(pl.length<2){err='You need at least one friend in the room to start.';render();return}
  err='';const read=S.smode==='read',both=S.smode==='both',rd=makeRound(read||both,'random',!read,G.lc||(G.lc={}));
  for(const p of pl)if(!(p.p in G.sc))G.sc[p.p]=0;
  if(!read)prefetchClips(C[rd.ci],rd.li);
@@ -1391,15 +1574,22 @@ function duelTick(){
 function duelView(g){
  const m=conn(),me=g.pl.find(p=>p.p===pid),opp=g.pl.find(p=>p.p!==pid),st=g.st||{};
  if(g.ph==='lobby'){const ids=Object.keys(m),names=ids.map(id=>esc(String(m[id].nm).slice(0,18))+(id===pid?' (you)':''));
-  return top()+`<div class="stack"><div class="bigcode"><small>Room Code</small><b>${esc(code)}</b><small>Your friend taps Vs a Friend and joins with this code</small></div>
- <div class="sec"><div class="row"><b>Players</b><span class="note">${ids.length<2?'Waiting for your friend…':ids.length>2?'Only the first 2 will play':'Ready to go'}</span></div><div class="plist">${names.map((n,i)=>`<span class="pc"><i style="background:${COLS[i%COLS.length]}"></i>${n}</span>`).join('')}</div></div>
+  return top()+`<div class="stack"><div class="bigcode"><small>Room Code</small><b>${esc(code)}</b><small>Friends tap Vs a Friend and join with this code</small></div>
+ <div class="sec"><div class="row"><b>Players (${Math.min(ids.length,6)}/6)</b><span class="note">${ids.length<2?'Waiting for friends…':ids.length>6?'Only the first 6 will play':'Ready to go'}</span></div><div class="plist">${names.map((n,i)=>`<span class="pc"><i style="background:${COLS[i%COLS.length]}"></i>${n}</span>`).join('')}</div></div>
  ${host?`<div class="sec"><div><span class="lab">How Does the Visitor Talk?</span>${seg('smode',[['listen','Listen'],['read','Read'],['both','Both']])}<p class="note" style="margin-top:6px">${S.smode==='read'?'The visitor\u2019s sentence is written down, no audio.':S.smode==='both'?'You hear the visitor and see the sentence written down.':'You only hear the visitor.'}</p>${''}</div><div><span class="lab">Countries</span>${seg('diff',[['easy','Easy'],['all','Hard'],['expert','Expert']])}</div><div><span class="lab">English Accents</span>${seg('english',[['0','Off'],['1','On']])}<p class="note" style="margin-top:6px">Adds English speakers from places like Australia, Nigeria and Ireland. Use the accent and the clue.</p></div><div class="row"><b>Rounds</b>${stepper('srounds',S.srounds,3,maxRounds(30))}</div>${advHtml()}</div>`
-  :trip([[st.mode==='read'?'read':st.mode==='both'?'both':'listen','Visitor',st.mode==='read'?'Read':st.mode==='both'?'Listen + read':'Listen'],['countries','Countries',diffName(st.diff)],['accent','English',st.english?'On':'Off'],['rounds','Rounds',String(st.rounds)],['conts','Continents',st.conts||'All continents',1]],g.hn)}${err?`<p class="err">${esc(err)}</p>`:''}</div>
- <div class="foot">${host?`<button class="btn" data-a="duelstart" ${ids.length<2?'disabled':''}>Start Duel</button>`:`<p class="note" style="text-align:center">Waiting for ${esc(g.hn)} to start…</p>`}</div>`}
+  :trip([[st.mode==='read'?'read':st.mode==='both'?'both':'listen','Visitor',st.mode==='read'?'Read':st.mode==='both'?'Listen + read':'Listen'],['countries','Countries',diffName(st.diff)],['accent','English',st.english?'On':'Off'],['rounds','Rounds',String(st.rounds)],['conts','Continents',st.conts||'All continents',1]],g.hn)}${seriesHtml(g)}${err?`<p class="err">${esc(err)}</p>`:''}</div>
+ <div class="foot">${host?`<button class="btn" data-a="duelstart" ${ids.length<2?'disabled':''}>${ids.length>2?'Start Game':'Start Duel'}</button>`:`<p class="note" style="text-align:center">Waiting for ${esc(g.hn)} to start…</p>`}</div>`}
  if(!me)return spectator(g);
- const score=`<div class="sec vs"><span class="pl"><b>${g.sc[me.p]||0}</b><small>${esc(me.n)} (you)</small></span><span class="x">vs</span><span class="pl"><b>${opp?g.sc[opp.p]||0:0}</b><small>${opp?esc(opp.n):'—'}</small></span></div>`;
- if(g.ph==='over'){const a=g.sc[me.p]||0,b=opp?g.sc[opp.p]||0:0;
-  return top()+`<div class="stack"><div class="crown"><p class="mute" style="font-weight:800">${a===b?'It’s a Draw!':a>b?'You Win!':'Winner'}</p><b>${a===b?`${a} – ${b}`:esc(a>b?me.n:opp.n)}</b><p class="mute">${a===b?'Nobody gets bragging rights':`${Math.max(a,b)} to ${Math.min(a,b)}`}</p></div>${score}<div class="mycomment"><small>You got ${a} out of ${st.rounds}</small><b>${esc(comment(a,st.rounds))}</b></div></div>
+ const bd=g.pl.map(p=>({...p,s:g.sc[p.p]||0})).sort((x,y)=>y.s-x.s||(x.p===pid?-1:y.p===pid?1:0));
+ const score=g.pl.length<=2?`<div class="sec vs"><span class="pl"><b>${g.sc[me.p]||0}</b><small>${esc(me.n)} (you)</small></span><span class="x">vs</span><span class="pl"><b>${opp?g.sc[opp.p]||0:0}</b><small>${opp?esc(opp.n):'—'}</small></span></div>`
+  :`<div class="sec lb">${bd.map(p=>`<span class="lbp ${p.p===pid?'me':''}"><i style="background:${COLS[p.c%COLS.length]}"></i><em>${esc(p.n)}${p.p===pid?' (you)':''}</em><b>${p.s}</b></span>`).join('')}</div>`;
+ const others=g.pl.filter(p=>p.p!==pid);
+ if(g.ph==='over'){const a=g.sc[me.p]||0,hi=bd.length?bd[0].s:0,win=bd.filter(p=>p.s===hi),tie=win.length>1,two=bd.length===2;
+  const title=tie?(two?'It’s a Draw!':'It’s a Tie!'):win[0].p===pid?'You Win!':'Winner';
+  const big=tie?(two?`${hi} – ${hi}`:win.map(p=>esc(p.n)).join(' &amp; ')):esc(win[0].n);
+  const sub=tie&&two?'Nobody gets bragging rights':two?`${bd[0].s} to ${bd[1].s}`:`${hi} point${hi===1?'':'s'}`;
+  const stand=two?'':`<ol class="standings">${bd.map(p=>`<li class="${p.p===pid?'me':''}"><span class="rk">${1+bd.filter(q=>q.s>p.s).length}</span><span class="nm">${esc(p.n)}${p.p===pid?' (you)':''}</span><b>${p.s}</b></li>`).join('')}</ol>`;
+  return top()+`<div class="stack"><div class="crown"><p class="mute" style="font-weight:800">${title}</p><b>${big}</b><p class="mute">${sub}</p></div>${two?score:stand}${seriesHtml(g)}<div class="mycomment"><small>You got ${a} out of ${st.rounds}</small><b>${esc(comment(a,st.rounds))}</b></div></div>
  <div class="foot">${host?'<button class="btn" data-a="duelagain">Rematch</button>':`<p class="note" style="text-align:center">Waiting for ${esc(g.hn)}…</p>`}</div>`}
  const head=flight(g.round,st.rounds)+score;
  const c=C[g.ci];
@@ -1408,17 +1598,19 @@ function duelView(g){
  <div class="dres">${g.pl.map(row).join('')}</div></div>
  <div class="foot">${host?`<button class="btn" data-a="duelnext">${g.over?'See Who Won':'Next Visitor'}</button>`:`<p class="note" style="text-align:center">Waiting for ${esc(g.hn)} to continue…</p>`}</div>`}
  const my=vOf(m[pid],g),visitor=g.read?visitorText(g):g.both?listen(g)+visitorText(g):listen(g);
- if(my.guess)return top()+`<div class="stack">${head}${visitor}<div class="wait" style="padding:14px 0"><div class="dots"><i></i><i></i><i></i></div><p>You guessed <b>${esc(my.guess)}</b></p><p class="mute">Waiting for ${opp?esc(opp.n):'your friend'} to guess…</p><button class="btn alt" style="width:auto" data-a="unvote">Change My Guess</button></div></div>`;
+ if(my.guess)return top()+`<div class="stack">${head}${visitor}<div class="wait" style="padding:14px 0"><div class="dots"><i></i><i></i><i></i></div><p>You guessed <b>${esc(my.guess)}</b></p><p class="mute">Waiting for ${(()=>{const w=others.filter(p=>m[p.p]&&!vOf(m[p.p],g).guess).map(p=>esc(p.n));return w.length?w.join(', '):'the others'})()} to guess…</p><button class="btn alt" style="width:auto" data-a="unvote">Change My Guess</button></div></div>`;
  const search=`<div class="srch"><input type="text" id="srch" value="${esc(q)}" placeholder="Search a country…" autocomplete="off" aria-label="Search a country"><div id="sug">${sugHtml()}</div></div>`;
- const oppDone=opp&&vOf(m[opp.p],g).guess?`<p class="note" style="text-align:center">${esc(opp.n)} has already guessed.</p>`:'';
+ const gd=others.filter(p=>m[p.p]&&vOf(m[p.p],g).guess).map(p=>esc(p.n));
+ const oppDone=gd.length?`<p class="note" style="text-align:center">${gd.length===others.length&&others.length>1?'Everyone else has guessed.':gd.join(', ')+(gd.length===1?' has':' have')+' already guessed.'}</p>`:'';
  if(!my.card)return top()+`<div class="stack">${head}${visitor}${oppDone}<h2>Know It <span class="y">Already?</span></h2><p class="note" style="margin-top:-6px">Guess straight away, or pick a clue below first.</p>${search}
  <h2>Or Pick a <span class="y">Clue</span></h2><div class="cards3">${g.opts.map(k=>`${tagCard(k,`data-a="dcard" data-k="${k}"`,g.read&&READ_DESC[k]||CARDS[k][1])}`).join('')}</div></div>`;
  return top()+`<div class="stack">${head}${visitor}${oppDone}${clue({...g,card:my.card})}<h2>Where Are They <span class="y">From?</span></h2>${search}</div>`;
 }
 if(!S.smode)S.smode='listen';if(!S.srounds)S.srounds=10;
 function soloStart(){solo={ph:'play',round:0,score:0,hist:[],lc:{},st:{allplay:true}};soloNext()}
+const sTotal=()=>solo&&solo.daily?DAILY_N:S.srounds;
 function soloNext(){
- const read=S.smode==='read',both=S.smode==='both',rd=makeRound(read||both,'random',!read,solo.lc||(solo.lc={}));
+ const read=!solo.daily&&S.smode==='read',both=!solo.daily&&S.smode==='both',rd=solo.daily?solo.rounds[solo.round]:makeRound(read||both,'random',!read,solo.lc||(solo.lc={}));
  Object.assign(solo,rd,{ph:'play',round:solo.round+1,card:null,guess:null,ok:null,read,both});
  q='';if(!read)prefetchClips(C[rd.ci],rd.li);render();scrollTo(0,0);
 }
@@ -1439,23 +1631,26 @@ const COMMENTS=[
 const comment=(score,total)=>COMMENTS[Math.max(0,Math.min(10,Math.round(score/Math.max(1,total)*10)))];
 function soloView(){
  const s=solo;
+ if(s.ph==='loading')return top()+`<div class="wait"><div class="dots"><i></i><i></i><i></i></div><p>Getting today’s visitors ready…</p></div>`;
+ if(s.ph==='dhome')return dailyHome();
+ if(s.ph==='passport')return passportView();
  if(s.ph==='setup')return top()+`<div class="stack"><h2>Play <span class="y">Solo</span></h2><p class="note">Just you and the visitors. No imposter. Pick a clue, then guess the country.</p>
  <div class="sec"><div><span class="lab">How Does the Visitor Talk?</span>${seg('smode',[['listen','Listen'],['read','Read'],['both','Both']])}<p class="note" style="margin-top:6px">${S.smode==='read'?'The visitor\u2019s sentence is written down, no audio.':S.smode==='both'?'You hear the visitor and see the sentence written down.':'You only hear the visitor.'}</p>${''}</div>
  <div><span class="lab">Countries</span>${seg('diff',[['easy','Easy'],['all','Hard'],['expert','Expert']])}</div><div><span class="lab">English Accents</span>${seg('english',[['0','Off'],['1','On']])}<p class="note" style="margin-top:6px">Adds English speakers from places like Australia, Nigeria and Ireland. Use the accent and the clue.</p></div>
  <div class="row"><b>Rounds</b>${stepper('srounds',S.srounds,3,maxRounds(30))}</div>${advHtml()}</div></div>
  <div class="foot"><button class="btn" data-a="sstart">Start</button></div>`;
- if(s.ph==='over'){const pc=s.score/S.srounds;const msg=comment(s.score,S.srounds);
+ if(s.ph==='over'){const T=sTotal();const msg=comment(s.score,T);
   const tick='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',cross='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
-  return top()+`<div class="stack"><section class="ticket pass"><div class="tk-top"><span>Boarding pass · Solo</span><b>${S.smode==='read'?'READ':S.smode==='both'?'LISTEN + READ':'LISTEN'}</b></div>
- <div class="pscore"><b>${s.score}<small>/${S.srounds}</small></b><p>${msg}</p></div>
+  return top()+`<div class="stack"><section class="ticket pass"><div class="tk-top"><span>${s.daily?`Boarding pass · Daily #${dayNo(s.k)}`:'Boarding pass · Solo'}</span><b>${s.daily?'DAILY':S.smode==='read'?'READ':S.smode==='both'?'LISTEN + READ':'LISTEN'}</b></div>
+ <div class="pscore"><b>${s.score}<small>/${T}</small></b><p>${msg}</p></div>
  <div class="tk-cut"></div>
  <ol class="legs">${(s.hist||[]).map((h,i)=>`<li><span class="no">${String(i+1).padStart(2,'0')}</span><span class="lg"><b>${esc(h.c)}</b><small>${esc(h.l)} · you said ${esc(h.g)}${h.k&&CARDS[h.k]?` · ${esc(CARDS[h.k][0])}`:' · no clue'}</small></span><span class="stamp ${h.ok?'ok':'bad'}" role="img" aria-label="${h.ok?'Correct':'Wrong'}">${h.ok?tick:cross}<em>${h.ok?'Arrived':'Lost'}</em></span></li>`).join('')}</ol></section></div>
- <div class="foot"><button class="btn" data-a="sstart">Play Again</button><button class="btn alt" data-a="solo">Change Settings</button></div>`}
+ <div class="foot">${s.daily?`<button class="btn" data-a="dshare">${xi('share')} Share My Result</button><button class="btn alt" data-a="dpass">${xi('book')} My Passport</button>`:'<button class="btn" data-a="sstart">Play Again</button><button class="btn alt" data-a="solo">Change Settings</button>'}</div>`}
  const c=C[s.ci];
- const head=flight(s.round,S.srounds,s.score);
+ const head=flight(s.round,sTotal(),s.score);
  if(s.ph==='result')return top()+`<div class="stack">${head}<div class="verdict"><p class="big ${s.ok?'ok':'no'}">${s.ok?'CORRECT!':'NOT QUITE!'}</p><p class="mute">${s.ok?'+1 point':`You guessed ${esc(s.guess)}`}</p></div>
  <div class="ans arrival"><div class="arr-top"><span>${ICON.plane} Arrival record</span><span>Round ${pad2(s.round)}</span></div><div class="t ${s.ok?'win':'lose'}">${flagStamp(c[0],s.ok)}<small>The Visitor Was From</small><b>${esc(c[0])}</b></div>${!s.ok&&s.card?hintBack(s):''}<div class="m"><div><small>Language</small><b>${esc(c[1])}</b></div>${!s.ok&&s.card?'':`<div><small>Your Clue</small><b>${s.card?esc(CARDS[s.card][0]):'No clue used'}</b></div>`}</div><p class="said">“${esc(s.tx)}”${s.en?`<small>${esc(s.en)}</small>`:''}</p></div></div>
- <div class="foot"><button class="btn" data-a="snext">${s.round>=S.srounds?'See Final Score':'Next Visitor'}</button></div>`;
+ <div class="foot"><button class="btn" data-a="snext">${s.round>=sTotal()?'See Final Score':'Next Visitor'}</button></div>`;
  preFlag(c[0]);
  const visitor=s.read?visitorText(s):s.both?listen(s)+visitorText(s):listen(s);
  const pick=s.card?clue(s):`<h2>Or Pick a <span class="y">Clue</span></h2><div class="cards3">${s.opts.map(k=>`${tagCard(k,`data-a="scard" data-k="${k}"`,s.read&&READ_DESC[k]||CARDS[k][1])}`).join('')}</div>`;
@@ -1466,6 +1661,7 @@ function soloView(){
 function render(){
  const a=document.activeElement,id=a&&a.id,ss=a&&typeof a.selectionStart==='number'?a.selectionStart:null,sy=scrollY;
  app.innerHTML=solo?soloView():R||local?room():duelMenu?duelMenuView():home();
+ try{sfxAfterRender()}catch(e){}
  if(id){const el=document.getElementById(id);if(el&&el!==document.body){el.focus({preventScroll:true});if(ss!==null)try{el.setSelectionRange(ss,ss)}catch(e){}}}
  scrollTo(0,sy);
 }
@@ -1480,7 +1676,7 @@ app.addEventListener('click',e=>{
   case 'duelmenu':duelMenu=true;err='';render();scrollTo(0,0);break;
   case 'duelcreate':duelCreate=true;enter(true);break;
   case 'duelstart':clampRounds();G.st=duelSt();G.sc={};G.round=0;G.lc={};duelRound();break;
-  case 'duelnext':if(G.over){G.ph='over';pres();render()}else duelRound();break;
+  case 'duelnext':if(G.over){const b=G.pl.map(p=>({p:p.p,s:G.sc[p.p]||0})).sort((x,y)=>y.s-x.s);G.series={...(G.series||{})};if(b.length>1&&b[0].s>b[1].s)G.series[b[0].p]=(G.series[b[0].p]||0)+1;G.ph='over';pres();render()}else duelRound();break;
   case 'duelagain':G={...G,ph:'lobby',rid:G.rid+1,round:0,sc:{},res:null,st:duelSt()};pres();render();break;
   case 'dcard':setV({card:k});break;
   case 'join':enter(false);break;
@@ -1494,7 +1690,13 @@ app.addEventListener('click',e=>{
   case 'solo':solo={ph:'setup'};err='';render();scrollTo(0,0);break;
   case 'sstart':clampRounds();soloStart();break;
   case 'scard':solo.card=k;render();break;
-  case 'snext':if(solo.round>=S.srounds){solo.ph='over';render();scrollTo(0,0)}else soloNext();break;
+  case 'snext':if(solo.round>=sTotal()){solo.ph='over';render();scrollTo(0,0)}else soloNext();break;
+  case 'daily':solo={daily:true,ph:'dhome'};err='';render();scrollTo(0,0);break;
+  case 'dstart':dailyStart();break;
+  case 'dpass':solo={daily:true,ph:'passport'};render();scrollTo(0,0);break;
+  case 'dshare':shareDaily(solo&&solo.k||dkey());break;
+  case 'sfx':S.sfx=sfxOn()?'0':'1';saveS();if(sfxOn()){ac();sThud(true)}render();break;
+  case 'howto':howOpen=!howOpen;render();break;
   case 'start':clampRounds();G.st=stSum();G.sc={};G.round=0;G.lc={};used=[];startRound();break;
   case 'flip':flipped=!flipped;seen=true;document.getElementById('card').classList.toggle('flip',flipped);{const r=document.getElementById('rdy');if(r)r.disabled=false}break;
   case 'ready':flipped=false;setV({ready:1});break;
@@ -1507,7 +1709,7 @@ app.addEventListener('click',e=>{
   case 'say':if(g)say(g.tx,C[g.ci][2],'say');break;
   case 'sayclue':if(g){const cd=g.mode==='duel'?vOf(conn()[pid],g).card:g.card;say(cd==='count'?g.cnt:cd==='hello'?C[g.ci][10]:g.thx,C[g.ci][2],cd)}break;
   case 'card':setV({card:k});break;
-  case 'vote':if(solo){q='';solo.guess=t.dataset.c;solo.ok=solo.guess===C[solo.ci][0];if(solo.ok)solo.score++;solo.hist.push({c:C[solo.ci][0],l:C[solo.ci][1],g:solo.guess,ok:solo.ok,k:solo.card});solo.ph='result';render();scrollTo(0,0);break}q='';if(local)lastVoter=turnId(g);setV({guess:t.dataset.c});break;
+  case 'vote':if(solo){q='';solo.guess=t.dataset.c;solo.ok=solo.guess===C[solo.ci][0];if(solo.ok)solo.score++;solo.hist.push({c:C[solo.ci][0],l:C[solo.ci][1],g:solo.guess,ok:solo.ok,k:solo.card});if(solo.daily)saveDay(solo.k,{score:solo.score,hist:solo.hist,done:solo.hist.length>=DAILY_N});solo.ph='result';render();scrollTo(0,0);break}q='';if(local)lastVoter=turnId(g);setV({guess:t.dataset.c});break;
   case 'unvote':if(local){if(lastVoter&&LV[lastVoter]){delete LV[lastVoter].guess;lastVoter=null;render()}}else setV({guess:null});break;
   case 'imp':setV({imp:t.dataset.p});break;
   case 'next':if(G.over){G.ph='over';pres();render()}else startRound();break;
