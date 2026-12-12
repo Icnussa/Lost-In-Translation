@@ -418,6 +418,19 @@ details.how ol{margin:0 0 14px;padding-left:20px;display:grid;gap:6px;font-size:
 .howbody p{font-size:14.5px;line-height:1.5;color:#d9d7cf}.howbody p+p{margin-top:6px}
 .toast{position:fixed;left:50%;bottom:calc(110px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;transition:.25s;background:#f4f1e8;color:var(--char);font-weight:800;padding:12px 18px;border-radius:14px;z-index:50;width:max-content;max-width:88vw;text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
+/* bigger solo / vs buttons */
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.duob{display:grid;justify-items:start;align-content:start;gap:4px;padding:16px;border-radius:22px;background:var(--panel);border:2px solid var(--line);text-align:left;min-height:132px}
+.duob .ic{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:#FFE5561a;color:var(--y);border:2px solid #4a4322;margin-bottom:6px}
+.duob .ic svg{width:24px;height:24px}
+.duob b{font-size:18px;line-height:1.15}
+.duob small{color:var(--mute);font-size:13.5px;line-height:1.3}
+.duob:active,.pp:active{transform:translateY(2px)}
+/* vote progress */
+.vprog{display:grid;gap:10px;padding:14px 16px;border-radius:18px;background:var(--panel);border:2px solid var(--line)}
+.vp-top{display:flex;align-items:baseline;gap:8px}.vp-top b{font-family:"Archivo Black";font-weight:400;font-size:26px;color:var(--y)}.vp-top span{font-weight:800;color:var(--mute)}
+.vp-bar{height:8px;border-radius:4px;background:var(--soft);overflow:hidden}.vp-bar i{display:block;height:100%;background:var(--y);border-radius:4px;transition:width .3s}
+.vp-left small{display:block;font-size:12px;font-weight:800;color:var(--mute);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
 /* one phone */
 .turn{text-align:center;display:grid;gap:2px;padding:12px;border-radius:16px;background:var(--soft)}
 .turn small{color:var(--mute);font-weight:700;font-size:13px}.turn b{font-family:"Archivo Black";font-weight:400;font-size:24px}
@@ -1080,7 +1093,7 @@ const app=document.getElementById('app');
 
 roomApi=makeRoom();roomState=roomApi?'ok':'none';
 try{fetch('/health',{cache:'no-store'}).catch(()=>{})}catch(e){}
-loadVoices();try{speechSynthesis.onvoiceschanged=()=>{loadVoices();if(!R||hostG()?.ph==='lobby')render()}}catch(e){}
+loadVoices();try{speechSynthesis.onvoiceschanged=()=>{loadVoices();if((!R||hostG()?.ph==='lobby')&&document.activeElement?.id!=='srch')render()}}catch(e){}
 
 /* ---------- room plumbing ---------- */
 const stSum=()=>({english:S.english==='1',imp:S.imp,diff:S.diff,timer:S.timer,mode:S.mode,rounds:S.rounds,target:S.target,allplay:S.allplay==='1'});
@@ -1252,13 +1265,13 @@ async function prefetchClips(c,i){
  await Promise.all(Object.entries(want).map(async([k,f])=>{if(!f)return;try{const r=await fetch(base+f+'.mp3');if(r.ok&&/audio|mpeg/.test(r.headers.get('content-type')||''))clips[k]=URL.createObjectURL(await r.blob())}catch(e){}}));
 }
 async function say(text,lang,key){
- if(!text)return;speaking=true;render();
+ if(!text)return;speaking=true;paintSpeaking();
  if(key&&clips[key]){const ok=await new Promise(res=>{try{const a=new Audio(clips[key]);a.onended=()=>res(true);a.onerror=()=>res(false);a.play().catch(()=>res(false));setTimeout(()=>res(true),20000)}catch(e){res(false)}});if(ok){speaking=false;render();return}}
  let done=false;
  if(!done&&'speechSynthesis' in window){
   await new Promise(res=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=lang;const v=bestVoice(lang);if(v)u.voice=v;u.rate=.92;u.onend=u.onerror=()=>res();speechSynthesis.speak(u);setTimeout(res,20000)}catch(e){res()}});
  }
- speaking=false;render();
+ speaking=false;paintSpeaking();
 }
 
 /* ---------- views ---------- */
@@ -1282,7 +1295,7 @@ function home(){
  ${err?`<p class="err">${esc(err)}</p>`:''}</section>
  <button class="pp" data-a="local"><span class="ic">${ICON.phone}</span><span><b>Pass and Play</b><small>One phone, passed around the room</small></span><span class="ar">${ICON.arrow}</span></button>
  <button class="pp daily" data-a="daily"><span class="ic">${xi('cal')}</span><span><b>Daily Challenge</b><small>${(()=>{const t=DS().days[dkey()];return t&&t.done?`Done today · ${t.score}/${DAILY_N}`:'5 visitors · Same for everyone'})()}</small></span><span class="ar">${ICON.arrow}</span></button>
- <div class="minirow"><button class="solob" data-a="solo">Play Solo</button><button class="solob" data-a="duelmenu">Vs a Friend</button></div>
+ <div class="duo"><button class="duob" data-a="solo"><span class="ic">${xi('user')}</span><b>Play Solo</b><small>Practise on your own</small></button><button class="duob" data-a="duelmenu"><span class="ic">${xi('swords')}</span><b>Vs a Friend</b><small>2 to 6 players</small></button></div>
  ${howHtml()}</div>`;
 }
 let boardI=3;
@@ -1343,6 +1356,8 @@ function mine(g){if(local||!g.pl.some(p=>p.p===pid))return'';const isI=g.imp.inc
  return `<button class="mine" data-a="peek" style="width:100%;text-align:left">${peek?(isI?`<span><b>IMPOSTER</b> · ${esc(C[g.ci][0])} (${esc(C[g.ci][1])})${g.imp.length>1?` · with ${g.imp.filter(x=>x!==pid).map(x=>esc(nameOf(g,x))).join(', ')}`:''}</span>`:`<span><b>DETECTIVE</b> · work out the country</span>`):'<span class="note" style="font-weight:800">Tap to peek at your card</span>'}</button>`}
 function timerHtml(g){return g.end?`<span class="tmr" id="tmr">${fmt(g.end-Date.now())}</span>`:''}
 const fmt=ms=>{if(ms<=0)return'Time’s Up!';const s=Math.ceil(ms/1000);return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`};
+// Updates the play button and gate label without rebuilding the screen (rebuilding closes the iPhone keyboard)
+function paintSpeaking(){document.querySelectorAll('.listen').forEach(el=>{const b=el.querySelector('.playbig');if(b)b.classList.toggle('on',speaking);const t=el.querySelector('.gate span:last-child');if(t){t.textContent=speaking?'Speaking':'Now landing';t.classList.toggle('live',speaking)}const h=el.querySelector('.playbig + b');if(h)h.textContent=speaking?'The Visitor Is Speaking\u2026':'Play the Visitor'})}
 function listen(g){
  const gate=`<div class="gate"><span>${ICON.plane}Arrivals · Gate ${pad2(g.round||1)}</span><span class="${speaking?'live':''}">${speaking?'Speaking':'Now landing'}</span></div>`;
  return canPlay(g)?`<div class="listen">${gate}<button class="playbig ${speaking?'on':''}" data-a="say" aria-label="Play the visitor">${ICON.play}</button><b>${speaking?'The Visitor Is Speaking…':'Play the Visitor'}</b><span class="note">${host&&!local&&!(g.st&&g.st.allplay)?'Only your phone plays it. Tap as many times as you like':'Tap as many times as you like'}</span>${timerHtml(g)}</div>`
@@ -1368,6 +1383,8 @@ function sugHtml(){const n=norm(q.trim());if(!n)return'';
  const hits=ALL.filter(x=>{const a=norm(x);return a.startsWith(n)||a.split(/[\s-]+/).some(w=>w.startsWith(n))}).slice(0,6);
  if(!hits.length)return`<p class="note">No country matches “${esc(q)}”</p>`;
  return hits.map(x=>{const a=norm(x),i=a.indexOf(n);return `<button data-a="vote" data-c="${esc(x)}"><span>${i>=0?esc(x.slice(0,i))+'<mark>'+esc(x.slice(i,i+n.length))+'</mark>'+esc(x.slice(i+n.length)):esc(x)}</span></button>`}).join('')}
+function voteProg(g,act,key){const m=conn(),done=act.filter(p=>vOf(m[p.p],g)[key]).length,left=act.filter(p=>!vOf(m[p.p],g)[key]);
+ return `<div class="vprog"><div class="vp-top"><b>${done} of ${act.length}</b><span>voted</span></div><div class="vp-bar"><i style="width:${act.length?done/act.length*100:0}%"></i></div>${left.length?`<div class="vp-left"><small>Still to vote</small><div class="plist">${left.map(p=>`<span class="pc"><i style="background:${COLS[p.c%COLS.length]}"></i>${esc(p.n)}${!local&&p.p===pid?' (you)':''}</span>`).join('')}</div></div>`:'<p class="note">Everyone has voted.</p>'}</div>`}
 function guess(g){
  const id=who(g),m=conn(),act=g.pl.filter(p=>m[p.p]),my=vOf(m[id],g),need=Math.floor(act.length/2)+1,by={};
  act.forEach(p=>{const v=vOf(m[p.p],g);if(v.guess)(by[v.guess]=by[v.guess]||[]).push(p.p)});
@@ -1376,16 +1393,16 @@ function guess(g){
  return top()+`<div class="stack">${flight(g.round,g.st&&g.st.mode==='rounds'?g.st.rounds:0)}${clue(g)}${listen(g)}${mine(g)}<h2>Where Are They <span class="y">From?</span></h2>${turnBox(g,id,'Search and pick your country')}
  ${!local&&my.guess?`<div class="mine"><span style="flex:1">Your vote: <b>${esc(my.guess)}</b></span><button class="btn alt" style="width:auto;min-height:44px;font-size:15px" data-a="unvote">Change Vote</button></div>`:can?`<div class="srch"><input type="text" id="srch" value="${esc(q)}" placeholder="Search a country…" autocomplete="off" aria-label="Search a country"><div id="sug">${sugHtml()}</div></div>`:''}
  ${local&&lastVoter&&!stuck&&vOf(m[lastVoter],g).guess?`<button class="btn alt" data-a="unvote">Change ${esc(nameOf(g,lastVoter))}’s Vote</button>`:''}
- <p class="${stuck?'err':'note'}">${stuck?(local?'No majority yet. Talk it over, then vote again.':'No majority yet. Talk it over and change your votes.'):`Everyone votes. ${left} still to vote. You need ${need} of ${act.length} on one country.`}</p>
- ${stuck&&local?'<button class="btn alt" data-a="revote" data-k="guess">Vote Again</button>':''}
- <div class="tal">${rows.map(([c,ids])=>`<div class="tr ${!local&&my.guess===c?'me':''}"><span class="fill" style="width:${ids.length/act.length*100}%"></span><span><b>${esc(c)}</b><small>${ids.map(i=>esc(nameOf(g,i))).join(', ')}</small></span><span class="n">${ids.length}</span></div>`).join('')||'<p class="note">No votes yet.</p>'}</div></div>`;
+ ${voteProg(g,act,'guess')}
+ <p class="${stuck?'err':'note'}">${stuck?(local?'No majority yet. Talk it over, then vote again.':'No majority yet. Talk it over and change your votes.'):`Everyone votes in secret. You need ${need} of ${act.length} on one country.`}</p>
+ ${stuck&&local?'<button class="btn alt" data-a="revote" data-k="guess">Vote Again</button>':''}</div>`;
 }
 function impVote(g){
  const id=who(g),m=conn(),act=g.pl.filter(p=>m[p.p]),my=vOf(m[id],g),left=act.filter(p=>!vOf(m[p.p],g).imp).length,can=local?!!id:g.pl.some(p=>p.p===pid);
  return top()+`<div class="stack"><div class="verdict"><p class="big no">WRONG!</p><p class="mute">The visitor isn’t from ${esc(g.guess)}.</p></div>${mine(g)}
  <h2>Vote Out the <span class="r">Imposter</span></h2>${turnBox(g,id,'Vote in secret, then pass it on')}
  <div class="pv">${g.pl.filter(p=>p.p!==id).map(p=>`<button data-a="imp" data-p="${esc(p.p)}" aria-pressed="${!local&&my.imp===p.p}" ${can?'':'disabled'}><i style="background:${COLS[p.c%COLS.length]}"></i>${esc(p.n)}</button>`).join('')}</div>
- <p class="note" style="text-align:center">${left?`Waiting for ${left} more vote${left>1?'s':''}…`:'Counting…'} A tied vote means the imposter stays hidden.</p></div>`;
+ ${voteProg(g,act,'imp')}<p class="note" style="text-align:center">A tied vote means the imposter stays hidden.</p></div>`;
 }
 function board(g,showPts){const rows=g.pl.slice().sort((a,b)=>(g.sc[b.p]||0)-(g.sc[a.p]||0));const mx=Math.max(...rows.map(p=>g.sc[p.p]||0));
  return `<div class="sb">${rows.map(p=>`<div class="sr ${(g.sc[p.p]||0)===mx&&mx>0?'top':''}"><i style="background:${COLS[p.c%COLS.length]}"></i><span><b>${esc(p.n)}</b>${g.imp.includes(p.p)?'<em>IMPOSTER</em>':''}</span><span class="p">${showPts&&g.pts[p.p]?'+'+g.pts[p.p]:''}</span><span class="s">${g.sc[p.p]||0}</span></div>`).join('')}</div>`}
@@ -1430,7 +1447,7 @@ const advHtml=()=>{const off=S.noconts||[];return `<div class="adv"><button clas
 let advErr='';
 
 // ---------- small icons (Tabler Icons, MIT) ----------
-const XI_P={"cal": "<path d=\"M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2l0 -12\"/><path d=\"M16 3l0 4\"/><path d=\"M8 3l0 4\"/><path d=\"M4 11l16 0\"/><path d=\"M8 15h2v2h-2l0 -2\"/>", "share": "<path d=\"M3 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0\"/><path d=\"M15 6a3 3 0 1 0 6 0a3 3 0 1 0 -6 0\"/><path d=\"M15 18a3 3 0 1 0 6 0a3 3 0 1 0 -6 0\"/><path d=\"M8.7 10.7l6.6 -3.4\"/><path d=\"M8.7 13.3l6.6 3.4\"/>", "vol": "<path d=\"M15 8a5 5 0 0 1 0 8\"/><path d=\"M17.7 5a9 9 0 0 1 0 14\"/><path d=\"M6 15h-2a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1h2l3.5 -4.5a.8 .8 0 0 1 1.5 .5v14a.8 .8 0 0 1 -1.5 .5l-3.5 -4.5\"/>", "mute": "<path d=\"M15 8a5 5 0 0 1 1.912 4.934m-1.377 2.602a5 5 0 0 1 -.535 .464\"/><path d=\"M17.7 5a9 9 0 0 1 2.362 11.086m-1.676 2.299a9 9 0 0 1 -.686 .615\"/><path d=\"M9.069 5.054l.431 -.554a.8 .8 0 0 1 1.5 .5v2m0 4v8a.8 .8 0 0 1 -1.5 .5l-3.5 -4.5h-2a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1h2l1.294 -1.664\"/><path d=\"M3 3l18 18\"/>", "trophy": "<path d=\"M8 21l8 0\"/><path d=\"M12 17l0 4\"/><path d=\"M7 4l10 0\"/><path d=\"M17 4v8a5 5 0 0 1 -10 0v-8\"/><path d=\"M3 9a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\"/><path d=\"M17 9a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\"/>", "flame": "<path d=\"M12 10.941c2.333 -3.308 .167 -7.823 -1 -8.941c0 3.395 -2.235 5.299 -3.667 6.706c-1.43 1.408 -2.333 3.294 -2.333 5.588c0 3.704 3.134 6.706 7 6.706c3.866 0 7 -3.002 7 -6.706c0 -1.712 -1.232 -4.403 -2.333 -5.588c-2.084 3.353 -3.257 3.353 -4.667 2.235\"/>", "stamp": "<path d=\"M21 17.85h-18c0 -4.05 1.421 -4.05 3.79 -4.05c5.21 0 1.21 -4.59 1.21 -6.8a4 4 0 1 1 8 0c0 2.21 -4 6.8 1.21 6.8c2.369 0 3.79 0 3.79 4.05\"/><path d=\"M5 21h14\"/>", "book": "<path d=\"M6 4h11a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-11a1 1 0 0 1 -1 -1v-14a1 1 0 0 1 1 -1m3 0v18\"/><path d=\"M13 8l2 0\"/><path d=\"M13 12l2 0\"/>"};
+const XI_P={"cal": "<path d=\"M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2l0 -12\"/><path d=\"M16 3l0 4\"/><path d=\"M8 3l0 4\"/><path d=\"M4 11l16 0\"/><path d=\"M8 15h2v2h-2l0 -2\"/>", "share": "<path d=\"M3 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0\"/><path d=\"M15 6a3 3 0 1 0 6 0a3 3 0 1 0 -6 0\"/><path d=\"M15 18a3 3 0 1 0 6 0a3 3 0 1 0 -6 0\"/><path d=\"M8.7 10.7l6.6 -3.4\"/><path d=\"M8.7 13.3l6.6 3.4\"/>", "vol": "<path d=\"M15 8a5 5 0 0 1 0 8\"/><path d=\"M17.7 5a9 9 0 0 1 0 14\"/><path d=\"M6 15h-2a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1h2l3.5 -4.5a.8 .8 0 0 1 1.5 .5v14a.8 .8 0 0 1 -1.5 .5l-3.5 -4.5\"/>", "mute": "<path d=\"M15 8a5 5 0 0 1 1.912 4.934m-1.377 2.602a5 5 0 0 1 -.535 .464\"/><path d=\"M17.7 5a9 9 0 0 1 2.362 11.086m-1.676 2.299a9 9 0 0 1 -.686 .615\"/><path d=\"M9.069 5.054l.431 -.554a.8 .8 0 0 1 1.5 .5v2m0 4v8a.8 .8 0 0 1 -1.5 .5l-3.5 -4.5h-2a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1h2l1.294 -1.664\"/><path d=\"M3 3l18 18\"/>", "trophy": "<path d=\"M8 21l8 0\"/><path d=\"M12 17l0 4\"/><path d=\"M7 4l10 0\"/><path d=\"M17 4v8a5 5 0 0 1 -10 0v-8\"/><path d=\"M3 9a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\"/><path d=\"M17 9a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\"/>", "flame": "<path d=\"M12 10.941c2.333 -3.308 .167 -7.823 -1 -8.941c0 3.395 -2.235 5.299 -3.667 6.706c-1.43 1.408 -2.333 3.294 -2.333 5.588c0 3.704 3.134 6.706 7 6.706c3.866 0 7 -3.002 7 -6.706c0 -1.712 -1.232 -4.403 -2.333 -5.588c-2.084 3.353 -3.257 3.353 -4.667 2.235\"/>", "stamp": "<path d=\"M21 17.85h-18c0 -4.05 1.421 -4.05 3.79 -4.05c5.21 0 1.21 -4.59 1.21 -6.8a4 4 0 1 1 8 0c0 2.21 -4 6.8 1.21 6.8c2.369 0 3.79 0 3.79 4.05\"/><path d=\"M5 21h14\"/>", "book": "<path d=\"M6 4h11a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-11a1 1 0 0 1 -1 -1v-14a1 1 0 0 1 1 -1m3 0v18\"/><path d=\"M13 8l2 0\"/><path d=\"M13 12l2 0\"/>", "user": "<path d=\"M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0\"/><path d=\"M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2\"/>", "swords": "<path d=\"M21 3v5l-11 9l-4 4l-3 -3l4 -4l9 -11l5 0\"/><path d=\"M5 13l6 6\"/><path d=\"M14.32 17.32l3.68 3.68l3 -3l-3.365 -3.365\"/><path d=\"M10 5.5l-2 -2.5h-5v5l3 2.5\"/>"};
 const xi=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${XI_P[k]||''}</svg>`;
 function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.classList.add('on'),10);setTimeout(()=>{t.classList.remove('on');setTimeout(()=>t.remove(),300)},2200)}
 
@@ -1658,7 +1675,13 @@ function soloView(){
  if(!s.card)return top()+`<div class="stack">${head}${visitor}<h2>Know It <span class="y">Already?</span></h2><p class="note" style="margin-top:-6px">Guess straight away, or pick a clue below first.</p>${search}${pick}</div>`;
  return top()+`<div class="stack">${head}${visitor}${pick}<h2>Where Are They <span class="y">From?</span></h2>${search}</div>`;
 }
+let pendingRender=false;
+const screenKey=()=>{if(solo)return 's'+solo.ph+solo.round+(solo.card||'')+(solo.guess||'');const g=(R||local)&&hostG();if(!g)return 'h';const me=local?'':JSON.stringify(vOf(conn()[pid],g));return 'g'+g.rid+g.ph+(g.card||'')+me};
+let lastKey='';
 function render(){
+ // While someone is typing in the country search, hold back screen refreshes that don't change the screen,
+ // so the phone keyboard stays open. They catch up as soon as the search box loses focus.
+ {const ae=document.activeElement,k=screenKey();if(ae&&ae.id==='srch'&&k===lastKey){pendingRender=true;return}lastKey=k;pendingRender=false}
  const a=document.activeElement,id=a&&a.id,ss=a&&typeof a.selectionStart==='number'?a.selectionStart:null,sy=scrollY;
  app.innerHTML=solo?soloView():R||local?room():duelMenu?duelMenuView():home();
  try{sfxAfterRender()}catch(e){}
@@ -1669,6 +1692,8 @@ function render(){
 /* ---------- events ---------- */
 app.addEventListener('click',e=>{
  const t=e.target.closest('[data-a]');if(!t||t.disabled)return;const a=t.dataset.a,k=t.dataset.k;
+ // Any tap on a button ends typing in the search box, so the screen can update straight away
+ {const ae=document.activeElement;if(ae&&ae.id==='srch')try{ae.blur()}catch(_){}}
  if(a!=='leave'&&leaveArm){leaveArm=false}
  const g=solo&&solo.ci!=null?solo:hostG();
  switch(a){
@@ -1709,13 +1734,14 @@ app.addEventListener('click',e=>{
   case 'say':if(g)say(g.tx,C[g.ci][2],'say');break;
   case 'sayclue':if(g){const cd=g.mode==='duel'?vOf(conn()[pid],g).card:g.card;say(cd==='count'?g.cnt:cd==='hello'?C[g.ci][10]:g.thx,C[g.ci][2],cd)}break;
   case 'card':setV({card:k});break;
-  case 'vote':if(solo){q='';solo.guess=t.dataset.c;solo.ok=solo.guess===C[solo.ci][0];if(solo.ok)solo.score++;solo.hist.push({c:C[solo.ci][0],l:C[solo.ci][1],g:solo.guess,ok:solo.ok,k:solo.card});if(solo.daily)saveDay(solo.k,{score:solo.score,hist:solo.hist,done:solo.hist.length>=DAILY_N});solo.ph='result';render();scrollTo(0,0);break}q='';if(local)lastVoter=turnId(g);setV({guess:t.dataset.c});break;
+  case 'vote':try{document.activeElement.blur()}catch(_){}if(solo){q='';solo.guess=t.dataset.c;solo.ok=solo.guess===C[solo.ci][0];if(solo.ok)solo.score++;solo.hist.push({c:C[solo.ci][0],l:C[solo.ci][1],g:solo.guess,ok:solo.ok,k:solo.card});if(solo.daily)saveDay(solo.k,{score:solo.score,hist:solo.hist,done:solo.hist.length>=DAILY_N});solo.ph='result';render();scrollTo(0,0);break}q='';if(local)lastVoter=turnId(g);setV({guess:t.dataset.c});break;
   case 'unvote':if(local){if(lastVoter&&LV[lastVoter]){delete LV[lastVoter].guess;lastVoter=null;render()}}else setV({guess:null});break;
   case 'imp':setV({imp:t.dataset.p});break;
   case 'next':if(G.over){G.ph='over';pres();render()}else startRound();break;
   case 'again':G={ph:'lobby',rid:G.rid+1,round:0,pl:local?[]:G.pl,sc:{},st:stSum(),imp:[]};LV={};used=[];pres();render();break;
  }
 });
+app.addEventListener('focusout',e=>{if(e.target.id==='srch'&&pendingRender)setTimeout(()=>{if(pendingRender&&document.activeElement?.id!=='srch')render()},0)});
 app.addEventListener('keydown',e=>{
  if((e.key==='Enter'||e.key===' ')&&e.target.id==='card'){e.preventDefault();e.target.click()}
  if(e.key==='Enter'&&e.target.id==='code'){e.preventDefault();enter(false)}
