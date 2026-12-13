@@ -1405,8 +1405,9 @@ function guess(g){
  ${!local&&my.guess?`<div class="mine"><span style="flex:1">Your vote: <b>${esc(my.guess)}</b></span><button class="btn alt" style="width:auto;min-height:44px;font-size:15px" data-a="unvote">Change Vote</button></div>`:can?`<div class="srch"><input type="text" id="srch" value="${esc(q)}" placeholder="Search a country…" autocomplete="off" aria-label="Search a country"><div id="sug">${sugHtml()}</div></div>`:''}
  ${local&&lastVoter&&!stuck&&vOf(m[lastVoter],g).guess?`<button class="btn alt" data-a="unvote">Change ${esc(nameOf(g,lastVoter))}’s Vote</button>`:''}
  ${voteProg(g,act,'guess')}
- <p class="${stuck?'err':'note'}">${stuck?(local?'No majority yet. Talk it over, then vote again.':'No majority yet. Talk it over and change your votes.'):`Everyone votes in secret. You need ${need} of ${act.length} on one country.`}</p>
- ${stuck&&local?'<button class="btn alt" data-a="revote" data-k="guess">Vote Again</button>':''}</div>`;
+ <p class="${stuck?'err':'note'}">${stuck?(local?'No majority yet. Talk it over, then vote again.':'No majority yet. Talk it over and change your votes.'):`Everyone votes. You need ${need} of ${act.length} on one country.`}</p>
+ ${stuck&&local?'<button class="btn alt" data-a="revote" data-k="guess">Vote Again</button>':''}
+ <div class="tal">${rows.map(([c,ids])=>`<div class="tr ${!local&&my.guess===c?'me':''}"><span class="fill" style="width:${ids.length/act.length*100}%"></span><span><b>${esc(c)}</b><small>${ids.map(i=>esc(nameOf(g,i))+(!local&&i===pid?' (you)':'')).join(', ')}</small></span><span class="n">${ids.length}</span></div>`).join('')}</div></div>`;
 }
 function impVote(g){
  const id=who(g),m=conn(),act=g.pl.filter(p=>m[p.p]),my=vOf(m[id],g),left=act.filter(p=>!vOf(m[p.p],g).imp).length,can=local?!!id:g.pl.some(p=>p.p===pid);
