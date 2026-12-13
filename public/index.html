@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Lost in Translation</title>
-<meta name="description" content="Lost in Translation is a free party game of accents and lies. A visitor speaks a sentence in their own language and you guess the country, while one player is secretly the imposter. Play together on your phones, pass one phone around, or try the Daily Challenge.">
+<title>Lost in Translation – Guess the Language Party Game</title>
+<meta name="description" content="A free guess the language party game. A visitor speaks a sentence in their own language and you guess the country from their accent, while a secret imposter tries to fool you. Play the imposter game on your phones, pass one phone around, play solo or take the Daily Challenge.">
 <link rel="canonical" href="https://lost-in-translation-89zl.onrender.com/">
-<meta property="og:title" content="Lost in Translation">
-<meta property="og:description" content="A party game of accents and lies. Hear a visitor, guess the country, catch the imposter.">
+<meta property="og:title" content="Lost in Translation – Guess the Language Party Game">
+<meta property="og:description" content="A guess the language party game. Hear a visitor, guess the country from their accent, catch the imposter.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lost-in-translation-89zl.onrender.com/">
 <meta property="og:image" content="https://lost-in-translation-89zl.onrender.com/icons/icon-512.png">
@@ -420,7 +420,7 @@ details.how ol{margin:0 0 14px;padding-left:20px;display:grid;gap:6px;font-size:
 .ico.snd{display:flex;align-items:center;gap:6px;margin-left:auto}.ico.snd svg{width:18px;height:18px}
 .ico.snd[aria-pressed=false]{color:var(--mute)}
 .howto{margin-top:10px;border-top:2px solid var(--line);padding-top:6px}
-.howbody{display:grid;gap:14px;padding:4px 2px 10px}
+.howbody{display:grid;gap:14px;padding:4px 2px 10px}.howbody[hidden]{display:none}
 .howbody b{display:block;font-size:16px;color:var(--y);margin-bottom:4px}
 .howbody p{font-size:14.5px;line-height:1.5;color:#d9d7cf}.howbody p+p{margin-top:6px}
 .toast{position:fixed;left:50%;bottom:calc(110px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;transition:.25s;background:#f4f1e8;color:var(--char);font-weight:800;padding:12px 18px;border-radius:14px;z-index:50;width:max-content;max-width:88vw;text-align:center}
@@ -1561,14 +1561,15 @@ function seriesHtml(g){const sr=g.series||{},ps=(g.pl||[]).map(p=>({n:p.n,w:sr[p
 
 // ---------- How to play (home screen) ----------
 let howOpen=false;
-const howHtml=()=>`<div class="howto"><button class="advbtn" data-a="howto" aria-expanded="${howOpen}"><span>How to Play</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>${howOpen?`<div class="howbody">
- <div><b>Play Together</b><p>For 3 or more players, each on their own phone. One person creates a game and everyone else joins with the 4-letter room code.</p><p>Each round a visitor says a sentence in their own language. Everyone is a detective except the imposter, who secretly knows the country and tries to lead the group astray. Vote on one of three clue cards, then everyone votes for the country. The majority answer is locked in. If the group gets it wrong, vote out who you think the imposter is.</p></div>
+const howHtml=()=>`<div class="howto"><button class="advbtn" data-a="howto" aria-expanded="${howOpen}" aria-controls="howbody"><span>How to Play</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="howbody" id="howbody" ${howOpen?'':'hidden'}>
+ <div><b>What Is Lost in Translation?</b><p>Lost in Translation is a free guess the language party game you play in your browser, with no download. A visitor says a sentence in their own language, and you have to guess which country they\u2019re from by listening to the language and accent. Over 160 languages and accents from more than 130 countries, recorded with natural voices.</p></div>
+ <div><b>Play Together (Imposter Game)</b><p>For 3 or more players, each on their own phone. One person creates a game and everyone else joins with the 4-letter room code.</p><p>Each round a visitor says a sentence in their own language. Everyone is a detective except the imposter, who secretly knows the country and tries to lead the group astray. Vote on one of three clue cards, then everyone votes for the country. The majority answer is locked in. If the group gets it wrong, vote out who you think the imposter is.</p></div>
  <div><b>Scoring</b><p>Group right: every detective gets 1 point. Group wrong and the imposter isn’t caught: the imposter gets 2. Group wrong but the imposter is caught: the imposter gets 1.</p></div>
  <div><b>Pass and Play</b><p>The same game on one phone. Pass it around so each player can see their role and vote in secret.</p></div>
- <div><b>Daily Challenge</b><p>Five visitors, the same for everyone, with one go a day. Keep your streak going and collect stamps in your passport.</p></div>
+ <div><b>Daily Challenge</b><p>A daily guess the language puzzle: five visitors, the same for everyone, with one go a day. Keep your streak going and collect stamps in your passport.</p></div>
  <div><b>Play Solo</b><p>Practise on your own. Guess straight away or pick a clue first, then see how you did on your boarding pass.</p></div>
  <div><b>Vs a Friend</b><p>2 to 6 players, each on their own phone. Everyone hears the same visitor, picks their own clue and guesses. Most points wins, and rematches build up a series score.</p></div>
-</div>`:''}</div>`;
+</div></div>`;
 function duelMenuView(){
  return top()+`<div class="stack"><h2>Vs a <span class="y">Friend</span></h2><p class="note">For 2 to 6 players. Everyone hears the same visitor, picks their own clue and guesses on their own phone. Most points wins. No imposter.</p>
  <section class="ticket"><div class="tk-top"><span>Boarding pass</span><b>2–6 PLAYERS</b></div>
